@@ -576,8 +576,6 @@ const StudentQuiz = {
         examPeriodId: this.examPeriodId,
         classId: user?.classId,
         date: new Date().toISOString().split('T')[0],
-        startTime: this.startTime.toISOString(),
-        endTime: endTime.toISOString(),
         durationSeconds,
         totalQuestions: total,
         correctCount: this.correctCount,
