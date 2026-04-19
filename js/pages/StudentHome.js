@@ -18,9 +18,16 @@ const StudentHome = {
               <span>${CONFIG.APP_NAME}</span>
             </a>
             <div class="navbar-actions">
-              <div class="navbar-user" onclick="StudentHome.toggleMenu()">
+              <div class="navbar-user" id="student-user-menu" onclick="StudentHome.toggleMenu()" style="position: relative; z-index: 10; user-select: none; -webkit-tap-highlight-color: transparent;">
                 <div class="avatar avatar-sm">${Utils.getInitials(user?.name)}</div>
                 <span class="navbar-user-name">${Utils.escapeHTML(user?.name || '')}</span>
+                <span style="font-size: 0.6rem; margin-left: 2px;">▼</span>
+              </div>
+              <!-- Dropdown -->
+              <div id="student-logout-dropdown" style="display:none; position:absolute; top: 60px; right: 16px; z-index: 999; background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 1px solid var(--border-light); overflow: hidden; min-width: 180px;">
+                <button onclick="StudentHome.doLogout()" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; border: none; background: none; cursor: pointer; font-family: var(--font-family); font-size: 0.9rem; font-weight: 600; color: var(--danger); transition: background 0.2s;" onmouseover="this.style.background='var(--danger-bg)'" onmouseout="this.style.background='none'">
+                  🚪 Đăng xuất
+                </button>
               </div>
             </div>
           </div>
@@ -62,6 +69,18 @@ const StudentHome = {
   async afterRender() {
     try {
       const user = Auth.getCurrentUser();
+      // Reset exam period selection to avoid stale state
+      this.selectedExamPeriodId = null;
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('student-user-menu');
+        const dropdown = document.getElementById('student-logout-dropdown');
+        if (dropdown && menu && !menu.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.style.display = 'none';
+        }
+      });
+
       // Get class info to determine grade level
       const classes = await Api.get('getClasses');
       const myClass = classes.find(c => c.id === user?.classId);
@@ -187,9 +206,13 @@ const StudentHome = {
   },
 
   toggleMenu() {
-    // Simple logout for now
-    if (confirm('Bạn muốn đăng xuất?')) {
-      Auth.logout();
+    const dropdown = document.getElementById('student-logout-dropdown');
+    if (dropdown) {
+      dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
     }
+  },
+
+  doLogout() {
+    Auth.logout();
   },
 };
