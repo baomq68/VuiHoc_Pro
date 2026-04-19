@@ -154,7 +154,7 @@ const HomePage = {
               ${CONFIG.APP_ICON} ${CONFIG.APP_NAME} v${CONFIG.APP_VERSION}
             </span>
             <span class="hp-footer-sep">·</span>
-            <span>Được tạo với tình yêu cho các con của ba</span>
+            <span>Được tạo với ❤️ cho các con của ba</span>
           </div>
         </footer>
       </div>

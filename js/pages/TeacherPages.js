@@ -20,17 +20,28 @@ const TeacherDashboard = {
           </div>
 
           <!-- Subject Cards with Question Count -->
-          <h3 class="mb-4">📚 Môn học & Ngân hàng câu hỏi</h3>
-          <div class="grid-auto mb-8 stagger-children" id="teacher-subjects">
-            <div class="card skeleton" style="height: 150px;"></div>
+          <div class="flex justify-between items-end mb-4 animate-fade-in-up">
+            <div>
+              <h3 class="mb-1" style="font-size: var(--font-size-xl); font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em;">📚 Môn học & Ngân hàng câu hỏi</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">Tổng quan số lượng câu hỏi hiện có theo môn</p>
+            </div>
+            <button class="btn btn-outline btn-sm btn-pill hide-mobile" onclick="Router.navigate('/teacher/questions')">Quản lý kho →</button>
+          </div>
+          <div class="grid-3 mb-8 stagger-children" id="teacher-subjects">
+            <div class="card skeleton" style="height: 90px;"></div>
           </div>
 
           <!-- Quick Stats -->
-          <h3 class="mb-4">📊 Tổng quan nhanh</h3>
-          <div class="grid-3 mb-6" id="teacher-quick-stats">
-            <div class="card skeleton" style="height: 100px;"></div>
-            <div class="card skeleton" style="height: 100px;"></div>
-            <div class="card skeleton" style="height: 100px;"></div>
+          <div class="flex justify-between items-end mb-4 animate-fade-in-up" style="animation-delay: 0.1s;">
+            <div>
+              <h3 class="mb-1" style="font-size: var(--font-size-xl); font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em;">📊 Tổng quan nhanh</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">Thống kê hoạt động gần đây của học sinh</p>
+            </div>
+          </div>
+          <div class="bento-grid mb-6 stagger-children" id="teacher-quick-stats">
+            <div class="card skeleton span-2" style="height: 140px;"></div>
+            <div class="card skeleton span-1" style="height: 250px;"></div>
+            <div class="card skeleton span-1" style="height: 250px;"></div>
           </div>
         </div>
       </div>
@@ -59,13 +70,28 @@ const TeacherDashboard = {
 
     container.innerHTML = subjectStats.map((s, i) => {
       const style = Utils.getSubjectStyle(s.subjectName);
+      
+      // Calculate a color with transparency for background (-bg is not universally available, so we fallback to a soft color)
+      const bgColor = style.color + '15'; // 15% opacity hex
+      
       return `
-        <div class="card card-subject animate-fade-in-up hover-scale" style="animation-delay: ${i * 0.05}s; cursor: pointer" onclick="Router.navigate('/teacher/questions?subjectId=${s.subjectId}')">
-          <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: ${style.color}; border-radius: var(--radius-lg) var(--radius-lg) 0 0;"></div>
-          <span class="subject-icon">${style.icon}</span>
-          <div class="subject-name">${Utils.escapeHTML(s.subjectName)}</div>
-          <div class="subject-count">${s.totalQuestions} câu hỏi</div>
-          <div class="badge badge-info mt-2">${s.totalAttempts} lượt ôn tập</div>
+        <div class="card card-hover flex gap-4 items-center animate-fade-in-up" style="animation-delay: ${i * 0.05}s; padding: var(--space-4) var(--space-5);" onclick="Router.navigate('/teacher/questions?subjectId=${s.subjectId}')">
+          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: ${bgColor}; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; box-shadow: inset 0 0 0 1px ${style.color}30;">
+            ${style.icon}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold mb-1 truncate" style="font-size: var(--font-size-md); color: var(--text-primary); letter-spacing: -0.01em;">${Utils.escapeHTML(s.subjectName)}</div>
+            <div class="flex gap-2 items-center" style="font-size: 0.8rem;">
+              <span class="text-secondary"><b style="color: var(--text-main); font-variant-numeric: tabular-nums;">${s.totalQuestions}</b> câu hỏi</span>
+              <span class="text-muted" style="font-size: 0.6rem;">•</span>
+              <span class="text-secondary"><b style="color: var(--text-main); font-variant-numeric: tabular-nums;">${s.totalAttempts}</b> lượt ôn</span>
+            </div>
+          </div>
+          <div style="color: ${style.color}; opacity: 0.3; transition: opacity 0.2s; display: flex;" class="subject-arrow">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
         </div>
       `;
     }).join('');
@@ -77,27 +103,50 @@ const TeacherDashboard = {
 
     const topStudents = stats.topStudents || [];
     container.innerHTML = `
-      <div class="card p-6 animate-fade-in-up">
-        <h4 class="mb-3">🏆 Môn ôn tập nhiều nhất</h4>
-        <p class="font-extrabold" style="font-size: var(--font-size-xl); color: var(--primary);">${Utils.escapeHTML(stats.mostPracticed || 'N/A')}</p>
+      <div class="card p-8 span-2 flex flex-col justify-center animate-fade-in-up" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4); position: relative; overflow: hidden;">
+        <div style="position: absolute; right: -20px; top: -20px; font-size: 10rem; opacity: 0.1; transform: rotate(15deg); user-select: none; pointer-events: none;">🏆</div>
+        <div style="position: relative; z-index: 1;">
+          <h4 class="mb-2" style="font-weight: 600; font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8;">Môn học sôi nổi nhất</h4>
+          <p class="font-extrabold" style="font-size: 3rem; line-height: 1.1; letter-spacing: -0.03em; text-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            ${Utils.escapeHTML(stats.mostPracticed || '-')}
+          </p>
+        </div>
       </div>
-      <div class="card p-6 animate-fade-in-up" style="animation-delay: 0.1s;">
-        <h4 class="mb-3">⭐ Top 5 Điểm Cao</h4>
+      
+      <div class="card p-6 span-1 flex flex-col animate-fade-in-up" style="animation-delay: 0.1s;">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--success-bg); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">⭐</div>
+          <h4 class="font-bold" style="font-size: var(--font-size-base); margin: 0; color: var(--text-primary); letter-spacing: -0.01em;">Top 5 Điểm Cao</h4>
+        </div>
+        <div class="flex-1 flex flex-col gap-3">
         ${topStudents.length > 0 ? topStudents.slice(0, 5).map((s, i) => `
-          <div class="flex justify-between items-center mb-1" style="font-size: var(--font-size-sm);">
-            <span>${i + 1}. ${Utils.escapeHTML(s.name)}</span>
-            <span class="badge badge-success">${s.avgScore}</span>
+          <div class="flex justify-between items-center" style="font-size: var(--font-size-sm); padding-bottom: calc(var(--space-2) + 2px); border-bottom: 1px dashed var(--border-light); ${i===4?'border-bottom:none':''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span style="color: var(--text-muted); width: 14px; font-weight: 800; font-size: 0.75rem;">${i+1}</span>
+              <span class="font-semibold truncate" style="color: var(--text-main);">${Utils.escapeHTML(s.name)}</span>
+            </div>
+            <span class="badge" style="background: var(--success-bg); color: var(--success); font-weight: 800;">${s.avgScore}</span>
           </div>
-        `).join('') : '<p class="text-muted">Chưa có dữ liệu</p>'}
+        `).join('') : '<div class="flex-1 flex items-center justify-center text-muted" style="font-size: 0.9rem;">Chưa có dữ liệu</div>'}
+        </div>
       </div>
-      <div class="card p-6 animate-fade-in-up" style="animation-delay: 0.2s;">
-        <h4 class="mb-3">⏱️ Top 5 Luyện Tập</h4>
+
+      <div class="card p-6 span-1 flex flex-col animate-fade-in-up" style="animation-delay: 0.15s;">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--info-bg); color: var(--info); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">⏱️</div>
+          <h4 class="font-bold" style="font-size: var(--font-size-base); margin: 0; color: var(--text-primary); letter-spacing: -0.01em;">Top 5 Luyện Tập</h4>
+        </div>
+        <div class="flex-1 flex flex-col gap-3">
         ${topStudents.length > 0 ? topStudents.slice(0, 5).map((s, i) => `
-          <div class="flex justify-between items-center mb-1" style="font-size: var(--font-size-sm);">
-            <span>${i + 1}. ${Utils.escapeHTML(s.name)}</span>
-            <span class="text-muted">${Utils.formatDuration(s.totalTime)}</span>
+          <div class="flex justify-between items-center" style="font-size: var(--font-size-sm); padding-bottom: calc(var(--space-2) + 2px); border-bottom: 1px dashed var(--border-light); ${i===4?'border-bottom:none':''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span style="color: var(--text-muted); width: 14px; font-weight: 800; font-size: 0.75rem;">${i+1}</span>
+              <span class="font-semibold truncate" style="color: var(--text-main);">${Utils.escapeHTML(s.name)}</span>
+            </div>
+            <span class="font-bold text-secondary" style="font-variant-numeric: tabular-nums; font-size: 0.8rem; background: var(--bg-main); padding: 2px 6px; border-radius: 4px;">${Utils.formatDuration(s.totalTime)}</span>
           </div>
-        `).join('') : '<p class="text-muted">Chưa có dữ liệu</p>'}
+        `).join('') : '<div class="flex-1 flex items-center justify-center text-muted" style="font-size: 0.9rem;">Chưa có dữ liệu</div>'}
+        </div>
       </div>
     `;
   },
