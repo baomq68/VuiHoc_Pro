@@ -1176,7 +1176,14 @@ const TeacherStudents = {
             </div>
             <div class="flex gap-3">
               <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
-              <button class="btn btn-primary btn-sm" onclick="TeacherStudents.showCreateModal()">+ Thêm học sinh</button>
+              <button class="btn btn-outline btn-sm flex items-center gap-2" onclick="TeacherStudents.exportToExcel()" title="Xuất dữ liệu Excel để dễ dàng xem mã đăng nhập">
+                <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Xuất Excel
+              </button>
+              <button class="btn btn-primary btn-sm flex items-center gap-2" onclick="TeacherStudents.showCreateModal()">
+                <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                Thêm học sinh
+              </button>
             </div>
           </div>
 
@@ -1258,24 +1265,32 @@ const TeacherStudents = {
       <div class="table-container card pb-0 mb-0" style="border: 1px solid var(--border-light); overflow: visible; position: relative;">
         <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0;">
           <thead style="position: sticky; top: -1px; z-index: 15; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-            <tr>
-              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px;">Mã Đăng Nhập</th>
-              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light);">Họ & Tên</th>
-              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light);">Email (PH)</th>
-              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px;">Trạng thái</th>
-              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 100px; text-align: center;">Thao tác</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 140px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Mã Đăng Nhập</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Họ & Tên</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Email (PH)</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4); text-align: center;">Trạng thái</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 130px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4); text-align: center;">Thao tác</th>
             </tr>
           </thead>
           <tbody style="background: var(--bg-surface, #ffffff);">
             ${this.students.map(u => `
               <tr>
-                <td><code style="background: var(--primary-bg); padding: 4px 8px; border-radius: 4px; font-weight: bold; color: var(--primary); font-size: 1.1em;">${u.code}</code></td>
-                <td class="font-bold">${Utils.escapeHTML(u.name)}</td>
-                <td class="text-muted"><a href="mailto:${u.email || ''}">${u.email || '—'}</a></td>
-                <td><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-danger'}">${u.status === 'active' ? 'Đang học' : 'Nghỉ'}</span></td>
-                <td style="text-align: center;">
-                  <button class="btn btn-ghost btn-sm" onclick="TeacherStudents.editStudent('${u.id}')" title="Sửa thông tin học sinh">✏️</button>
-                  <button class="btn btn-ghost btn-sm" onclick="TeacherStudents.resetCode('${u.id}')" title="Cấp lại mã đăng nhập tự động">🔄</button>
+                <td style="padding: var(--space-4);"><code style="background: var(--primary-bg); padding: 4px 8px; border-radius: 4px; font-weight: 700; color: var(--primary); font-size: 1.1em; letter-spacing: 2px;">${u.code}</code></td>
+                <td class="font-bold" style="padding: var(--space-4); color: var(--text-primary);">${Utils.escapeHTML(u.name)}</td>
+                <td class="text-muted" style="padding: var(--space-4); font-size: var(--font-size-sm);"><a href="mailto:${u.email || ''}">${u.email || '—'}</a></td>
+                <td style="padding: var(--space-4); text-align: center;"><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-danger'}" style="font-weight: 800; font-size: 0.75rem;">${u.status === 'active' ? 'Đang học' : 'Nghỉ'}</span></td>
+                <td style="padding: var(--space-4); text-align: center;">
+                  <div class="flex gap-2 justify-center">
+                    <button class="btn btn-ghost btn-sm" style="color: var(--info); padding: 4px 8px;" onclick="TeacherStudents.editStudent('${u.id}')" title="Sửa thông tin học sinh">
+                      ✏️
+                    </button>
+                    <button class="btn btn-ghost btn-sm" style="color: var(--warning); padding: 4px 8px;" onclick="TeacherStudents.resetCode('${u.id}')" title="Cấp lại mã đăng nhập tự động">
+                      🔄
+                    </button>
+                    <button class="btn btn-ghost btn-sm" style="color: var(--danger); padding: 4px 8px;" onclick="TeacherStudents.deleteStudent('${u.id}', '${Utils.escapeHTML(u.name)}')" title="Xóa học sinh">
+                      <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                  </div>
                 </td>
               </tr>
             `).join('')}
@@ -1357,5 +1372,65 @@ const TeacherStudents = {
     } catch (e) {
       Toast.error(e.message, 'Lỗi');
     }
+  },
+
+  async deleteStudent(userId, userName) {
+    const isConfirmed = await Utils.confirm(
+      'Xóa học sinh', 
+      `Cảnh báo: Bạn có chắc muốn xóa học sinh "${userName}"? Hành động này không thể hoàn tác!`, 
+      'danger'
+    );
+    if (!isConfirmed) return;
+
+    try {
+      // Logic to check if student already has results
+      const results = await Api.get('getClassResults', {});
+      const hasResults = results.some(r => r.studentId === userId);
+
+      if (hasResults) {
+        return Toast.error('Không thể xóa! Học sinh này đã có lịch sử làm bài thi. Xin hãy đổi trạng thái sang "Đã nghỉ" thay vì xóa.', 'Xóa bị từ chối');
+      }
+
+      await Api.post('deleteUser', { id: userId });
+      Toast.success('Đã xóa học sinh thành công!');
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi');
+    }
+  },
+
+  exportToExcel() {
+    if (this.students.length === 0) {
+      return Toast.error('Không có dữ liệu học sinh để xuất!', 'Lỗi');
+    }
+
+    // Prepare CSV data
+    // Add BOM for Excel UTF-8 display compatibility
+    let csvContent = "\uFEFFMã Đăng Nhập,Họ và Tên,Email Phụ huynh,Trạng thái\n";
+    
+    this.students.forEach(u => {
+      // Escape for CSV (wrap in quotes if there are commas)
+      const name = `"${u.name || ''}"`;
+      const email = `"${u.email || ''}"`;
+      const status = `"${u.status === 'active' ? 'Đang học' : 'Nghỉ'}"`;
+      const code = `"${u.code || ''}"`;
+      
+      csvContent += `${code},${name},${email},${status}\n`;
+    });
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    
+    // YYYYMMDD format for naming
+    const d = new Date();
+    const dateStr = d.getFullYear() + String(d.getMonth() + 1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    
+    link.setAttribute("href", url);
+    link.setAttribute("download", `DanhSachHocSinh_${dateStr}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 };

@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.4 |
+| **Phiên bản** | 1.1.5 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -217,6 +217,13 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ## 11. Changelog
 
+### v1.1.5 (2026-04-19)
+- 👨‍🏫 **Teacher Power-up (Quản lý học sinh)**:
+  - Tái thiết kế màn hình Quản lý học sinh theo chuẩn UI Pro Max. Căn chỉnh lại độ rộng cột và typography chuyên nghiệp.
+  - Bổ sung tính năng **Xuất Excel (CSV)** để giáo viên tải xuống danh sách học sinh kèm Mã đăng nhập một cách tiện lợi.
+  - Cập nhật thêm **Tính năng Xóa học sinh** an toàn: Chặn xoá vĩnh viễn với các học sinh đã phát sinh dữ liệu làm bài (bắt buộc phải chuyển trạng thái Đã nghỉ thay vì xóa). 
+  - Cập nhật `deleteUser` vào cấu trúc API để hỗ trợ gọi hàm Supabase xoá tài khoản.
+
 ### v1.1.4 (2026-04-19)
 - 🎨 **Pro Max UI Upgrade (Teacher)**:
   - Tái thiết kế toàn bộ màn hình Dashboard Giáo viên (Thẻ ngang hiện đại, hệ thống Bento Grid, mảng màu Dark tinh tế).
@@ -252,4 +259,4 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 23:06 | Phiên bản: v1.1.4 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-19 23:11 | Phiên bản: v1.1.5 | Maintainer: Tiểu Bảo (Antigravity)*

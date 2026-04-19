@@ -195,6 +195,11 @@ const Api = {
           if (error) throw new Error(error.message);
           return { success: true, newCode };
         }
+        case 'deleteUser': {
+          const { error } = await sb.from('users').delete().eq('id', payload.id);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
         case 'getExamPeriods': {
           const { data, error } = await sb.from('exam_periods').select('*');
           if (error) throw new Error(error.message); return data;
