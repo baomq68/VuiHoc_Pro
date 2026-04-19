@@ -206,7 +206,7 @@ const TeacherQuestions = {
   filteredQuestions: [],
   subjects: [],
   examPeriods: [],
-  currentFilters: { subjectId: '', examPeriodId: '' },
+  currentFilters: { subjectId: '', examPeriodId: '', searchQuery: '' },
 
   async render(params = {}) {
     // Keep parameters from route
@@ -229,18 +229,25 @@ const TeacherQuestions = {
             </div>
             
             <div class="card bg-surface p-4 flex gap-4" style="align-items: flex-end; margin-bottom: 0;">
-            <div class="form-group mb-0" style="flex: 1;">
-              <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Lọc theo Môn học</label>
-              <select class="form-select" id="filter-subject" onchange="TeacherQuestions.onFilterChange()">
-                <option value="">-- Tất cả môn học --</option>
-              </select>
-            </div>
-            <div class="form-group mb-0" style="flex: 1;">
-              <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Lọc theo Kỳ thi</label>
-              <select class="form-select" id="filter-examPeriod" onchange="TeacherQuestions.onFilterChange()">
-                <option value="">-- Tất cả kỳ thi --</option>
-              </select>
-            </div>
+              <div class="form-group mb-0" style="flex: 1.5;">
+                <label class="form-label text-muted" style="font-size: 0.75rem; margin-bottom: 0.25rem; font-weight: 700; text-transform: uppercase;">🔍 Tìm kiếm</label>
+                <div style="position: relative;">
+                  <input type="text" class="form-input" id="filter-search" placeholder="Nội dung câu hỏi..." oninput="TeacherQuestions.onFilterChange()" style="padding-left: 36px;">
+                  <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;">🔎</span>
+                </div>
+              </div>
+              <div class="form-group mb-0" style="flex: 1;">
+                <label class="form-label text-muted" style="font-size: 0.75rem; margin-bottom: 0.25rem; font-weight: 700; text-transform: uppercase;">📚 Môn học</label>
+                <select class="form-select" id="filter-subject" onchange="TeacherQuestions.onFilterChange()">
+                  <option value="">-- Tất cả --</option>
+                </select>
+              </div>
+              <div class="form-group mb-0" style="flex: 1;">
+                <label class="form-label text-muted" style="font-size: 0.75rem; margin-bottom: 0.25rem; font-weight: 700; text-transform: uppercase;">🏁 Kỳ thi</label>
+                <select class="form-select" id="filter-examPeriod" onchange="TeacherQuestions.onFilterChange()">
+                  <option value="">-- Tất cả --</option>
+                </select>
+              </div>
             </div>
           </div> <!-- Close .questions-sticky-top -->
           
@@ -379,6 +386,7 @@ const TeacherQuestions = {
   onFilterChange() {
     this.currentFilters.subjectId = document.getElementById('filter-subject').value;
     this.currentFilters.examPeriodId = document.getElementById('filter-examPeriod').value;
+    this.currentFilters.searchQuery = document.getElementById('filter-search')?.value.toLowerCase().trim() || '';
     this.applyFilters();
   },
   
@@ -386,6 +394,7 @@ const TeacherQuestions = {
     this.filteredQuestions = this.questions.filter(q => {
       if (this.currentFilters.subjectId && q.subjectId !== this.currentFilters.subjectId) return false;
       if (this.currentFilters.examPeriodId && q.examPeriodId !== this.currentFilters.examPeriodId) return false;
+      if (this.currentFilters.searchQuery && !(q.questionText || '').toLowerCase().includes(this.currentFilters.searchQuery)) return false;
       return true;
     });
     this._renderQuestions();
@@ -405,11 +414,11 @@ const TeacherQuestions = {
     
     // For Filters, preserve the empty 'All' option
     if (filterSj) {
-      filterSj.innerHTML = '<option value="">-- Tất cả môn học --</option>' + subjectOpts;
+      filterSj.innerHTML = '<option value="">-- Tất cả --</option>' + subjectOpts;
       filterSj.value = this.currentFilters.subjectId;
     }
     if (filterEp) {
-      filterEp.innerHTML = '<option value="">-- Tất cả kỳ thi --</option>' + periodOpts;
+      filterEp.innerHTML = '<option value="">-- Tất cả --</option>' + periodOpts;
       filterEp.value = this.currentFilters.examPeriodId;
     }
   },
@@ -434,12 +443,12 @@ const TeacherQuestions = {
         <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0;">
           <thead style="position: sticky; top: -1px; z-index: 15; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
             <tr>
-              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 50px; border-bottom: 2px solid var(--border-light);">#</th>
-              <th style="background: var(--bg-surface, #ffffff); min-width: 120px; border-bottom: 2px solid var(--border-light);">Môn học</th>
-              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light);">Câu hỏi</th>
-              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 120px; border-bottom: 2px solid var(--border-light);">Dạng</th>
-              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 120px; border-bottom: 2px solid var(--border-light);">Độ khó</th>
-              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 150px; border-bottom: 2px solid var(--border-light);">Hành động</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 50px; border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">#</th>
+              <th style="background: var(--bg-surface, #ffffff); width: 160px; border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Môn học</th>
+              <th style="background: var(--bg-surface, #ffffff); width: auto; border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Nội dung câu hỏi</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: left; width: 160px; border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Định dạng</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 100px; border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Độ khó</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 140px; border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Tuỳ chọn</th>
             </tr>
           </thead>
           <tbody style="background: var(--bg-surface, #ffffff);">
@@ -448,24 +457,31 @@ const TeacherQuestions = {
               const periodName = this.examPeriods.find(ep => ep.id === q.examPeriodId)?.name || '';
               return `
               <tr>
-                <td class="text-muted text-center">${i + 1}</td>
-                <td>
-                  <div class="font-semibold" style="color: var(--primary);">${Utils.escapeHTML(subjectName)}</div>
-                  <div class="text-muted" style="font-size: 0.75rem;">${Utils.escapeHTML(periodName)}</div>
+                <td class="text-muted text-center" style="padding: var(--space-4);">${i + 1}</td>
+                <td style="padding: var(--space-4);">
+                  <div class="font-semibold" style="color: var(--primary); font-size: var(--font-size-sm);">${Utils.escapeHTML(subjectName)}</div>
+                  <div class="text-muted" style="font-size: 0.70rem;">${Utils.escapeHTML(periodName)}</div>
                 </td>
-                <td class="font-semibold" style="max-width: 350px;">
-                  <div class="text-truncate">
-                    ${q.questionImage ? '<span title="Có hình ảnh minh hoạ">🖼️</span> ' : ''}
-                    ${Utils.escapeHTML(q.questionText)}
+                <td style="padding: var(--space-4);">
+                  <div style="font-weight: 600; color: var(--text-primary); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;" title="${Utils.escapeHTML(q.questionText)}">
+                    ${q.questionImage ? '<span title="Có hình ảnh minh hoạ" style="margin-right: 4px;">🖼️</span>' : ''}${Utils.escapeHTML(q.questionText)}
                   </div>
                 </td>
-                <td class="text-center"><span class="badge badge-primary">${CONFIG.QUESTION_TYPE_LABELS[q.type] || q.type}</span></td>
-                <td class="text-center"><span class="badge ${q.difficulty === 'easy' ? 'badge-success' : q.difficulty === 'hard' ? 'badge-danger' : 'badge-warning'}">${CONFIG.DIFFICULTY_LABELS[q.difficulty] || q.difficulty}</span></td>
-                <td class="text-center">
+                <td style="padding: var(--space-4);">
+                  <span class="badge" style="background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border-light);">
+                    ${CONFIG.QUESTION_TYPE_LABELS[q.type] || q.type}
+                  </span>
+                </td>
+                <td class="text-center" style="padding: var(--space-4);">
+                  <span class="badge ${q.difficulty === 'easy' ? 'badge-success' : q.difficulty === 'hard' ? 'badge-danger' : 'badge-warning'}" style="font-weight: 800; font-size: 0.75rem;">
+                    ${CONFIG.DIFFICULTY_LABELS[q.difficulty] || q.difficulty}
+                  </span>
+                </td>
+                <td style="padding: var(--space-4);">
                   <div class="flex gap-2 justify-center">
-                    <button class="btn btn-ghost btn-sm" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>
-                    <button class="btn btn-ghost btn-sm text-danger" title="Xóa" onclick="TeacherQuestions.deleteQuestion('${q.id}')">
-                      <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    <button class="btn btn-ghost btn-sm" style="color: var(--info);" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>
+                    <button class="btn btn-ghost btn-sm" style="color: var(--danger);" title="Xóa" onclick="TeacherQuestions.deleteQuestion('${q.id}')">
+                      <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                   </div>
                 </td>
