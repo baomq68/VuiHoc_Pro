@@ -203,15 +203,43 @@ const Api = {
             subjectTemplate = settings.tpl_reset_subject;
             bodyTemplate = settings.tpl_reset_body;
           }
-          
           if (!subjectTemplate || !bodyTemplate) return { success: false, reason: 'Chưa cấu hình mẫu email' };
           
+          if (!settings.smtp_email || !settings.smtp_password) {
+            console.error('Chưa cấu hình tài khoản Email SMTP');
+            return { success: false, reason: 'Chưa cấu hình cài đặt SMTP Gmail' };
+          }
+
           const finalSubject = subjectTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
           const finalBody = bodyTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
           
-          console.log(`\n=================================\n[📧 MOCK SMTP EMAIL]\nTo: ${payload.email}\nSubject: ${finalSubject}\nBody:\n${finalBody}\n=================================\n`);
-          // Note: Real SMTP sending would require a backend function here.
-          return { success: true, message: 'Đã gửi email (Mock)' };
+          console.log(`[SMTP] Sending email to: ${payload.email}`);
+          
+          if (window.Email) {
+            try {
+              const res = await window.Email.send({
+                Host: "smtp.gmail.com",
+                Username: settings.smtp_email,
+                Password: settings.smtp_password,
+                To: payload.email,
+                From: `${settings.smtp_from_name || 'VuiHọc Pro'} <${settings.smtp_email}>`,
+                Subject: finalSubject,
+                Body: finalBody.replace(/\n/g, '<br>') // Convert to HTML line breaks
+              });
+              
+              if (res === "OK") {
+                 return { success: true, message: 'Đã gửi email thành công' };
+              } else {
+                 console.error("[SMTP Error]", res);
+                 return { success: false, reason: res };
+              }
+            } catch(e) {
+               console.error("[SMTP Exception]", e);
+               return { success: false, reason: e.message };
+            }
+          } else {
+             return { success: false, reason: 'Thư viện SmtpJS không khả dụng' };
+          }
         }
         case 'getUsers': {
           const { data, error } = await sb.from('users').select('*').order('createdAt', { ascending: false });
