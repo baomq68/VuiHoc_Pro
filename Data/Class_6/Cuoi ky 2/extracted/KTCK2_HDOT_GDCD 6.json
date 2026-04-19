@@ -1,0 +1,250 @@
+[
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Những hiện tượng tự nhiên có thể gây tổn thất về người, tài sản, môi trường, điều kiện sống và gián đoạn các hoạt động kinh tế, xã hội là tình huống nguy hiểm từ",
+    "options": [
+      {
+        "text": "con người",
+        "isCorrect": false
+      },
+      {
+        "text": "ô nhiễm",
+        "isCorrect": false
+      },
+      {
+        "text": "tự nhiên",
+        "isCorrect": true
+      },
+      {
+        "text": "xã hội",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Những hiện tượng tự nhiên có thể gây tổn thất về người, tài sản, môi trường, điều kiện sống và gián đoạn các hoạt động kinh tế, xã hội là tình huống nguy hiểm từ tự nhiên.",
+    "hint": "Tình huống nguy hiểm từ tự nhiên thường liên quan đến các hiện tượng như bão, lũ lụt, động đất,...",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Ý nào sau đây không phản ánh hậu quả của các tình huống nguy hiểm do thiên nhiên gây ra?",
+    "options": [
+      {
+        "text": "Làm tăng nguy cơ tai nạn, thương vong",
+        "isCorrect": false
+      },
+      {
+        "text": "Gây thiệt hại về nhà cửa, tài sản",
+        "isCorrect": false
+      },
+      {
+        "text": "Khiến đời sống người dân gặp khó khăn",
+        "isCorrect": false
+      },
+      {
+        "text": "Giúp con người an tâm hơn về an toàn",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Giúp con người an tâm hơn về an toàn không phải là hậu quả của các tình huống nguy hiểm do thiên nhiên gây ra.",
+    "hint": "Tình huống nguy hiểm do thiên nhiên gây ra thường dẫn đến những hậu quả tiêu cực như thiệt hại về người, tài sản,...",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hành động nào sau đây thể hiện sự tiết kiệm?",
+    "options": [
+      {
+        "text": "Tiết kiệm tiền để mua sách",
+        "isCorrect": true
+      },
+      {
+        "text": "Bật đèn sáng khắp nhà cho đẹp",
+        "isCorrect": false
+      },
+      {
+        "text": "Vứt rác bừa bãi tại nơi công cộng",
+        "isCorrect": false
+      },
+      {
+        "text": "Khai thác tài nguyên khoáng sản bừa bãi",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tiết kiệm tiền để mua sách là hành động thể hiện sự tiết kiệm.",
+    "hint": "Tiết kiệm thường liên quan đến việc giảm thiểu chi tiêu không cần thiết và dự trữ tài nguyên cho mục đích quan trọng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Người dân của một nước, có các quyền và nghĩa vụ theo pháp luật qui định được gọi là",
+    "options": [
+      {
+        "text": "công dân",
+        "isCorrect": true
+      },
+      {
+        "text": "công nhân",
+        "isCorrect": false
+      },
+      {
+        "text": "dân cư",
+        "isCorrect": false
+      },
+      {
+        "text": "cư dân",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Người dân của một nước, có các quyền và nghĩa vụ theo pháp luật qui định được gọi là công dân.",
+    "hint": "Công dân là những người có quốc tịch và sống trong một quốc gia, tuân thủ pháp luật và có các quyền, nghĩa vụ tương ứng.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nội dung nào dưới đây thuộc nhóm quyền dân sự của công dân Việt Nam?",
+    "options": [
+      {
+        "text": "Quyền tự do đi lại và cư trú",
+        "isCorrect": true
+      },
+      {
+        "text": "Quyền tự do kinh doanh",
+        "isCorrect": false
+      },
+      {
+        "text": "Quyền được chăm sóc sức khỏe",
+        "isCorrect": false
+      },
+      {
+        "text": "Quyền được đảm bảo an sinh xã hội",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Quyền tự do đi lại và cư trú thuộc nhóm quyền dân sự của công dân Việt Nam.",
+    "hint": "Quyền dân sự thường liên quan đến các quyền tự do cá nhân, như tự do đi lại, cư trú, ngôn luận,...",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Việc làm nào sau đây không đúng với quyền trẻ em?",
+    "options": [
+      {
+        "text": "Khai sinh cho trẻ em",
+        "isCorrect": false
+      },
+      {
+        "text": "Tổ chức tiêm vacxin cho trẻ em",
+        "isCorrect": false
+      },
+      {
+        "text": "Lợi dụng trẻ để buôn bán ma túy",
+        "isCorrect": true
+      },
+      {
+        "text": "Trẻ em được bày tỏ ý kiến và hội họp",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lợi dụng trẻ để buôn bán ma túy là hành vi vi phạm pháp luật và xâm phạm quyền trẻ em, không đúng với quyền trẻ em.",
+    "hint": "Hãy nghĩ về những hành động nào có thể gây hại cho trẻ em và vi phạm pháp luật.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quyền nào của trẻ em liên quan đến việc Hà muốn tham gia đội múa?",
+    "options": [
+      {
+        "text": "Quyền được sống",
+        "isCorrect": false
+      },
+      {
+        "text": "Quyền được phát triển",
+        "isCorrect": true
+      },
+      {
+        "text": "Quyền được bảo vệ",
+        "isCorrect": false
+      },
+      {
+        "text": "Quyền được tham gia",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Quyền được phát triển bao gồm quyền được học tập, vui chơi, tham gia các hoạt động văn hóa, nghệ thuật, thể thao, du lịch,... và tham gia đội múa là một phần của quyền này.",
+    "hint": "Hãy nghĩ về quyền nào của trẻ em liên quan đến việc tham gia các hoạt động ngoài giờ học.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB06",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hà có thể thực hiện quyền của mình mà vẫn tôn trọng người lớn bằng cách nào sau đây?",
+    "options": [
+      {
+        "text": "Tham gia đội múa sau giờ học hoặc cuối tuần",
+        "isCorrect": true
+      },
+      {
+        "text": "Bỏ học Toán để tập trung đội múa",
+        "isCorrect": false
+      },
+      {
+        "text": "Cãi lại giáo viên để được tham gia ngay",
+        "isCorrect": false
+      },
+      {
+        "text": "Không tham gia đội múa nữa",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tham gia đội múa sau giờ học hoặc cuối tuần là cách Hà có thể thực hiện quyền của mình mà vẫn tôn trọng người lớn và không ảnh hưởng đến việc học.",
+    "hint": "Hãy nghĩ về cách nào Hà có thể cân bằng giữa việc tham gia đội múa và việc học.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

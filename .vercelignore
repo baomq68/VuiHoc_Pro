@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Data files (not needed for deployment)
+Data/
+extracted_images/
+scripts/
+temp_*.json
+temp_*.txt
+subjects.json
+
+# Google Apps Script source (backend, not served)
+gas/
+
+# Documentation (not served)
+docs/
+PROJECT_CONTEXT.md
+README.md
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Lesson & Error logs
+Lesson.md
+ERRORS.md

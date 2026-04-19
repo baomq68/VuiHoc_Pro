@@ -1,0 +1,932 @@
+[
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phong cách thời trang chịu ảnh hưởng sâu sắc nhất từ yếu tố nào?",
+    "options": [
+      {
+        "text": "Khí hậu và văn hóa xã hội",
+        "isCorrect": true
+      },
+      {
+        "text": "Chỉ từ ý thích của nhà thiết kế",
+        "isCorrect": false
+      },
+      {
+        "text": "Giá của các loại vải",
+        "isCorrect": false
+      },
+      {
+        "text": "Quy định của nhà trường",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Phong cách thời trang chịu ảnh hưởng sâu sắc nhất từ khí hậu và văn hóa xã hội vì chúng quyết định đến nhu cầu và thẩm mỹ của con người.",
+    "hint": "Hãy nghĩ về cách thời trang thay đổi theo mùa và văn hóa.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Sản phẩm nào sau đây không phải là đồ dùng điện trong gia đình?",
+    "options": [
+      {
+        "text": "Máy giặt",
+        "isCorrect": false
+      },
+      {
+        "text": "Bếp gas",
+        "isCorrect": true
+      },
+      {
+        "text": "Nồi cơm điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Quạt trần",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bếp gas không phải là đồ dùng điện trong gia đình vì nó sử dụng gas để hoạt động.",
+    "hint": "Hãy phân biệt giữa các loại nhiên liệu sử dụng trong gia đình.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Bộ phận nào có ở đèn huỳnh quang nhưng không có ở đèn sợi đốt?",
+    "options": [
+      {
+        "text": "Sợi đốt",
+        "isCorrect": false
+      },
+      {
+        "text": "Đuôi đèn",
+        "isCorrect": false
+      },
+      {
+        "text": "Vỏ thủy tinh",
+        "isCorrect": false
+      },
+      {
+        "text": "Lớp bột huỳnh quang",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Lớp bột huỳnh quang là bộ phận đặc trưng của đèn huỳnh quang, giúp tạo ra ánh sáng.",
+    "hint": "Hãy tìm hiểu về cấu tạo của đèn huỳnh quang và đèn sợi đốt.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Các thiết bị có tính năng tự động ngắt điện khi quá nhiệt nhằm mục đích gì?",
+    "options": [
+      {
+        "text": "Tiết kiệm điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Báo hiệu nấu xong",
+        "isCorrect": false
+      },
+      {
+        "text": "Đảm bảo an toàn chống cháy nổ",
+        "isCorrect": true
+      },
+      {
+        "text": "Giảm tuổi thọ thiết bị",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Các thiết bị có tính năng tự động ngắt điện khi quá nhiệt nhằm đảm bảo an toàn chống cháy nổ, bảo vệ người sử dụng và thiết bị.",
+    "hint": "Hãy nghĩ về mục đích của tính năng an toàn trong thiết bị điện.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Để đảm bảo an toàn cho đồ dùng điện, ta cần hạn chế điều gì?",
+    "options": [
+      {
+        "text": "Đặt trên bề mặt ổn định",
+        "isCorrect": false
+      },
+      {
+        "text": "Cắm chung nhiều đồ dùng điện có công suất lớn",
+        "isCorrect": true
+      },
+      {
+        "text": "Rút phích cắm khi không sử dụng",
+        "isCorrect": false
+      },
+      {
+        "text": "Vận hành theo quy trình",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Cắm chung nhiều đồ dùng điện có công suất lớn có thể gây quá tải, dẫn đến cháy nổ hoặc hư hỏng thiết bị.",
+    "hint": "Hãy nghĩ về cách sử dụng điện an toàn và hiệu quả.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nồi cơm điện hoạt động ở chế độ Nấu (Cook) sẽ tiêu thụ điện năng như thế nào so với chế độ Giữ ấm (Warm)?",
+    "options": [
+      {
+        "text": "Ít hơn",
+        "isCorrect": false
+      },
+      {
+        "text": "Bằng nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Nhiều hơn rất nhiều",
+        "isCorrect": true
+      },
+      {
+        "text": "Không tiêu thụ điện",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Nồi cơm điện hoạt động ở chế độ Nấu (Cook) sẽ tiêu thụ điện năng nhiều hơn rất nhiều so với chế độ Giữ ấm (Warm) vì chế độ nấu cần cung cấp nhiệt lượng lớn để nấu chín gạo.",
+    "hint": "So sánh mức tiêu thụ điện năng giữa hai chế độ hoạt động của nồi cơm điện.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Vòng nhiệt in trên mặt kính của bếp hồng ngoại có ý nghĩa gì?",
+    "options": [
+      {
+        "text": "Trang trí cho mặt kính bớt trống trải",
+        "isCorrect": false
+      },
+      {
+        "text": "Giới hạn vùng phát nhiệt để người dùng đặt nồi cho đúng trọng tâm",
+        "isCorrect": true
+      },
+      {
+        "text": "Hiển thị mức điện năng tiêu thụ",
+        "isCorrect": false
+      },
+      {
+        "text": "Chỉ dẫn vị trí chạm tay vào",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Vòng nhiệt in trên mặt kính của bếp hồng ngoại giúp người dùng đặt nồi đúng trọng tâm, đảm bảo hiệu suất nấu và an toàn.",
+    "hint": "Tìm hiểu ý nghĩa của vòng nhiệt trên mặt kính bếp hồng ngoại.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khác biệt giữa bếp hồng ngoại và bếp từ là gì?",
+    "options": [
+      {
+        "text": "Bếp hồng ngoại dùng được mọi loại nồi còn bếp từ kén nồi (chỉ dùng nồi có đáy nhiễm từ)",
+        "isCorrect": true
+      },
+      {
+        "text": "Bếp từ nóng mặt kính còn bếp hồng ngoại thì không",
+        "isCorrect": false
+      },
+      {
+        "text": "Bếp từ dùng gas bếp hồng ngoại dùng điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Bếp hồng ngoại nấu nhanh hơn bếp từ gấp mười lần",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bếp hồng ngoại có thể dùng được mọi loại nồi, trong khi bếp từ chỉ dùng được nồi có đáy nhiễm từ.",
+    "hint": "So sánh sự khác biệt về loại nồi có thể sử dụng giữa bếp hồng ngoại và bếp từ.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Áo sơ mi quần tây và giày da thuộc nhóm phong cách nào?",
+    "options": [
+      {
+        "text": "Lãng mạn",
+        "isCorrect": false
+      },
+      {
+        "text": "Dân gian",
+        "isCorrect": false
+      },
+      {
+        "text": "Cổ điển",
+        "isCorrect": true
+      },
+      {
+        "text": "Thể thao",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Áo sơ mi quần tây và giày da thuộc nhóm phong cách cổ điển, thường được sử dụng trong môi trường làm việc hoặc các dịp trang trọng.",
+    "hint": "Xác định phong cách thời trang của bộ trang phục gồm áo sơ mi, quần tây và giày da.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tác dụng của lớp tráng men hoặc phủ nano mặt ngoài vỏ nồi cơm điện là gì?",
+    "options": [
+      {
+        "text": "Giúp cách điện và dễ dàng lau chùi",
+        "isCorrect": true
+      },
+      {
+        "text": "Để gạo không bị thiu",
+        "isCorrect": false
+      },
+      {
+        "text": "Giúp nồi nấu nhanh hơn",
+        "isCorrect": false
+      },
+      {
+        "text": "Tỏa nhiệt ra môi trường tốt hơn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lớp tráng men hoặc phủ nano mặt ngoài vỏ nồi cơm điện giúp cách điện và dễ dàng lau chùi, đảm bảo an toàn và vệ sinh.",
+    "hint": "Tìm hiểu tác dụng của lớp tráng men hoặc phủ nano trên vỏ nồi cơm điện.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Ý nghĩa của kí hiệu W trên các thiết bị điện là gì?",
+    "options": [
+      {
+        "text": "Kí hiệu của Vôn kế",
+        "isCorrect": false
+      },
+      {
+        "text": "Viết tắt của Oát đơn vị đo công suất điện",
+        "isCorrect": true
+      },
+      {
+        "text": "Viết tắt của Water dùng cho thiết bị chứa nước",
+        "isCorrect": false
+      },
+      {
+        "text": "Chỉ khối lượng thiết bị",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Kí hiệu W trên các thiết bị điện là viết tắt của Oát, đơn vị đo công suất điện.",
+    "hint": "Hãy nghĩ về đơn vị đo công suất điện thường được sử dụng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Bóng đèn compact thực chất có nguyên lí hoạt động tương tự như loại bóng đèn nào?",
+    "options": [
+      {
+        "text": "Bóng đèn sợi đốt",
+        "isCorrect": false
+      },
+      {
+        "text": "Bóng đèn huỳnh quang",
+        "isCorrect": true
+      },
+      {
+        "text": "Bóng đèn LED",
+        "isCorrect": false
+      },
+      {
+        "text": "Bóng đèn halogen",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bóng đèn compact hoạt động dựa trên nguyên lý của bóng đèn huỳnh quang, sử dụng điện để kích thích khí bên trong đèn phát sáng.",
+    "hint": "Bóng đèn compact và bóng đèn huỳnh quang đều sử dụng điện để tạo ra ánh sáng thông qua quá trình kích thích khí.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Vì sao bóng đèn sợi đốt đang dần bị loại bỏ trong chiếu sáng sinh hoạt?",
+    "options": [
+      {
+        "text": "Vì ánh sáng quá yếu",
+        "isCorrect": false
+      },
+      {
+        "text": "Vì tiêu hao điện năng lớn và phát sinh nhiệt gây nóng bức",
+        "isCorrect": true
+      },
+      {
+        "text": "Vì giá mua ban đầu quá đắt",
+        "isCorrect": false
+      },
+      {
+        "text": "Vì không có đuôi đèn xoáy",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bóng đèn sợi đốt đang dần bị loại bỏ vì chúng tiêu hao điện năng lớn và phát sinh nhiệt gây nóng bức, làm giảm hiệu suất sử dụng.",
+    "hint": "Hãy xem xét hiệu suất và tác động môi trường của các loại bóng đèn khác nhau.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khi nồi cơm điện đang nấu việc mở nắp nồi liên tục sẽ gây ra hậu quả gì?",
+    "options": [
+      {
+        "text": "Cơm ngon và dẻo hơn",
+        "isCorrect": false
+      },
+      {
+        "text": "Thất thoát nhiệt lượng kéo dài thời gian đun và tốn điện",
+        "isCorrect": true
+      },
+      {
+        "text": "Làm hỏng công tắc",
+        "isCorrect": false
+      },
+      {
+        "text": "Cơm sẽ chín ngay lập tức",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Mở nắp nồi cơm điện liên tục khi đang nấu sẽ gây thất thoát nhiệt lượng, kéo dài thời gian đun và làm tăng tiêu thụ điện năng.",
+    "hint": "Hãy nghĩ về tác động của việc mất nhiệt đối với quá trình nấu và tiêu thụ điện năng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tại sao đáy nồi cơm điện (ruột nồi) phải tiếp xúc hoàn toàn với mâm nhiệt?",
+    "options": [
+      {
+        "text": "Để nồi không bị rung lắc",
+        "isCorrect": false
+      },
+      {
+        "text": "Để truyền nhiệt tối đa từ mâm nhiệt lên nồi giúp cơm chín đều",
+        "isCorrect": true
+      },
+      {
+        "text": "Để cách điện tốt nhất",
+        "isCorrect": false
+      },
+      {
+        "text": "Để nồi dễ rửa hơn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Đáy nồi cơm điện phải tiếp xúc hoàn toàn với mâm nhiệt để truyền nhiệt tối đa từ mâm nhiệt lên nồi, giúp cơm chín đều và hiệu quả.",
+    "hint": "Hãy xem xét vai trò của việc truyền nhiệt trong quá trình nấu cơm.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Đèn cảnh báo chữ H trên bếp hồng ngoại khi vừa tắt bếp có ý nghĩa gì?",
+    "options": [
+      {
+        "text": "Chào tạm biệt",
+        "isCorrect": false
+      },
+      {
+        "text": "Báo hiệu mặt bếp đang rất nóng (Hot) cảnh báo không được chạm tay",
+        "isCorrect": true
+      },
+      {
+        "text": "Báo hiệu bếp đã hỏng",
+        "isCorrect": false
+      },
+      {
+        "text": "Yêu cầu nhấn lại nút nguồn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Đèn cảnh báo chữ H trên bếp hồng ngoại khi vừa tắt bếp có ý nghĩa báo hiệu mặt bếp đang rất nóng (Hot) cảnh báo không được chạm tay.",
+    "hint": "Hãy nghĩ về ý nghĩa của chữ H trong ngữ cảnh an toàn khi sử dụng bếp hồng ngoại.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Việc đặt bếp hồng ngoại sát vào tường sẽ ảnh hưởng như thế nào đến bếp?",
+    "options": [
+      {
+        "text": "Bếp sẽ nấu nhanh hơn",
+        "isCorrect": false
+      },
+      {
+        "text": "Che khuất khe thông gió làm quạt tản nhiệt không hoạt động hiệu quả dẫn đến quá nhiệt",
+        "isCorrect": true
+      },
+      {
+        "text": "Bếp sẽ tiết kiệm điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Không có ảnh hưởng gì",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Việc đặt bếp hồng ngoại sát vào tường sẽ che khuất khe thông gió làm quạt tản nhiệt không hoạt động hiệu quả dẫn đến quá nhiệt.",
+    "hint": "Hãy xem xét ảnh hưởng của việc đặt bếp gần tường đến hệ thống thông gió và tản nhiệt của bếp.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Lựa chọn trang phục cho người có thân hình mập mạp nên ưu tiên trang phục như thế nào?",
+    "options": [
+      {
+        "text": "Quần áo màu tối họa tiết kẻ sọc dọc",
+        "isCorrect": true
+      },
+      {
+        "text": "Quần áo màu sáng họa tiết kẻ ngang",
+        "isCorrect": false
+      },
+      {
+        "text": "Quần áo ôm sát cơ thể",
+        "isCorrect": false
+      },
+      {
+        "text": "Váy xòe rộng nhiều tầng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Người có thân hình mập mạp nên ưu tiên trang phục màu tối và họa tiết kẻ sọc dọc để tạo cảm giác thon gọn hơn.",
+    "hint": "Hãy nghĩ về cách chọn trang phục để tạo ảo giác về hình thể.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tiêu chí nào không cần thiết khi chọn mua nồi cơm điện cho sinh viên ở trọ?",
+    "options": [
+      {
+        "text": "Dung tích nhỏ gọn",
+        "isCorrect": false
+      },
+      {
+        "text": "Giá cả hợp lí",
+        "isCorrect": false
+      },
+      {
+        "text": "Tiết kiệm điện năng",
+        "isCorrect": false
+      },
+      {
+        "text": "Bảng điều khiển có ba mươi chức năng nấu",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Tiêu chí không cần thiết khi chọn mua nồi cơm điện cho sinh viên ở trọ là bảng điều khiển có ba mươi chức năng nấu, vì sinh viên thường cần sự đơn giản và tiện lợi.",
+    "hint": "Hãy xem xét nhu cầu thực tế của sinh viên khi sử dụng nồi cơm điện.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nguyên nhân nào dẫn đến hiện tượng chập điện khi sử dụng đồ dùng điện?",
+    "options": [
+      {
+        "text": "Cắm vào ổ điện đúng điện áp",
+        "isCorrect": false
+      },
+      {
+        "text": "Vỏ bọc cách điện của dây dẫn bị rách đứt hoặc dính nước",
+        "isCorrect": true
+      },
+      {
+        "text": "Dùng đồ điện vào ban ngày",
+        "isCorrect": false
+      },
+      {
+        "text": "Đặt thiết bị ở nơi thoáng mát",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Nguyên nhân dẫn đến hiện tượng chập điện khi sử dụng đồ dùng điện là vỏ bọc cách điện của dây dẫn bị rách đứt hoặc dính nước.",
+    "hint": "Hãy nghĩ về các yếu tố có thể gây ra chập điện khi sử dụng thiết bị điện.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khi đi học hoặc đi làm, người ta thường sử dụng phong cách thời trang nào?",
+    "options": [
+      {
+        "text": "Phong cách thể thao",
+        "isCorrect": false
+      },
+      {
+        "text": "Phong cách lãng mạn",
+        "isCorrect": false
+      },
+      {
+        "text": "Phong cách cổ điển",
+        "isCorrect": true
+      },
+      {
+        "text": "Phong cách dân gian",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Phong cách cổ điển thường được sử dụng khi đi học hoặc đi làm vì nó mang lại sự trang nhã và chuyên nghiệp.",
+    "hint": "Hãy nghĩ về phong cách thời trang thường thấy ở trường học hoặc nơi làm việc.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Bộ phận sinh nhiệt của nồi cơm điện được đặt ở vị trí nào?",
+    "options": [
+      {
+        "text": "Mặt ngoài thân nồi",
+        "isCorrect": false
+      },
+      {
+        "text": "Trên nắp nồi",
+        "isCorrect": false
+      },
+      {
+        "text": "Đáy mặt trong thân nồi",
+        "isCorrect": true
+      },
+      {
+        "text": "Bên trong nồi nấu",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bộ phận sinh nhiệt của nồi cơm điện được đặt ở đáy mặt trong thân nồi để truyền nhiệt đều và hiệu quả.",
+    "hint": "Hãy xem xét cấu tạo và nguyên lý hoạt động của nồi cơm điện.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Làm thế nào để phân biệt bóng đèn sợi đốt và bóng đèn huỳnh quang bằng mắt thường khi chưa cắm điện?",
+    "options": [
+      {
+        "text": "Nhìn vào màu sắc ánh sáng",
+        "isCorrect": false
+      },
+      {
+        "text": "Cầm xem bóng nào nặng hơn",
+        "isCorrect": false
+      },
+      {
+        "text": "Đèn sợi đốt có dây tóc bên trong bóng thủy tinh trong suốt còn đèn huỳnh quang dạng ống có bột màu",
+        "isCorrect": true
+      },
+      {
+        "text": "Nhìn vào đuôi đèn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Đèn sợi đốt có dây tóc bên trong bóng thủy tinh trong suốt, còn đèn huỳnh quang dạng ống có bột màu, giúp phân biệt chúng bằng mắt thường.",
+    "hint": "Hãy quan sát thiết kế và cấu tạo của từng loại bóng đèn.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Thiết bị nào sau đây không có bộ phận sinh nhiệt?",
+    "options": [
+      {
+        "text": "Bàn là điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Nồi cơm điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Quạt điện",
+        "isCorrect": true
+      },
+      {
+        "text": "Bếp hồng ngoại",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Quạt điện không có bộ phận sinh nhiệt, nó chỉ sử dụng động cơ điện để tạo luồng gió.",
+    "hint": "Hãy nghĩ về chức năng và nguyên lý hoạt động của quạt điện.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nhà bạn Lan có bóng đèn tuýp bị đen hai đầu bóng và khó nháy sáng. Em khuyên bạn nên làm gì?",
+    "options": [
+      {
+        "text": "Lấy chổi lông phủi sạch hai đầu bóng",
+        "isCorrect": false
+      },
+      {
+        "text": "Thay bóng đèn mới vì bóng cũ đã suy giảm chất lượng sắp hỏng",
+        "isCorrect": true
+      },
+      {
+        "text": "Cắm vào ổ điện khác",
+        "isCorrect": false
+      },
+      {
+        "text": "Tiếp tục dùng đến khi không sáng nữa",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Khi bóng đèn tuýp bị đen hai đầu bóng và khó nháy sáng, nó đã suy giảm chất lượng và nên được thay thế bằng bóng đèn mới.",
+    "hint": "Hãy xem xét tình trạng và hiệu suất của bóng đèn trước khi quyết định.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Để nồi cơm điện bền hơn sau khi vo gạo em có thói quen dùng khăn khô lau sạch mặt ngoài ruột nồi. Hành động này đúng hay sai?",
+    "options": [
+      {
+        "text": "Sai vì sẽ làm xước ruột nồi",
+        "isCorrect": false
+      },
+      {
+        "text": "Đúng vì tránh làm ướt mâm nhiệt gây chập cháy hoặc oxi hóa",
+        "isCorrect": true
+      },
+      {
+        "text": "Sai vì lau khô làm nồi khó truyền nhiệt",
+        "isCorrect": false
+      },
+      {
+        "text": "Đúng vì giúp gạo chín nhanh hơn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lau sạch mặt ngoài ruột nồi giúp tránh làm ướt mâm nhiệt, giảm thiểu khả năng chập cháy hoặc oxi hóa.",
+    "hint": "Hãy nghĩ về tác dụng của việc lau khô ruột nồi đối với các bộ phận của nồi cơm điện.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Điểm khác biệt lớn nhất về cách đun nóng của bếp từ so với bếp hồng ngoại là gì?",
+    "options": [
+      {
+        "text": "Bếp từ sinh nhiệt tại mâm rồi truyền lên mặt kính",
+        "isCorrect": false
+      },
+      {
+        "text": "Bếp từ dùng từ trường tạo ra dòng điện phu cô làm nóng trực tiếp đáy nồi mặt kính không nóng",
+        "isCorrect": true
+      },
+      {
+        "text": "Bếp từ dùng lửa",
+        "isCorrect": false
+      },
+      {
+        "text": "Bếp từ tốn thời gian khởi động lâu hơn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bếp từ sử dụng từ trường để tạo ra dòng điện Foucault, làm nóng trực tiếp đáy nồi, trong khi mặt kính không nóng.",
+    "hint": "So sánh cơ chế đun nóng của bếp từ và bếp hồng ngoại.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phong cách thời trang nào thường sử dụng các loại vải như tơ tằm voan lụa có độ rủ mềm mại?",
+    "options": [
+      {
+        "text": "Thể thao",
+        "isCorrect": false
+      },
+      {
+        "text": "Cổ điển",
+        "isCorrect": false
+      },
+      {
+        "text": "Lãng mạn",
+        "isCorrect": true
+      },
+      {
+        "text": "Dân gian",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Phong cách thời trang lãng mạn thường sử dụng các loại vải như tơ tằm, voan, lụa có độ rủ mềm mại.",
+    "hint": "Hãy nghĩ về đặc điểm của phong cách thời trang lãng mạn.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nếu em rút phích cắm điện của bếp hồng ngoại ngay khi vừa bấm nút tắt bếp thì linh kiện nào của bếp dễ bị hỏng nhất?",
+    "options": [
+      {
+        "text": "Phích cắm",
+        "isCorrect": false
+      },
+      {
+        "text": "Dây điện",
+        "isCorrect": false
+      },
+      {
+        "text": "Mâm nhiệt và bo mạch do không được quạt tản nhiệt làm mát",
+        "isCorrect": true
+      },
+      {
+        "text": "Nút bấm trên bảng điều khiển",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Rút phích cắm điện ngay khi vừa bấm nút tắt bếp có thể làm hỏng mâm nhiệt và bo mạch do không được quạt tản nhiệt làm mát.",
+    "hint": "Hãy nghĩ về quá trình tắt bếp và tác động của nó đến các linh kiện.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB07",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nắp nồi cơm điện có đặc điểm gì?",
+    "options": [
+      {
+        "text": "Có van thoát hơi",
+        "isCorrect": true
+      },
+      {
+        "text": "Có bảng điều khiển",
+        "isCorrect": false
+      },
+      {
+        "text": "Có mâm nhiệt",
+        "isCorrect": false
+      },
+      {
+        "text": "Có hình đĩa",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Nắp nồi cơm điện thường có van thoát hơi để điều chỉnh áp suất và hơi nước.",
+    "hint": "Hãy nghĩ về chức năng của nắp nồi cơm điện.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

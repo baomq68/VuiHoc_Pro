@@ -1,0 +1,510 @@
+// ============================================================
+// VuiHoc Pro — API Client (Google Apps Script communication)
+// With In-Memory Caching Layer for optimal Vercel ↔ GAS perf
+// ============================================================
+
+const ApiCache = {
+  _store: new Map(),
+  _ttl: {
+    // Stable data: cache 5 minutes (300s)
+    getSubjects: 300000,
+    getExamPeriods: 300000,
+    getClasses: 300000,
+    getUsers: 120000,
+    getQuizSettings: 120000,
+    getAdminStats: 60000,
+    getTeacherStats: 60000,
+    // Dynamic but cacheable: 30 seconds
+    getQuestionCountsByPeriod: 30000,
+    getQuestions: 30000,
+  },
+
+  _makeKey(action, params) {
+    return action + '|' + JSON.stringify(params || {});
+  },
+
+  get(action, params) {
+    const key = this._makeKey(action, params);
+    const entry = this._store.get(key);
+    if (!entry) return null;
+    if (Date.now() > entry.expiry) {
+      this._store.delete(key);
+      return null;
+    }
+    return entry.data;
+  },
+
+  set(action, params, data) {
+    const ttl = this._ttl[action];
+    if (!ttl) return; // Don't cache actions without TTL
+    const key = this._makeKey(action, params);
+    this._store.set(key, { data, expiry: Date.now() + ttl });
+  },
+
+  // Invalidate caches that match a prefix (e.g. after write operations)
+  invalidate(actionPrefix) {
+    for (const key of this._store.keys()) {
+      if (key.startsWith(actionPrefix)) {
+        this._store.delete(key);
+      }
+    }
+  },
+
+  // Invalidation map: write action → which read caches to clear
+  _invalidationMap: {
+    createQuestion: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    updateQuestion: ['getQuestions', 'getQuestionCountsByPeriod'],
+    deleteQuestion: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    bulkCreateQuestions: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    createUser: ['getUsers', 'getAdminStats'],
+    updateUser: ['getUsers'],
+    deleteUser: ['getUsers', 'getAdminStats'],
+    createSubject: ['getSubjects', 'getAdminStats'],
+    updateSubject: ['getSubjects'],
+    createClass: ['getClasses'],
+    updateClass: ['getClasses'],
+    saveQuizSetting: ['getQuizSettings'],
+    deleteQuizSetting: ['getQuizSettings'],
+    createExamPeriod: ['getExamPeriods'],
+    updateExamPeriod: ['getExamPeriods'],
+    saveResult: ['getStudentResults', 'getClassResults', 'getTeacherStats'],
+  },
+
+  onWrite(action) {
+    const targets = this._invalidationMap[action];
+    if (targets) {
+      targets.forEach(t => this.invalidate(t));
+    }
+  },
+
+  clear() {
+    this._store.clear();
+  },
+};
+
+const Api = {
+  loading: false,
+
+  /**
+   * Make a GET request to Google Apps Script (with caching)
+   */
+  async get(action, params = {}) {
+    // Check cache first
+    const cached = ApiCache.get(action, params);
+    if (cached !== null) {
+      return cached;
+    }
+    const result = await this._request('GET', action, params);
+    ApiCache.set(action, params, result);
+    return result;
+  },
+
+  /**
+   * Make a POST (write) request — auto-invalidates related caches
+   */
+  async post(action, data = {}) {
+    const result = await this._request('POST', action, data);
+    ApiCache.onWrite(action);
+    return result;
+  },
+
+  /**
+   * Internal request handler
+   */
+  async _request(method, action, payload = {}) {
+    if (!CONFIG.API_URL) {
+      // Demo mode — use local mock data
+      return this._mockRequest(action, payload);
+    }
+
+    this.loading = true;
+    try {
+      let url = CONFIG.API_URL;
+      let options = {
+        redirect: 'follow',
+      };
+
+      if (method === 'GET') {
+        const params = new URLSearchParams({ action, _t: new Date().getTime(), ...payload });
+        url += '?' + params.toString();
+        options.method = 'GET';
+      } else {
+        options.method = 'POST';
+        options.headers = { 'Content-Type': 'text/plain' };
+        options.body = JSON.stringify({ action, ...payload });
+      }
+
+      const response = await fetch(url, options);
+      const result = await response.json();
+
+      if (result.error) {
+        throw new Error(result.error);
+      }
+
+      return result.data || result;
+    } catch (error) {
+      console.error(`API Error [${action}]:`, error);
+      throw error;
+    } finally {
+      this.loading = false;
+    }
+  },
+
+  /**
+   * Mock data for demo/development mode (when no API_URL is set)
+   */
+  async _mockRequest(action, payload) {
+    await Utils.sleep(300); // Simulate network delay
+
+    switch (action) {
+      // ── Auth ──
+      case 'login':
+        return this._mockLogin(payload);
+      case 'adminLogin':
+        return this._mockAdminLogin(payload);
+
+      // ── Users ──
+      case 'getUsers':
+        return MockData.users;
+      case 'createUser':
+        return this._mockCreateUser(payload);
+      case 'updateUser':
+        return { success: true };
+      case 'resetCode':
+        return { success: true, newCode: Utils.generateCode(6) };
+
+      // ── Classes ──
+      case 'getClasses':
+        return MockData.classes;
+      case 'createClass':
+        return { success: true, id: Utils.uuid() };
+
+      // ── Subjects ──
+      case 'getSubjects':
+        return MockData.subjects.filter(s =>
+          payload.gradeLevel ? s.gradeLevel === Number(payload.gradeLevel) : true
+        );
+      case 'createSubject':
+        return { success: true, id: Utils.uuid() };
+
+      // ── Exam Periods ──
+      case 'getExamPeriods':
+        return MockData.examPeriods;
+      case 'createExamPeriod':
+        return { success: true, id: Utils.uuid() };
+
+      // ── Questions ──
+      case 'getQuestions':
+        return MockData.questions.filter(q => {
+          if (payload.subjectId && q.subjectId !== payload.subjectId) return false;
+          if (payload.examPeriodId && q.examPeriodId !== payload.examPeriodId) return false;
+          return true;
+        });
+      case 'getRandomQuestions':
+        return this._mockGetRandomQuestions(payload);
+      case 'createQuestion':
+        return { success: true, id: Utils.uuid() };
+      case 'updateQuestion':
+        return { success: true };
+      case 'getQuestionCountsByPeriod': {
+        const counts = {};
+        MockData.questions
+          .filter(q => q.status === 'active' && (!payload.examPeriodId || q.examPeriodId === payload.examPeriodId))
+          .forEach(q => { counts[q.subjectId] = (counts[q.subjectId] || 0) + 1; });
+        return counts;
+      }
+
+      // ── Quiz Settings ──
+      case 'getQuizSettings':
+        return MockData.quizSettings;
+      case 'saveQuizSetting':
+        return { success: true };
+
+      // ── Results ──
+      case 'saveResult':
+        return { success: true, id: Utils.uuid() };
+      case 'getStudentResults':
+        return MockData.results.filter(r => r.studentId === payload.studentId);
+      case 'getClassResults':
+        return MockData.results;
+
+      // ── Dashboard Stats ──
+      case 'getAdminStats':
+        return {
+          totalTeachers: MockData.users.filter(u => u.role === 'teacher').length,
+          totalStudents: MockData.users.filter(u => u.role === 'student').length,
+          totalQuestions: MockData.questions.length,
+          totalSubjects: MockData.subjects.length,
+        };
+      case 'getTeacherStats':
+        return this._mockTeacherStats(payload);
+
+      default:
+        return { success: true };
+    }
+  },
+
+  _mockLogin(payload) {
+    const user = MockData.users.find(u => u.code === payload.code && u.status === 'active');
+    if (!user) throw new Error('Mã đăng nhập không hợp lệ!');
+    return user;
+  },
+
+  _mockAdminLogin(payload) {
+    if (payload.username === CONFIG.DEFAULT_ADMIN.username && payload.password === CONFIG.DEFAULT_ADMIN.password) {
+      return { id: 'admin-001', name: 'Quản trị viên', role: 'admin', email: 'admin@vuihoc.pro' };
+    }
+    throw new Error('Tài khoản hoặc mật khẩu không đúng!');
+  },
+
+  _mockCreateUser(payload) {
+    const code = Utils.generateCode(6);
+    return { success: true, id: Utils.uuid(), code };
+  },
+
+  _mockGetRandomQuestions(payload) {
+    let questions = MockData.questions.filter(q => {
+      if (payload.subjectId && q.subjectId !== payload.subjectId) return false;
+      if (payload.examPeriodId && q.examPeriodId !== payload.examPeriodId) return false;
+      if (q.status !== 'active') return false;
+      return true;
+    });
+    questions = Utils.shuffleArray(questions);
+    const count = payload.count || 10;
+    return questions.slice(0, count).map(q => ({
+      ...q,
+      options: q.options ? Utils.shuffleArray(q.options) : q.options,
+      matchingPairs: q.matchingPairs ? Utils.shuffleArray(q.matchingPairs) : q.matchingPairs,
+    }));
+  },
+
+  _mockTeacherStats(payload) {
+    return {
+      subjectStats: MockData.subjects.filter(s => s.gradeLevel === 6).map(s => ({
+        subjectId: s.id,
+        subjectName: s.name,
+        totalQuestions: MockData.questions.filter(q => q.subjectId === s.id).length,
+        totalAttempts: Math.floor(Math.random() * 50),
+      })),
+      topStudents: MockData.users
+        .filter(u => u.role === 'student')
+        .slice(0, 5)
+        .map(u => ({
+          ...u,
+          avgScore: (Math.random() * 4 + 6).toFixed(1),
+          totalTime: Math.floor(Math.random() * 7200),
+        })),
+      mostPracticed: 'Toán',
+    };
+  },
+};
+
+// ============================================================
+// Mock Data for Demo Mode
+// ============================================================
+const MockData = {
+  users: [
+    { id: 'T001', code: 'Gv2025', name: 'Cô Nguyễn Thị Lan', email: 'lan@school.edu.vn', role: 'teacher', classId: 'C6A1', status: 'active' },
+    { id: 'T002', code: 'Gv2026', name: 'Thầy Trần Văn Minh', email: 'minh@school.edu.vn', role: 'teacher', classId: 'C6A2', status: 'active' },
+    { id: 'S001', code: 'Hs2025', name: 'Nguyễn Minh Bảo', email: 'bao@parent.com', role: 'student', classId: 'C6A1', teacherId: 'T001', status: 'active' },
+    { id: 'S002', code: 'Hs2026', name: 'Trần Thị Mai', email: 'mai@parent.com', role: 'student', classId: 'C6A1', teacherId: 'T001', status: 'active' },
+    { id: 'S003', code: 'Hs2027', name: 'Lê Văn An', email: 'an@parent.com', role: 'student', classId: 'C6A1', teacherId: 'T001', status: 'active' },
+    { id: 'S004', code: 'Hs2028', name: 'Phạm Thùy Linh', email: 'linh@parent.com', role: 'student', classId: 'C6A2', teacherId: 'T002', status: 'active' },
+    { id: 'S005', code: 'Hs2029', name: 'Hoàng Đức Anh', email: 'duccanh@parent.com', role: 'student', classId: 'C6A2', teacherId: 'T002', status: 'active' },
+  ],
+
+  classes: [
+    { id: 'C6A1', gradeLevel: 6, name: 'Lớp 6A1', teacherId: 'T001', status: 'active' },
+    { id: 'C6A2', gradeLevel: 6, name: 'Lớp 6A2', teacherId: 'T002', status: 'active' },
+    { id: 'C1A1', gradeLevel: 1, name: 'Lớp 1A1', teacherId: null, status: 'active' },
+  ],
+
+  subjects: [
+    { id: 'SUB01', name: 'Toán', gradeLevel: 6, icon: '🔢', color: 'var(--subject-math)', status: 'active' },
+    { id: 'SUB02', name: 'Tiếng Anh', gradeLevel: 6, icon: '🌍', color: 'var(--subject-english)', status: 'active' },
+    { id: 'SUB03', name: 'Khoa học Tự nhiên', gradeLevel: 6, icon: '🔬', color: 'var(--subject-science)', status: 'active' },
+    { id: 'SUB04', name: 'Lịch sử và Địa lí', gradeLevel: 6, icon: '🗺️', color: 'var(--subject-history)', status: 'active' },
+    { id: 'SUB05', name: 'Ngữ văn', gradeLevel: 6, icon: '📖', color: 'var(--subject-literature)', status: 'active' },
+    { id: 'SUB06', name: 'GDCD', gradeLevel: 6, icon: '⚖️', color: 'var(--subject-civics)', status: 'active' },
+    { id: 'SUB07', name: 'Công nghệ', gradeLevel: 6, icon: '⚙️', color: 'var(--subject-technology)', status: 'active' },
+  ],
+
+  examPeriods: [
+    { id: 'EP01', name: 'Giữa kỳ 1', gradeLevel: 6, status: 'active' },
+    { id: 'EP02', name: 'Cuối kỳ 1', gradeLevel: 6, status: 'active' },
+    { id: 'EP03', name: 'Giữa kỳ 2', gradeLevel: 6, status: 'active' },
+    { id: 'EP04', name: 'Cuối kỳ 2', gradeLevel: 6, status: 'active' },
+    { id: 'EP05', name: 'Đánh giá năng lực', gradeLevel: 6, status: 'active' },
+  ],
+
+  questions: [
+    // Math questions
+    {
+      id: 'Q001', subjectId: 'SUB01', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Kết quả của phép tính (-3) × (-5) là bao nhiêu?',
+      questionImage: null,
+      options: [
+        { text: '15', isCorrect: true },
+        { text: '-15', isCorrect: false },
+        { text: '8', isCorrect: false },
+        { text: '-8', isCorrect: false },
+      ],
+      explanation: 'Khi nhân hai số nguyên âm, kết quả là số dương. (-3) × (-5) = 15',
+      hint: 'Nhớ quy tắc: Âm nhân Âm bằng Dương',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    {
+      id: 'Q002', subjectId: 'SUB01', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Phân số nào sau đây bằng 3/4?',
+      questionImage: null,
+      options: [
+        { text: '6/8', isCorrect: true },
+        { text: '4/3', isCorrect: false },
+        { text: '9/16', isCorrect: false },
+        { text: '5/7', isCorrect: false },
+      ],
+      explanation: '3/4 = (3×2)/(4×2) = 6/8. Hai phân số bằng nhau khi tích chéo bằng nhau: 3×8 = 4×6 = 24',
+      hint: 'Hãy thử nhân tử số và mẫu số của 3/4 với cùng một số',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    {
+      id: 'Q003', subjectId: 'SUB01', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Diện tích hình tròn có bán kính r = 7 cm là bao nhiêu? (lấy π ≈ 22/7)',
+      questionImage: null,
+      options: [
+        { text: '154 cm²', isCorrect: true },
+        { text: '44 cm²', isCorrect: false },
+        { text: '49 cm²', isCorrect: false },
+        { text: '308 cm²', isCorrect: false },
+      ],
+      explanation: 'S = π × r² = 22/7 × 7² = 22/7 × 49 = 22 × 7 = 154 cm²',
+      hint: 'Công thức diện tích hình tròn: S = π × r²',
+      difficulty: 'medium', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    // English questions
+    {
+      id: 'Q004', subjectId: 'SUB02', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Choose the correct answer: She _____ to school every day.',
+      questionImage: null,
+      options: [
+        { text: 'goes', isCorrect: true },
+        { text: 'go', isCorrect: false },
+        { text: 'going', isCorrect: false },
+        { text: 'gone', isCorrect: false },
+      ],
+      explanation: 'With "She" (third person singular), we use "goes" in simple present tense.',
+      hint: 'Think about the subject-verb agreement in present simple.',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    {
+      id: 'Q005', subjectId: 'SUB02', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'fill_blank',
+      questionText: 'Complete the sentence: My mother is a _____. She works at a hospital.',
+      questionImage: null,
+      correctAnswer: 'doctor',
+      options: [
+        { text: 'doctor' },
+        { text: 'teacher' },
+        { text: 'student' },
+        { text: 'nurse' },
+      ],
+      explanation: 'A doctor is a person who works at a hospital to treat patients.',
+      hint: 'Think about who works at a hospital.',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    {
+      id: 'Q006', subjectId: 'SUB02', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'matching',
+      questionText: 'Match the English words with their Vietnamese meanings:',
+      questionImage: null,
+      matchingPairs: [
+        { left: 'Apple', right: 'Quả táo' },
+        { left: 'Banana', right: 'Quả chuối' },
+        { left: 'Orange', right: 'Quả cam' },
+        { left: 'Grape', right: 'Quả nho' },
+      ],
+      explanation: 'Apple = Quả táo, Banana = Quả chuối, Orange = Quả cam, Grape = Quả nho',
+      hint: 'Try to recall the fruits you learned in Unit 5.',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    // Science questions
+    {
+      id: 'Q007', subjectId: 'SUB03', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Tế bào thực vật khác tế bào động vật ở điểm nào?',
+      questionImage: null,
+      options: [
+        { text: 'Có thành tế bào và lục lạp', isCorrect: true },
+        { text: 'Có nhân tế bào', isCorrect: false },
+        { text: 'Có màng tế bào', isCorrect: false },
+        { text: 'Có tế bào chất', isCorrect: false },
+      ],
+      explanation: 'Tế bào thực vật có thành tế bào (bằng xenlulozo), lục lạp (chứa diệp lục) và không bào lớn, đây là những thành phần mà tế bào động vật không có.',
+      hint: 'Hãy nghĩ về thành phần giúp cây xanh quang hợp.',
+      difficulty: 'medium', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    {
+      id: 'Q008', subjectId: 'SUB03', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Vật chất được cấu tạo từ các hạt rất nhỏ gọi là gì?',
+      questionImage: null,
+      options: [
+        { text: 'Nguyên tử và phân tử', isCorrect: true },
+        { text: 'Tế bào', isCorrect: false },
+        { text: 'Vi khuẩn', isCorrect: false },
+        { text: 'Hạt nhân', isCorrect: false },
+      ],
+      explanation: 'Mọi vật chất đều được cấu tạo từ các nguyên tử. Các nguyên tử có thể liên kết với nhau tạo thành phân tử.',
+      hint: 'Đây là kiến thức cơ bản về cấu tạo vật chất trong chương đầu.',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    // History & Geography
+    {
+      id: 'Q009', subjectId: 'SUB04', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Nhà nước Âu Lạc do ai thành lập?',
+      questionImage: null,
+      options: [
+        { text: 'Thục Phán (An Dương Vương)', isCorrect: true },
+        { text: 'Hùng Vương', isCorrect: false },
+        { text: 'Triệu Đà', isCorrect: false },
+        { text: 'Lý Bí', isCorrect: false },
+      ],
+      explanation: 'Năm 208 TCN, Thục Phán đánh bại Hùng Vương thứ 18, lập ra nhà nước Âu Lạc, tự xưng An Dương Vương, đóng đô ở Cổ Loa (Đông Anh, Hà Nội ngày nay).',
+      hint: 'Đây là nhà nước tiếp theo sau nhà nước Văn Lang.',
+      difficulty: 'medium', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+    // GDCD
+    {
+      id: 'Q010', subjectId: 'SUB06', examPeriodId: 'EP04', teacherId: 'T001',
+      type: 'multiple_choice',
+      questionText: 'Tự lập là gì?',
+      questionImage: null,
+      options: [
+        { text: 'Tự mình lo liệu, tạo dựng cuộc sống mà không dựa dẫm vào người khác', isCorrect: true },
+        { text: 'Không bao giờ nhờ ai giúp đỡ', isCorrect: false },
+        { text: 'Sống xa gia đình và bạn bè', isCorrect: false },
+        { text: 'Chỉ làm những việc mình thích', isCorrect: false },
+      ],
+      explanation: 'Tự lập là tự mình lo liệu, tạo dựng cuộc sống. Người tự lập vẫn có thể nhờ sự giúp đỡ khi cần, nhưng không phụ thuộc hoàn toàn vào người khác.',
+      hint: 'Tự lập khác với cô lập. Tự lập nghĩa là tự mình có thể lo được cho bản thân.',
+      difficulty: 'easy', status: 'active', validFrom: '2026-01-01', validTo: '2026-12-31',
+    },
+  ],
+
+  quizSettings: [
+    { id: 'QS01', teacherId: 'T001', subjectId: 'SUB01', examPeriodId: 'EP04', classId: 'C6A1', minQuestions: 10 },
+    { id: 'QS02', teacherId: 'T001', subjectId: 'SUB02', examPeriodId: 'EP04', classId: 'C6A1', minQuestions: 8 },
+    { id: 'QS03', teacherId: 'T001', subjectId: 'SUB03', examPeriodId: 'EP04', classId: 'C6A1', minQuestions: 10 },
+  ],
+
+  results: [
+    { id: 'R001', studentId: 'S001', studentName: 'Nguyễn Minh Bảo', subjectId: 'SUB01', subjectName: 'Toán', examPeriodId: 'EP04', classId: 'C6A1', date: '2026-04-15', startTime: '2026-04-15T08:00:00', endTime: '2026-04-15T08:25:00', durationSeconds: 1500, totalQuestions: 10, correctCount: 8, wrongCount: 2, score: 8.0, percentage: 80 },
+    { id: 'R002', studentId: 'S001', studentName: 'Nguyễn Minh Bảo', subjectId: 'SUB02', subjectName: 'Tiếng Anh', examPeriodId: 'EP04', classId: 'C6A1', date: '2026-04-16', startTime: '2026-04-16T09:00:00', endTime: '2026-04-16T09:20:00', durationSeconds: 1200, totalQuestions: 8, correctCount: 6, wrongCount: 2, score: 7.5, percentage: 75 },
+    { id: 'R003', studentId: 'S002', studentName: 'Trần Thị Mai', subjectId: 'SUB01', subjectName: 'Toán', examPeriodId: 'EP04', classId: 'C6A1', date: '2026-04-15', startTime: '2026-04-15T10:00:00', endTime: '2026-04-15T10:30:00', durationSeconds: 1800, totalQuestions: 10, correctCount: 9, wrongCount: 1, score: 9.0, percentage: 90 },
+  ],
+};

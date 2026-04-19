@@ -1,0 +1,1095 @@
+// ============================================================
+// VuiHoc Pro — Teacher Dashboard & Pages
+// ============================================================
+
+const TeacherDashboard = {
+  async render() {
+    const user = Auth.getCurrentUser();
+    return `
+      <div class="layout-admin">
+        ${TeacherDashboard.renderSidebar('dashboard')}
+        <div class="main-content">
+          <div class="page-header">
+            <div class="flex justify-between items-center">
+              <div>
+                <h1 class="page-title">Xin chào, ${Utils.escapeHTML(user?.name || 'Thầy/Cô')}! 👋</h1>
+                <p class="page-subtitle">Dashboard giáo viên — Quản lý bài tập và theo dõi học sinh</p>
+              </div>
+              <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+            </div>
+          </div>
+
+          <!-- Subject Cards with Question Count -->
+          <h3 class="mb-4">📚 Môn học & Ngân hàng câu hỏi</h3>
+          <div class="grid-auto mb-8 stagger-children" id="teacher-subjects">
+            <div class="card skeleton" style="height: 150px;"></div>
+          </div>
+
+          <!-- Quick Stats -->
+          <h3 class="mb-4">📊 Tổng quan nhanh</h3>
+          <div class="grid-3 mb-6" id="teacher-quick-stats">
+            <div class="card skeleton" style="height: 100px;"></div>
+            <div class="card skeleton" style="height: 100px;"></div>
+            <div class="card skeleton" style="height: 100px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="TeacherDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  async afterRender() {
+    try {
+      const stats = await Api.get('getTeacherStats', {});
+      this._renderSubjects(stats.subjectStats || []);
+      this._renderQuickStats(stats);
+    } catch (e) {
+      console.error(e);
+    }
+  },
+
+  _renderSubjects(subjectStats) {
+    const container = document.getElementById('teacher-subjects');
+    if (!container) return;
+
+    if (subjectStats.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-state-text">Không có môn học nào.</div></div>';
+      return;
+    }
+
+    container.innerHTML = subjectStats.map((s, i) => {
+      const style = Utils.getSubjectStyle(s.subjectName);
+      return `
+        <div class="card card-subject animate-fade-in-up hover-scale" style="animation-delay: ${i * 0.05}s; cursor: pointer" onclick="Router.navigate('/teacher/questions?subjectId=${s.subjectId}')">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: ${style.color}; border-radius: var(--radius-lg) var(--radius-lg) 0 0;"></div>
+          <span class="subject-icon">${style.icon}</span>
+          <div class="subject-name">${Utils.escapeHTML(s.subjectName)}</div>
+          <div class="subject-count">${s.totalQuestions} câu hỏi</div>
+          <div class="badge badge-info mt-2">${s.totalAttempts} lượt ôn tập</div>
+        </div>
+      `;
+    }).join('');
+  },
+
+  _renderQuickStats(stats) {
+    const container = document.getElementById('teacher-quick-stats');
+    if (!container) return;
+
+    const topStudents = stats.topStudents || [];
+    container.innerHTML = `
+      <div class="card p-6 animate-fade-in-up">
+        <h4 class="mb-3">🏆 Môn ôn tập nhiều nhất</h4>
+        <p class="font-extrabold" style="font-size: var(--font-size-xl); color: var(--primary);">${Utils.escapeHTML(stats.mostPracticed || 'N/A')}</p>
+      </div>
+      <div class="card p-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+        <h4 class="mb-3">⭐ Top 5 Điểm Cao</h4>
+        ${topStudents.length > 0 ? topStudents.slice(0, 5).map((s, i) => `
+          <div class="flex justify-between items-center mb-1" style="font-size: var(--font-size-sm);">
+            <span>${i + 1}. ${Utils.escapeHTML(s.name)}</span>
+            <span class="badge badge-success">${s.avgScore}</span>
+          </div>
+        `).join('') : '<p class="text-muted">Chưa có dữ liệu</p>'}
+      </div>
+      <div class="card p-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+        <h4 class="mb-3">⏱️ Top 5 Luyện Tập</h4>
+        ${topStudents.length > 0 ? topStudents.slice(0, 5).map((s, i) => `
+          <div class="flex justify-between items-center mb-1" style="font-size: var(--font-size-sm);">
+            <span>${i + 1}. ${Utils.escapeHTML(s.name)}</span>
+            <span class="text-muted">${Utils.formatDuration(s.totalTime)}</span>
+          </div>
+        `).join('') : '<p class="text-muted">Chưa có dữ liệu</p>'}
+      </div>
+    `;
+  },
+
+  renderSidebar(activePage = '') {
+    const links = [
+      { id: 'dashboard', icon: '📊', label: 'Dashboard', path: '/teacher' },
+      { id: 'questions', icon: '❓', label: 'Câu hỏi', path: '/teacher/questions' },
+      { id: 'settings', icon: '⚙️', label: 'Thiết lập bài thi', path: '/teacher/quiz-settings' },
+      { id: 'stats', icon: '📈', label: 'Thống kê học sinh', path: '/teacher/stats' },
+    ];
+
+    return `
+      <aside class="sidebar" id="admin-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <span class="sidebar-brand-icon">${CONFIG.APP_ICON}</span>
+            <span>${CONFIG.APP_NAME}</span>
+          </div>
+          <div class="sidebar-role">Giáo viên</div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Quản lý</div>
+            ${links.map(l => `
+              <button class="sidebar-link ${activePage === l.id ? 'active' : ''}" onclick="Router.navigate('${l.path}')">
+                <span class="sidebar-link-icon">${l.icon}</span>
+                <span>${l.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="sidebar-link" onclick="Auth.logout()">
+            <span class="sidebar-link-icon">🚪</span>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </aside>
+    `;
+  },
+
+  toggleSidebar() {
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    sidebar?.classList.toggle('open');
+    backdrop?.classList.toggle('show');
+  },
+};
+
+// ============================================================
+// Teacher Questions Management
+// ============================================================
+const TeacherQuestions = {
+  questions: [],
+  filteredQuestions: [],
+  subjects: [],
+  examPeriods: [],
+  currentFilters: { subjectId: '', examPeriodId: '' },
+
+  async render(params = {}) {
+    // Keep parameters from route
+    this.currentFilters.subjectId = params.subjectId || '';
+    
+    return `
+      <div class="layout-admin">
+        ${TeacherDashboard.renderSidebar('questions')}
+        <div class="main-content" style="height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0;">
+          <div class="questions-sticky-top" style="flex-shrink: 0; padding-bottom: var(--space-4); background: var(--bg-body); position: relative; z-index: 20;">
+            <div class="page-header flex justify-between items-center" style="margin-bottom: var(--space-4);">
+              <div>
+                <h1 class="page-title">❓ Ngân hàng câu hỏi</h1>
+                <p class="page-subtitle">Tạo và quản lý bộ câu hỏi ôn tập</p>
+              </div>
+              <div class="flex gap-3">
+                <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+                <button class="btn btn-primary btn-sm" onclick="TeacherQuestions.showCreateModal()">+ Tạo câu hỏi</button>
+              </div>
+            </div>
+            
+            <div class="card bg-surface p-4 flex gap-4" style="align-items: flex-end; margin-bottom: 0;">
+            <div class="form-group mb-0" style="flex: 1;">
+              <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Lọc theo Môn học</label>
+              <select class="form-select" id="filter-subject" onchange="TeacherQuestions.onFilterChange()">
+                <option value="">-- Tất cả môn học --</option>
+              </select>
+            </div>
+            <div class="form-group mb-0" style="flex: 1;">
+              <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Lọc theo Kỳ thi</label>
+              <select class="form-select" id="filter-examPeriod" onchange="TeacherQuestions.onFilterChange()">
+                <option value="">-- Tất cả kỳ thi --</option>
+              </select>
+            </div>
+            </div>
+          </div> <!-- Close .questions-sticky-top -->
+          
+          <div id="questions-container" style="flex: 1; overflow-y: auto; padding-bottom: var(--space-8); padding-top: var(--space-4);">
+            <div class="skeleton" style="height: 300px;"></div>
+          </div>
+        </div> <!-- Close .main-content -->
+      </div> <!-- Close .layout-admin -->
+
+      <!-- Question Modal -->
+      <div class="modal-overlay" id="question-modal" style="display: none;" onclick="TeacherQuestions.closeModal()">
+        <div class="modal" style="max-width: 800px; width: 95%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 id="question-modal-title">Tạo câu hỏi mới</h3>
+            <button class="modal-close" onclick="TeacherQuestions.closeModal()">✕</button>
+          </div>
+          <div class="modal-body">
+            <form id="question-form" onsubmit="event.preventDefault(); TeacherQuestions.saveQuestion();">
+              <input type="hidden" id="question-id">
+              
+              <div class="grid-3 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Môn học *</label>
+                  <select class="form-select" id="question-subjectId" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kỳ thi *</label>
+                  <select class="form-select" id="question-examPeriodId" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Độ khó *</label>
+                  <select class="form-select" id="question-difficulty" required>
+                    <option value="easy">Dễ</option>
+                    <option value="medium">Trung bình</option>
+                    <option value="hard">Khó</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Dạng câu hỏi *</label>
+                  <select class="form-select" id="question-type" required onchange="TeacherQuestions.onTypeChange()">
+                    <option value="multiple_choice">Trắc nghiệm nhiều lựa chọn</option>
+                    <option value="true_false">Trắc nghiệm Đúng/Sai</option>
+                    <option value="fill_blank">Tự điền từ (Tự luận)</option>
+                    <option value="matching">Ghép nối (Nối từ)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Trạng thái *</label>
+                  <select class="form-select" id="question-status" required>
+                    <option value="active">Hoạt động</option>
+                    <option value="inactive">Tắt</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Nội dung câu hỏi *</label>
+                <textarea class="form-input" id="question-text" rows="3" required></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Hình ảnh minh hoạ (URL hoặc File)</label>
+                <div style="display: flex; gap: var(--space-2);">
+                  <input type="text" class="form-input flex-1" id="question-image" placeholder="https://drive.google.com/... (URL)">
+                  <input type="file" id="question-image-file" accept="image/*" style="display:none" onchange="TeacherQuestions.onImageSelected(this)">
+                  <button type="button" class="btn btn-outline" style="white-space: nowrap;" onclick="document.getElementById('question-image-file').click()">📂 Tại máy</button>
+                </div>
+                <div id="image-preview-container" style="margin-top: var(--space-2); display: none; position: relative; width: fit-content;">
+                  <img id="image-preview" src="" style="max-height: 100px; border-radius: 4px; border: 1px solid var(--border);" alt="Preview">
+                  <button type="button" class="btn btn-ghost btn-sm text-danger" style="position: absolute; top: -10px; right: -10px; background: white; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" onclick="TeacherQuestions.clearImageFile()">✕</button>
+                </div>
+              </div>
+
+              <div class="card bg-surface mb-4" style="border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); padding: var(--space-4);">
+                <div class="flex justify-between items-center mb-4">
+                  <h4 id="options-title" style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Tùy chọn trả lời (Đánh dấu ✔ vào đáp án ĐÚNG)</h4>
+                </div>
+                <div id="options-container" class="grid-2 stagger-children" style="gap: var(--space-3);">
+                  <!-- Dynamic options injected here -->
+                </div>
+                <button type="button" class="btn w-full mt-4 flex items-center justify-center gap-2 animate-fade-in-up" 
+                        style="background: transparent; border: 2px dashed var(--border); color: var(--text-secondary); transition: all 0.2s;"
+                        onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';"
+                        onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text-secondary)';"
+                        onclick="TeacherQuestions.addOption()" id="btn-add-option">
+                  <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                  Thêm lựa chọn
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Giải thích đáp án</label>
+                <textarea class="form-input" id="question-explanation" rows="2" placeholder="Giải thích vì sao đúng..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Gợi ý cách làm</label>
+                <input type="text" class="form-input" id="question-hint" placeholder="Gợi ý...">
+              </div>
+
+              <div class="modal-footer mt-6">
+                <button type="button" class="btn btn-ghost" onclick="TeacherQuestions.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="question-submit-btn">Lưu câu hỏi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="TeacherDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  async afterRender(params = {}) {
+    if (params.subjectId) this.currentFilters.subjectId = params.subjectId;
+    
+    try {
+      const [questions, subjects, examPeriods] = await Promise.all([
+        Api.get('getQuestions', {}),
+        Api.get('getSubjects', {}),
+        Api.get('getExamPeriods', {})
+      ]);
+      this.questions = questions;
+      this.subjects = subjects.filter(s => s.status === 'active');
+      this.examPeriods = examPeriods.filter(ep => ep.status === 'active');
+      
+      this._renderDropdowns();
+      this.applyFilters();
+    } catch (e) {
+      Toast.error('Không thể tải dữ liệu câu hỏi', 'Lỗi');
+    }
+  },
+
+  onFilterChange() {
+    this.currentFilters.subjectId = document.getElementById('filter-subject').value;
+    this.currentFilters.examPeriodId = document.getElementById('filter-examPeriod').value;
+    this.applyFilters();
+  },
+  
+  applyFilters() {
+    this.filteredQuestions = this.questions.filter(q => {
+      if (this.currentFilters.subjectId && q.subjectId !== this.currentFilters.subjectId) return false;
+      if (this.currentFilters.examPeriodId && q.examPeriodId !== this.currentFilters.examPeriodId) return false;
+      return true;
+    });
+    this._renderQuestions();
+  },
+
+  _renderDropdowns() {
+    const sjSelect = document.getElementById('question-subjectId');
+    const epSelect = document.getElementById('question-examPeriodId');
+    const filterSj = document.getElementById('filter-subject');
+    const filterEp = document.getElementById('filter-examPeriod');
+    
+    const subjectOpts = this.subjects.map(s => `<option value="${s.id}">${Utils.escapeHTML(s.name)} (Khối ${s.gradeLevel})</option>`).join('');
+    const periodOpts = this.examPeriods.map(e => `<option value="${e.id}">${Utils.escapeHTML(e.name)} (Khối ${e.gradeLevel})</option>`).join('');
+
+    if (sjSelect) sjSelect.innerHTML = subjectOpts;
+    if (epSelect) epSelect.innerHTML = periodOpts;
+    
+    // For Filters, preserve the empty 'All' option
+    if (filterSj) {
+      filterSj.innerHTML = '<option value="">-- Tất cả môn học --</option>' + subjectOpts;
+      filterSj.value = this.currentFilters.subjectId;
+    }
+    if (filterEp) {
+      filterEp.innerHTML = '<option value="">-- Tất cả kỳ thi --</option>' + periodOpts;
+      filterEp.value = this.currentFilters.examPeriodId;
+    }
+  },
+
+  _renderQuestions() {
+    const container = document.getElementById('questions-container');
+    if (!container) return;
+
+    if (this.filteredQuestions.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state p-8">
+          <div class="empty-state-icon">❓</div>
+          <div class="empty-state-title">Chưa có câu hỏi nào</div>
+          <div class="empty-state-text">Không tìm thấy câu hỏi phù hợp với bộ lọc.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="table-container card pb-0 mb-0" style="border: 1px solid var(--border-light); overflow: visible;">
+        <table class="table" style="width: 100%; border-collapse: collapse;">
+          <thead style="position: sticky; top: 0; z-index: 10; background: var(--surface); box-shadow: 0 1px 0 var(--border-light);">
+            <tr>
+              <th style="text-align: center; width: 50px;">#</th>
+              <th style="min-width: 120px;">Môn học</th>
+              <th>Câu hỏi</th>
+              <th style="text-align: center; width: 120px;">Dạng</th>
+              <th style="text-align: center; width: 120px;">Độ khó</th>
+              <th style="text-align: center; width: 150px;">Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${this.filteredQuestions.map((q, i) => {
+              const subjectName = this.subjects.find(s => s.id === q.subjectId)?.name || q.subjectId;
+              const periodName = this.examPeriods.find(ep => ep.id === q.examPeriodId)?.name || '';
+              return `
+              <tr>
+                <td class="text-muted text-center">${i + 1}</td>
+                <td>
+                  <div class="font-semibold" style="color: var(--primary);">${Utils.escapeHTML(subjectName)}</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">${Utils.escapeHTML(periodName)}</div>
+                </td>
+                <td class="font-semibold" style="max-width: 350px;">
+                  <div class="text-truncate">
+                    ${q.questionImage ? '<span title="Có hình ảnh minh hoạ">🖼️</span> ' : ''}
+                    ${Utils.escapeHTML(q.questionText)}
+                  </div>
+                </td>
+                <td class="text-center"><span class="badge badge-primary">${CONFIG.QUESTION_TYPE_LABELS[q.type] || q.type}</span></td>
+                <td class="text-center"><span class="badge ${q.difficulty === 'easy' ? 'badge-success' : q.difficulty === 'hard' ? 'badge-danger' : 'badge-warning'}">${CONFIG.DIFFICULTY_LABELS[q.difficulty] || q.difficulty}</span></td>
+                <td class="text-center">
+                  <div class="flex gap-2 justify-center">
+                    <button class="btn btn-ghost btn-sm" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>
+                    <button class="btn btn-ghost btn-sm text-danger" title="Xóa" onclick="TeacherQuestions.deleteQuestion('${q.id}')">
+                      <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `}).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  },
+
+  renderOptionsUI(options) {
+    const container = document.getElementById('options-container');
+    container.innerHTML = options.map((opt, idx) => `
+      <div class="flex items-center gap-3 p-2 border rounded-xl option-row animate-fade-in-up" style="background: var(--surface); box-shadow: var(--shadow-sm); border-color: var(--border-light); transition: all 0.2s;">
+        <label class="flex items-center justify-center cursor-pointer" style="width: 32px; height: 32px; background: var(--surface-hover); border-radius: 50%;">
+          <input type="radio" name="isCorrect" value="${idx}" ${opt.isCorrect ? 'checked' : ''} style="transform: scale(1.3); cursor: pointer; margin: 0;">
+        </label>
+        <input type="text" class="form-input flex-1 option-text border-0 bg-transparent px-2" style="box-shadow: none; font-size: var(--font-size-md);" value="${Utils.escapeHTML(opt.text || '')}" placeholder="Nhập đáp án ${idx + 1}" required>
+        <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px;" title="Xóa" onclick="this.parentElement.remove()">
+          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </button>
+      </div>
+    `).join('');
+  },
+
+  renderTrueFalseUI(options) {
+    const container = document.getElementById('options-container');
+    container.innerHTML = options.map((opt, idx) => `
+      <div class="flex flex-col gap-2 p-3 border rounded-xl option-row w-full animate-fade-in-up" style="background: var(--surface); box-shadow: var(--shadow-sm); border-color: var(--border-light); grid-column: span 2;">
+        <div class="flex items-center gap-3">
+          <input type="text" class="form-input flex-1 option-text border-0 bg-transparent px-2 font-medium" style="box-shadow: none; font-size: var(--font-size-md);" value="${Utils.escapeHTML(opt.text || '')}" placeholder="Nhập mệnh đề (ý) ${idx + 1}" required>
+          <div class="flex border rounded-lg overflow-hidden" style="flex-shrink: 0; background: var(--bg-main); border-color: var(--border-light);">
+            <label class="flex items-center cursor-pointer transition-colors" style="padding: 6px 16px; background: ${opt.isCorrect === true ? 'var(--success)' : 'transparent'};">
+              <input type="radio" class="tf-radio hidden" name="isCorrect_${idx}_${Date.now()}" value="true" ${opt.isCorrect === true ? 'checked' : ''} onchange="this.parentElement.style.background='var(--success)'; this.parentElement.querySelector('span').style.color='white'; this.parentElement.nextElementSibling.nextElementSibling.style.background='transparent'; this.parentElement.nextElementSibling.nextElementSibling.querySelector('span').style.color='var(--text-main)';">
+              <span style="color: ${opt.isCorrect === true ? 'white' : 'var(--text-main)'}; font-weight: 500; font-size: 0.875rem;">Đúng</span>
+            </label>
+            <div style="width: 1px; background: var(--border-light);"></div>
+            <label class="flex items-center cursor-pointer transition-colors" style="padding: 6px 16px; background: ${opt.isCorrect === false ? 'var(--danger)' : 'transparent'};">
+              <input type="radio" class="tf-radio hidden" name="isCorrect_${idx}_${Date.now()}" value="false" ${opt.isCorrect === false ? 'checked' : ''} onchange="this.parentElement.style.background='var(--danger)'; this.parentElement.querySelector('span').style.color='white'; this.parentElement.previousElementSibling.previousElementSibling.style.background='transparent'; this.parentElement.previousElementSibling.previousElementSibling.querySelector('span').style.color='var(--text-main)';">
+              <span style="color: ${opt.isCorrect === false ? 'white' : 'var(--text-main)'}; font-weight: 500; font-size: 0.875rem;">Sai</span>
+            </label>
+          </div>
+          <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px; flex-shrink: 0;" title="Xóa" onclick="this.parentElement.parentElement.remove()">
+            <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+          </button>
+        </div>
+        <div class="mt-1 pl-2 pr-10">
+          <input type="text" class="form-input w-full explanation-text text-sm rounded-lg" style="background: var(--bg-main); border-color: var(--border-light); padding: 8px 12px;" value="${Utils.escapeHTML(opt.explanation || '')}" placeholder="Giải thích cho mệnh đề này (tùy chọn)">
+        </div>
+      </div>
+    `).join('');
+  },
+
+  renderMatchingUI(pairs) {
+    const container = document.getElementById('options-container');
+    container.innerHTML = pairs.map((p, idx) => `
+      <div class="flex items-center gap-3 p-3 border rounded-xl option-row w-full animate-fade-in-up" style="grid-column: span 2; background: var(--surface); box-shadow: var(--shadow-sm); border-color: var(--border-light);">
+        <input type="text" class="form-input flex-1 left-text border-0 bg-surface-hover px-3 rounded-lg" value="${Utils.escapeHTML(p.left || '')}" placeholder="Bắt đầu nhập nội dung bên trái ${idx + 1}" required>
+        <div class="flex items-center justify-center bg-primary-light text-primary rounded-full" style="width: 32px; height: 32px; flex-shrink: 0;">
+          <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </div>
+        <input type="text" class="form-input flex-1 right-text border-0 bg-surface-hover px-3 rounded-lg" value="${Utils.escapeHTML(p.right || '')}" placeholder="Kết nối với đáp án bên phải ${idx + 1}" required>
+        <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px;" title="Xóa" onclick="this.parentElement.remove()">
+          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </button>
+      </div>
+    `).join('');
+  },
+
+  addOption() {
+    const type = document.getElementById('question-type').value;
+    const container = document.getElementById('options-container');
+    if (type === 'matching') {
+      const idx = container.querySelectorAll('.option-row').length;
+      const div = document.createElement('div');
+      div.className = "flex items-center gap-3 p-3 border rounded-xl option-row w-full animate-fade-in-up";
+      div.style.gridColumn = "span 2";
+      div.style.background = "var(--surface)";
+      div.style.boxShadow = "var(--shadow-sm)";
+      div.style.borderColor = "var(--border-light)";
+      div.innerHTML = `
+        <input type="text" class="form-input flex-1 left-text border-0 bg-surface-hover px-3 rounded-lg" placeholder="Bắt đầu nhập nội dung bên trái ${idx + 1}" required>
+        <div class="flex items-center justify-center bg-primary-light text-primary rounded-full" style="width: 32px; height: 32px; flex-shrink: 0;">
+          <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </div>
+        <input type="text" class="form-input flex-1 right-text border-0 bg-surface-hover px-3 rounded-lg" placeholder="Kết nối với đáp án bên phải ${idx + 1}" required>
+        <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px;" title="Xóa" onclick="this.parentElement.remove()">
+          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </button>
+      `;
+      container.appendChild(div);
+    } else if (type === 'true_false') {
+      const idx = container.querySelectorAll('.option-row').length;
+      const ts = Date.now();
+      const div = document.createElement('div');
+      div.className = "flex flex-col gap-2 p-3 border rounded-xl option-row w-full animate-fade-in-up";
+      div.style.gridColumn = "span 2";
+      div.style.background = "var(--surface)";
+      div.style.boxShadow = "var(--shadow-sm)";
+      div.style.borderColor = "var(--border-light)";
+      div.innerHTML = `
+        <div class="flex items-center gap-3">
+          <input type="text" class="form-input flex-1 option-text border-0 bg-transparent px-2 font-medium" style="box-shadow: none; font-size: var(--font-size-md);" placeholder="Nhập mệnh đề (ý) ${idx + 1}" required>
+          <div class="flex border rounded-lg overflow-hidden" style="flex-shrink: 0; background: var(--bg-main); border-color: var(--border-light);">
+            <label class="flex items-center cursor-pointer transition-colors" style="padding: 6px 16px; background: transparent;">
+              <input type="radio" class="tf-radio hidden" name="isCorrect_${idx}_${ts}" value="true" onchange="this.parentElement.style.background='var(--success)'; this.parentElement.querySelector('span').style.color='white'; this.parentElement.nextElementSibling.nextElementSibling.style.background='transparent'; this.parentElement.nextElementSibling.nextElementSibling.querySelector('span').style.color='var(--text-main)';">
+              <span style="color: var(--text-main); font-weight: 500; font-size: 0.875rem;">Đúng</span>
+            </label>
+            <div style="width: 1px; background: var(--border-light);"></div>
+            <label class="flex items-center cursor-pointer transition-colors" style="padding: 6px 16px; background: transparent;">
+              <input type="radio" class="tf-radio hidden" name="isCorrect_${idx}_${ts}" value="false" onchange="this.parentElement.style.background='var(--danger)'; this.parentElement.querySelector('span').style.color='white'; this.parentElement.previousElementSibling.previousElementSibling.style.background='transparent'; this.parentElement.previousElementSibling.previousElementSibling.querySelector('span').style.color='var(--text-main)';">
+              <span style="color: var(--text-main); font-weight: 500; font-size: 0.875rem;">Sai</span>
+            </label>
+          </div>
+          <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px; flex-shrink: 0;" title="Xóa" onclick="this.parentElement.parentElement.remove()">
+            <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+          </button>
+        </div>
+        <div class="mt-1 pl-2 pr-10">
+          <input type="text" class="form-input w-full explanation-text text-sm rounded-lg" style="background: var(--bg-main); border-color: var(--border-light); padding: 8px 12px;" placeholder="Giải thích cho mệnh đề này (tùy chọn)">
+        </div>
+      `;
+      container.appendChild(div);
+    } else {
+      const idx = container.querySelectorAll('.option-row').length;
+      const div = document.createElement('div');
+      div.className = "flex items-center gap-3 p-2 border rounded-xl option-row animate-fade-in-up";
+      div.style.background = "var(--surface)";
+      div.style.boxShadow = "var(--shadow-sm)";
+      div.style.borderColor = "var(--border-light)";
+      div.style.transition = "all 0.2s";
+      div.innerHTML = `
+        <label class="flex items-center justify-center cursor-pointer" style="width: 32px; height: 32px; background: var(--surface-hover); border-radius: 50%;">
+          <input type="radio" name="isCorrect" value="${idx}" style="transform: scale(1.3); cursor: pointer; margin: 0;">
+        </label>
+        <input type="text" class="form-input flex-1 option-text border-0 bg-transparent px-2" style="box-shadow: none; font-size: var(--font-size-md);" placeholder="Nhập đáp án ${idx + 1}" required>
+        <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px;" title="Xóa" onclick="this.parentElement.remove()">
+          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </button>
+      `;
+      container.appendChild(div);
+    }
+  },
+
+  onTypeChange() {
+    const type = document.getElementById('question-type').value;
+    const btnAdd = document.getElementById('btn-add-option');
+    const container = document.getElementById('options-container');
+    const title = document.getElementById('options-title');
+    
+    if (type === 'true_false') {
+      btnAdd.style.display = 'inline-block';
+      if(title) title.textContent = 'Các mệnh đề (Chọn Đúng hoặc Sai cho mỗi ý)';
+      this.renderTrueFalseUI([
+        { text: "", isCorrect: null, explanation: "" },
+        { text: "", isCorrect: null, explanation: "" },
+        { text: "", isCorrect: null, explanation: "" },
+        { text: "", isCorrect: null, explanation: "" }
+      ]);
+    } else if (type === 'multiple_choice') {
+      btnAdd.style.display = 'inline-block';
+      if(title) title.textContent = 'Tùy chọn trả lời (Đánh dấu ✔ vào đáp án ĐÚNG)';
+      this.renderOptionsUI([
+        { text: "", isCorrect: true },
+        { text: "", isCorrect: false },
+        { text: "", isCorrect: false },
+        { text: "", isCorrect: false }
+      ]);
+    } else if (type === 'fill_blank') {
+      btnAdd.style.display = 'none';
+      if(title) title.textContent = 'Đáp án đúng (Điền từ)';
+      container.innerHTML = `
+        <div class="form-group w-full" style="grid-column: span 2; opacity: 1; animation: none;">
+          <textarea class="form-input" id="question-correct-answer" rows="2" placeholder="Nhập đáp án chính xác... (ví dụ: -15,286)" required></textarea>
+        </div>
+      `;
+    } else if (type === 'matching') {
+      btnAdd.style.display = 'inline-block';
+      if(title) title.textContent = 'Các cặp ghép nối (Cột trái - Cột phải)';
+      this.renderMatchingUI([
+        { left: "", right: "" },
+        { left: "", right: "" },
+        { left: "", right: "" }
+      ]);
+    }
+  },
+
+  showCreateModal() {
+    document.getElementById('question-id').value = '';
+    document.getElementById('question-form').reset();
+    document.getElementById('question-image').value = '';
+    this.clearImageFile();
+    document.getElementById('question-modal-title').textContent = 'Tạo câu hỏi mới';
+    this.onTypeChange(); // Initialize defaults for multiple choice
+    document.getElementById('question-modal').style.display = 'flex';
+  },
+
+  editQuestion(id) {
+    const q = this.questions.find(x => x.id === id);
+    if (!q) return;
+    document.getElementById('question-id').value = q.id;
+    document.getElementById('question-subjectId').value = q.subjectId || '';
+    document.getElementById('question-examPeriodId').value = q.examPeriodId || '';
+    document.getElementById('question-difficulty').value = q.difficulty || 'medium';
+    document.getElementById('question-type').value = q.type || 'multiple_choice';
+    document.getElementById('question-status').value = q.status || 'active';
+    document.getElementById('question-text').value = q.questionText || '';
+    document.getElementById('question-image').value = q.questionImage || '';
+    this.clearImageFile();
+    
+    // Show preview if image URL exists
+    if (q.questionImage) {
+      document.getElementById('image-preview').src = Utils.getDirectImageUrl(q.questionImage);
+      document.getElementById('image-preview-container').style.display = 'block';
+    }
+
+    document.getElementById('question-explanation').value = q.explanation || '';
+    document.getElementById('question-hint').value = q.hint || '';
+
+    const btnAdd = document.getElementById('btn-add-option');
+    if (q.type === 'fill_blank') {
+      btnAdd.style.display = 'none';
+    } else {
+      btnAdd.style.display = 'inline-block';
+    }
+    
+    // Call onTypeChange specifically or set up UI specifically
+    const container = document.getElementById('options-container');
+    const title = document.getElementById('options-title');
+    if (q.type === 'true_false') {
+      if(title) title.textContent = 'Các mệnh đề (Chọn Đúng hoặc Sai cho mỗi ý)';
+      this.renderTrueFalseUI(q.options && q.options.length ? q.options : []);
+    } else if (q.type === 'multiple_choice') {
+      if(title) title.textContent = 'Tùy chọn trả lời (Đánh dấu ✔ vào đáp án ĐÚNG)';
+      this.renderOptionsUI(q.options && q.options.length ? q.options : []);
+    } else if (q.type === 'fill_blank') {
+      if(title) title.textContent = 'Đáp án đúng (Điền từ)';
+      container.innerHTML = `
+        <div class="form-group w-full" style="grid-column: span 2; opacity: 1; animation: none;">
+          <textarea class="form-input" id="question-correct-answer" rows="2" placeholder="Nhập đáp án chính xác..." required>${Utils.escapeHTML(q.correctAnswer || '')}</textarea>
+        </div>
+      `;
+    } else if (q.type === 'matching') {
+      if(title) title.textContent = 'Các cặp ghép nối (Cột trái - Cột phải)';
+      this.renderMatchingUI(q.matchingPairs && q.matchingPairs.length ? q.matchingPairs : []);
+    }
+
+    document.getElementById('question-modal-title').textContent = 'Sửa câu hỏi';
+    document.getElementById('question-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('question-modal').style.display = 'none';
+  },
+
+  async saveQuestion() {
+    const id = document.getElementById('question-id').value;
+    const t = document.getElementById('question-type').value;
+    
+    let opts = [];
+    let matchingPairs = [];
+    let correctAnswer = '';
+
+    if (t === 'multiple_choice') {
+      const rows = document.querySelectorAll('#options-container .option-row');
+      let hasCorrect = false;
+      rows.forEach((row) => {
+        const isCorrect = row.querySelector('input[type="radio"]').checked;
+        const text = row.querySelector('.option-text').value;
+        if (isCorrect) hasCorrect = true;
+        opts.push({ text, isCorrect });
+      });
+
+      if (opts.length === 0) return Toast.error('Vui lòng thêm ít nhất 2 đáp án!', 'Lỗi');
+      if (!hasCorrect) return Toast.error('Vui lòng đánh dấu 1 đáp án đúng!', 'Lỗi');
+    } else if (t === 'true_false') {
+      const rows = document.querySelectorAll('#options-container .option-row');
+      let allHasSelection = true;
+      rows.forEach((row) => {
+        const trueRadio = row.querySelector('input[value="true"]');
+        const falseRadio = row.querySelector('input[value="false"]');
+        const text = row.querySelector('.option-text').value.trim();
+        const explanation = row.querySelector('.explanation-text').value.trim();
+        const isCorrect = trueRadio.checked ? true : (falseRadio.checked ? false : null);
+        if (isCorrect === null) allHasSelection = false;
+        opts.push({ text, isCorrect, explanation });
+      });
+      if (opts.length === 0) return Toast.error('Vui lòng thêm ít nhất 1 mệnh đề!', 'Lỗi');
+      if (!allHasSelection) return Toast.error('Vui lòng chọn Đúng hoặc Sai cho tất cả các ý!', 'Lỗi');
+    } else if (t === 'fill_blank') {
+      const ans = document.getElementById('question-correct-answer');
+      if (!ans || !ans.value.trim()) return Toast.error('Vui lòng nhập đáp án đúng!', 'Lỗi');
+      correctAnswer = ans.value.trim();
+    } else if (t === 'matching') {
+      const rows = document.querySelectorAll('#options-container .option-row');
+      rows.forEach((row) => {
+        const left = row.querySelector('.left-text').value.trim();
+        const right = row.querySelector('.right-text').value.trim();
+        if (left && right) matchingPairs.push({ left, right });
+      });
+      if (matchingPairs.length < 2) return Toast.error('Vui lòng tạo ít nhất 2 cặp ghép nối!', 'Lỗi');
+    }
+
+    const data = {
+      subjectId: document.getElementById('question-subjectId').value,
+      examPeriodId: document.getElementById('question-examPeriodId').value,
+      teacherId: Auth.getCurrentUser()?.id || '',
+      type: t,
+      difficulty: document.getElementById('question-difficulty').value,
+      status: document.getElementById('question-status').value,
+      questionText: document.getElementById('question-text').value.trim(),
+      questionImage: document.getElementById('question-image').value.trim(),
+      explanation: document.getElementById('question-explanation').value.trim(),
+      hint: document.getElementById('question-hint').value.trim(),
+      options: opts,
+      matchingPairs: matchingPairs,
+      correctAnswer: correctAnswer
+    };
+
+    const btn = document.getElementById('question-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    try {
+      if (id) {
+        data.id = id;
+        await Api.post('updateQuestion', data);
+      } else {
+        const createRes = await Api.post('createQuestion', data);
+        data.id = createRes.id;
+      }
+
+      // Handle image upload if a file was selected
+      const imageFileInput = document.getElementById('question-image-file');
+      if (imageFileInput && imageFileInput.files && imageFileInput.files[0]) {
+        btn.textContent = 'Đang tải ảnh...';
+        const file = imageFileInput.files[0];
+        const base64 = await this.readFileAsBase64(file);
+        
+        await Api.post('uploadQuestionImage', {
+          id: data.id,
+          filename: file.name,
+          mimeType: file.type,
+          base64: base64
+        });
+      }
+
+      Toast.success('Đã lưu câu hỏi!');
+      this.closeModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi lưu dữ liệu');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu câu hỏi';
+    }
+  },
+
+  async deleteQuestion(id) {
+    const isConfirmed = await Utils.confirm(
+      'Xóa câu hỏi',
+      'Cảnh báo: Bạn có chắc chắn muốn xóa vĩnh viễn câu hỏi này cùng hình ảnh đính kèm (nếu có)? Hành động này không thể được hoàn tác.',
+      'danger'
+    );
+    
+    if (!isConfirmed) {
+      return;
+    }
+
+    try {
+      await Api.post('deleteQuestion', { id });
+      Toast.success('Đã xóa câu hỏi và dữ liệu liên quan thành công!');
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi xóa câu hỏi');
+    }
+  },
+
+  onImageSelected(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('image-preview').src = e.target.result;
+        document.getElementById('image-preview-container').style.display = 'block';
+        document.getElementById('question-image').value = ''; // clear text input
+      }
+      reader.readAsDataURL(input.files[0]);
+    }
+  },
+
+  clearImageFile() {
+    const input = document.getElementById('question-image-file');
+    if (input) input.value = '';
+    const container = document.getElementById('image-preview-container');
+    if (container) container.style.display = 'none';
+  },
+
+  readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = error => reject(error);
+      reader.readAsDataURL(file);
+    });
+  },
+};
+
+// ============================================================
+// Teacher Quiz Settings
+// ============================================================
+const TeacherQuizSettings = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${TeacherDashboard.renderSidebar('settings')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">⚙️ Thiết lập bài thi</h1>
+              <p class="page-subtitle">Cấu hình số câu hỏi cho từng môn</p>
+            </div>
+            <div class="flex gap-3">
+              <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+              <button class="btn btn-primary btn-sm" onclick="TeacherQuizSettings.showCreateModal()">+ Thêm thiết lập</button>
+            </div>
+          </div>
+
+          <div class="card" id="quiz-settings-container">
+            <div class="skeleton" style="height: 200px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Setting Modal -->
+      <div class="modal-overlay" id="quiz-setting-modal" style="display: none;" onclick="TeacherQuizSettings.closeModal()">
+        <div class="modal" style="max-width: 500px; width: 90%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 id="quiz-setting-modal-title">Tạo thiết lập bài thi</h3>
+            <button class="modal-close" onclick="TeacherQuizSettings.closeModal()">✕</button>
+          </div>
+          <div class="modal-body">
+            <form id="quiz-setting-form" onsubmit="event.preventDefault(); TeacherQuizSettings.saveSetting();">
+              <input type="hidden" id="setting-id">
+              
+              <div class="form-group">
+                <label class="form-label">Môn học *</label>
+                <select class="form-select" id="setting-subjectId" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kỳ thi *</label>
+                <select class="form-select" id="setting-examPeriodId" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Số câu hỏi mỗi đề *</label>
+                <input type="number" class="form-input" id="setting-minQuestions" min="1" max="100" required>
+                <p class="text-muted mt-1" style="font-size: 0.8rem;">Hệ thống sẽ lấy ngẫu nhiên số câu này từ Ngân hàng.</p>
+              </div>
+
+              <div class="modal-footer mt-6">
+                <button type="button" class="btn btn-ghost" onclick="TeacherQuizSettings.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="setting-submit-btn">Lưu cấu hình</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="TeacherDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  settings: [],
+  subjects: [],
+  examPeriods: [],
+
+  async afterRender() {
+    try {
+      const [settings, subjects, examPeriods] = await Promise.all([
+        Api.get('getQuizSettings'),
+        Api.get('getSubjects', {}),
+        Api.get('getExamPeriods', {})
+      ]);
+      this.settings = settings;
+      this.subjects = subjects.filter(s => s.status === 'active');
+      this.examPeriods = examPeriods.filter(ep => ep.status === 'active');
+      this._renderDropdowns();
+      this._renderSettings();
+    } catch (e) {
+      Toast.error('Không thể tải thiết lập', 'Lỗi');
+    }
+  },
+
+  _renderDropdowns() {
+    const sjSelect = document.getElementById('setting-subjectId');
+    const epSelect = document.getElementById('setting-examPeriodId');
+    if (sjSelect) sjSelect.innerHTML = this.subjects.map(s => `<option value="${s.id}">${Utils.escapeHTML(s.name)}</option>`).join('');
+    if (epSelect) epSelect.innerHTML = this.examPeriods.map(e => `<option value="${e.id}">${Utils.escapeHTML(e.name)}</option>`).join('');
+  },
+
+  _renderSettings() {
+    const container = document.getElementById('quiz-settings-container');
+    if (!container) return;
+
+    if (this.settings.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state p-8">
+          <div class="empty-state-icon">⚙️</div>
+          <div class="empty-state-title">Chưa có thiết lập nào</div>
+          <div class="empty-state-text">Bấm "+ Thêm thiết lập" để cấu hình số lượng câu hỏi thi.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr><th>Môn học</th><th>Kỳ thi</th><th>Số câu mỗi đề</th><th>Thao tác</th></tr>
+          </thead>
+          <tbody>
+            ${this.settings.map(s => {
+              const subject = this.subjects.find(sub => sub.id === s.subjectId);
+              const period = this.examPeriods.find(ep => ep.id === s.examPeriodId);
+              return `
+                <tr>
+                  <td class="font-semibold">${subject ? Utils.escapeHTML(subject.name) : s.subjectId}</td>
+                  <td>${period ? Utils.escapeHTML(period.name) : s.examPeriodId}</td>
+                  <td><strong style="color: var(--primary);">${s.minQuestions}</strong> câu</td>
+                  <td>
+                    <button class="btn btn-ghost btn-sm" onclick="TeacherQuizSettings.editSetting('${s.id}')">✏️ Sửa</button>
+                    <button class="btn btn-ghost btn-sm text-danger" onclick="TeacherQuizSettings.deleteSetting('${s.id}')">❌ Xóa</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  },
+
+  showCreateModal() {
+    document.getElementById('setting-id').value = '';
+    document.getElementById('quiz-setting-form').reset();
+    document.getElementById('quiz-setting-modal-title').textContent = 'Tạo thiết lập mới';
+    document.getElementById('quiz-setting-modal').style.display = 'flex';
+  },
+
+  editSetting(id) {
+    const s = this.settings.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById('setting-id').value = s.id;
+    document.getElementById('setting-subjectId').value = s.subjectId;
+    document.getElementById('setting-examPeriodId').value = s.examPeriodId;
+    document.getElementById('setting-minQuestions').value = s.minQuestions;
+    
+    document.getElementById('quiz-setting-modal-title').textContent = 'Cập nhật thiết lập';
+    document.getElementById('quiz-setting-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('quiz-setting-modal').style.display = 'none';
+  },
+
+  async saveSetting() {
+    const data = {
+      id: document.getElementById('setting-id').value || null,
+      subjectId: document.getElementById('setting-subjectId').value,
+      examPeriodId: document.getElementById('setting-examPeriodId').value,
+      minQuestions: parseInt(document.getElementById('setting-minQuestions').value)
+    };
+
+    // Prevent duplicate settings for the same subject and exam period
+    const exists = this.settings.find(s => s.subjectId === data.subjectId && s.examPeriodId === data.examPeriodId);
+    if (exists && exists.id !== data.id) {
+        return Toast.error('Đã tồn tại cấu hình cho Môn học và Kỳ thi này!');
+    }
+
+    const btn = document.getElementById('setting-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    try {
+      await Api.post('saveQuizSetting', data);
+      Toast.success('Đã lưu cấu hình bài thi!');
+      this.closeModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message || 'Lỗi khi lưu cấu hình');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu cấu hình';
+    }
+  },
+
+  async deleteSetting(id) {
+    if (!confirm('Bạn có chắc chắn muốn xóa cấu hình này?')) return;
+    try {
+      await Api.post('deleteQuizSetting', { id });
+      Toast.success('Đã xóa cấu hình!');
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message || 'Lỗi khi xóa cấu hình');
+    }
+  }
+};
+
+// ============================================================
+// Teacher Stats
+// ============================================================
+const TeacherStats = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${TeacherDashboard.renderSidebar('stats')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">📈 Thống kê học sinh</h1>
+              <p class="page-subtitle">Theo dõi tiến bộ ôn tập của lớp</p>
+            </div>
+            <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+          </div>
+
+          <div class="card mb-6" id="class-results">
+            <div class="skeleton" style="height: 300px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="TeacherDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  async afterRender() {
+    try {
+      const results = await Api.get('getClassResults', {});
+      this._renderResults(results);
+    } catch (e) {
+      Toast.error('Không thể tải thống kê', 'Lỗi');
+    }
+  },
+
+  _renderResults(results) {
+    const container = document.getElementById('class-results');
+    if (!container) return;
+
+    if (results.length === 0) {
+      container.innerHTML = '<div class="empty-state p-8"><div class="empty-state-text">Chưa có dữ liệu ôn tập.</div></div>';
+      return;
+    }
+
+    const sorted = [...results].sort((a, b) => new Date(b.date) - new Date(a.date));
+    container.innerHTML = `
+      <h3 class="mb-4">📋 Lịch sử ôn tập lớp</h3>
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr><th>Ngày</th><th>Học sinh</th><th>Môn</th><th>Đúng/Tổng</th><th>Điểm</th><th>Thời gian</th></tr>
+          </thead>
+          <tbody>
+            ${sorted.map(r => `
+              <tr>
+                <td>${Utils.formatDate(r.date)}</td>
+                <td class="font-semibold">${Utils.escapeHTML(r.studentName)}</td>
+                <td>${Utils.escapeHTML(r.subjectName)}</td>
+                <td><span class="text-success">${r.correctCount}</span>/${r.totalQuestions}</td>
+                <td><span class="badge ${r.score >= 7 ? 'badge-success' : r.score >= 5 ? 'badge-warning' : 'badge-danger'}">${r.score}</span></td>
+                <td class="text-muted">${Utils.formatDuration(r.durationSeconds)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  },
+};

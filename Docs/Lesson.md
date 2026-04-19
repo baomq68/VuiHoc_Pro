@@ -1,0 +1,51 @@
+# 📝 VuiHọc Pro — Lesson Log
+
+> Log lỗi và bài học kinh nghiệm trong quá trình phát triển.
+
+---
+
+## [2026-04-18 11:38] — getActiveSpreadsheet() trả về null
+
+- **Type**: Integration
+- **Severity**: High
+- **File**: `gas/Code.gs:22`
+- **Root Cause**: Apps Script project là **standalone** (không gắn vào Google Sheet), nên `SpreadsheetApp.getActiveSpreadsheet()` trả về `null`.
+- **Error Message**:
+  ```
+  TypeError: Cannot read properties of null (reading 'getSheetByName')
+  ```
+- **Fix Applied**: Đổi sang `SpreadsheetApp.openById(SPREADSHEET_ID)` với Spreadsheet ID cụ thể.
+- **Prevention**: Luôn dùng `openById()` cho standalone GAS projects. Chỉ dùng `getActiveSpreadsheet()` khi script là container-bound (tạo từ menu Extensions trong Google Sheets).
+- **Status**: Fixed ✅
+
+---
+
+## [2026-04-18 11:44] — Paste URL thay vì chỉ ID
+
+- **Type**: Agent (Misinterpretation)
+- **Severity**: Medium
+- **File**: `gas/Code.gs:6`
+- **Root Cause**: Hướng dẫn chưa đủ rõ ràng, người dùng paste cả URL (`https://docs.google.com/spreadsheets/d/ID/edit`) thay vì chỉ phần ID.
+- **Fix Applied**: Làm rõ hướng dẫn, highlight phần ID cần copy trong URL.
+- **Prevention**: Khi hướng dẫn nhập ID/key, luôn chỉ rõ **phần nào** cần copy trong URL, kèm ví dụ cụ thể.
+- **Status**: Fixed ✅
+
+---
+
+## [2026-04-18 11:46] — Sheet trống không có headers
+
+- **Type**: Logic
+- **Severity**: High
+- **File**: `gas/Code.gs:28` (hàm `getSheet`)
+- **Root Cause**: Người dùng tạo sẵn 8 sheets nhưng không có headers. Hàm `getSheet()` chỉ kiểm tra sheet tồn tại (→ true) nên bỏ qua bước init headers. `_appendRow()` gọi `getLastColumn()` = 0 → crash.
+- **Error Message**:
+  ```
+  Exception: The number of columns in the range must be at least 1.
+  ```
+- **Fix Applied**: Thêm `else if (sheet.getLastColumn() === 0)` để init headers khi sheet tồn tại nhưng trống.
+- **Prevention**: Luôn kiểm tra **nội dung** sheet (có headers không) chứ không chỉ kiểm tra **sự tồn tại**. Defensive coding: giả định sheet có thể trống dù đã tồn tại.
+- **Status**: Fixed ✅
+
+---
+
+*Cập nhật lần cuối: 2026-04-18 | Format tuân thủ `error-logging.md` rule*

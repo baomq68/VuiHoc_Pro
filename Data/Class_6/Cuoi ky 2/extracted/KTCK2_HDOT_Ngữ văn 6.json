@@ -1,0 +1,126 @@
+[
+  {
+    "subjectId": "SUB05",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "(0,5 điểm) Chi tiết Ba chúng tôi cười mãi chảy cả nước mắt thể hiện cảm xúc",
+    "options": [
+      {
+        "text": "buồn bã, thất vọng vì sự hiểu nhầm",
+        "isCorrect": true
+      },
+      {
+        "text": "xấu hổ, ân hận vì suy nghĩ sai lệch",
+        "isCorrect": false
+      },
+      {
+        "text": "vui vẻ, thích thú trước sự việc ngộ nhận",
+        "isCorrect": false
+      },
+      {
+        "text": "tức giận, khó chịu vì bị người khác trêu",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB05",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "(0,5 điểm) Qua hành động nằm trùm chăn nói chuyện phiếm cho thấy hai anh em có tính cách",
+    "options": [
+      {
+        "text": "vô tư, hồn nhiên và gắn bó với nhau",
+        "isCorrect": true
+      },
+      {
+        "text": "lạnh lùng, ít quan tâm đến xung quanh",
+        "isCorrect": false
+      },
+      {
+        "text": "nghiêm túc, ít khi trò chuyện vui vẻ",
+        "isCorrect": false
+      },
+      {
+        "text": "lo lắng, sợ hãi trước thời tiết xấu",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB05",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "(0,5 điểm) Từ thương hại trong câu: Đến khi thấy hai chú thương hại con chim, định mang nó vào sưởi, tôi buồn cười suýt nữa bị sặc có nghĩa là",
+    "options": [
+      {
+        "text": "xót xa và muốn cứu giúp người hoặc vật khác",
+        "isCorrect": true
+      },
+      {
+        "text": "thờ ơ và không quan tâm người hoặc vật khác",
+        "isCorrect": false
+      },
+      {
+        "text": "tức giận và không muốn giúp người hoặc vật khác",
+        "isCorrect": false
+      },
+      {
+        "text": "ngạc nhiên nhưng không làm gì đối với người hoặc vật khác",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB05",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "(0,5 điểm) Biện pháp tu từ so sánh trong câu Chị cười như nắc nẻ, khiến chúng tôi không hiểu ra sao có tác dụng",
+    "options": [
+      {
+        "text": "nhấn mạnh hành động cười của nhân vật, làm câu văn trở nên dài dòng và rườm rà",
+        "isCorrect": false
+      },
+      {
+        "text": "làm nụ cười khó hiểu, tạo cảm giác xa lạ và gây bối rối cho người đọc",
+        "isCorrect": false
+      },
+      {
+        "text": "làm nụ cười sống động, tạo cảm giác hài hước và gần gũi với nhân vật",
+        "isCorrect": false
+      },
+      {
+        "text": "thay thế nụ cười bằng vật khác, khiến câu chuyện gây ấn tượng mạnh và trừu tượng",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

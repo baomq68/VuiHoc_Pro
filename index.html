@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="VuiHọc Pro - Ứng dụng ôn tập thi học kỳ trực quan, sinh động dành cho học sinh tiểu học và THCS" />
+  <meta name="theme-color" content="#667eea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="VuiHọc Pro — Ôn tập vui, thi tự tin!" />
+  <meta property="og:description" content="Ứng dụng ôn tập thi học kỳ với câu hỏi trắc nghiệm, ghép từ, nối đáp án. Chấm điểm tức thì & giải thích chi tiết." />
+  <meta property="og:type" content="website" />
+
+  <title>VuiHọc Pro — Ôn tập vui, thi tự tin! 🎮</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>" />
+
+  <!-- Google Fonts: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/layouts.css" />
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app">
+    <!-- Loading Screen (shown before JS loads) -->
+    <div class="loader-overlay" id="initial-loader">
+      <div style="font-size: 4rem; animation: bounce 1s infinite;">🎮</div>
+      <div class="spinner spinner-lg"></div>
+      <p class="loader-text">Đang khởi động VuiHọc Pro...</p>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters!) -->
+  <script src="js/config.js?v=1.1"></script>
+  <script src="js/utils.js?v=1.1"></script>
+  <script src="js/router.js?v=1.1"></script>
+  <script src="js/api.js?v=1.1"></script>
+  <script src="js/auth.js?v=1.1"></script>
+  <script src="js/components/Toast.js?v=1.1"></script>
+
+  <!-- Pages -->
+  <script src="js/pages/HomePage.js?v=1.1"></script>
+  <script src="js/pages/LoginPage.js?v=1.1"></script>
+  <script src="js/pages/AdminPages.js?v=1.1"></script>
+  <script src="js/pages/TeacherPages.js?v=1.1"></script>
+  <script src="js/pages/StudentHome.js?v=1.1"></script>
+  <script src="js/pages/StudentQuiz.js?v=1.1"></script>
+  <script src="js/pages/StudentResult.js?v=1.1"></script>
+  <script src="js/pages/StudentStats.js?v=1.1"></script>
+
+  <!-- Main App (must be last) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

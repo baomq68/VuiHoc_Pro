@@ -1,0 +1,850 @@
+[
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Rễ, thân, lá phát triển đa dạng; có hoa, quả, hạt; hạt nằm trong quả là đặc điểm của ngành thực vật nào? A. Ngành Dương xỉ.",
+    "options": [
+      {
+        "text": "Ngành Rêu",
+        "isCorrect": false
+      },
+      {
+        "text": "Ngành Hạt trần",
+        "isCorrect": false
+      },
+      {
+        "text": "Ngành Hạt kín",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Rễ, thân, lá phát triển đa dạng; có hoa, quả, hạt; hạt nằm trong quả là đặc điểm của ngành thực vật Hạt kín.",
+    "hint": "Ngành thực vật này có hoa, quả và hạt nằm trong quả.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Sinh vật nào dưới đây không thuộc lớp Bò sát? A. Rắn.",
+    "options": [
+      {
+        "text": "Cá sấu",
+        "isCorrect": false
+      },
+      {
+        "text": "Cá voi",
+        "isCorrect": true
+      },
+      {
+        "text": "Thằn lằn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Cá voi không thuộc lớp Bò sát vì nó là động vật có vú sống dưới nước.",
+    "hint": "Lớp Bò sát bao gồm các loài động vật có vú, nhưng không phải tất cả động vật có vú đều thuộc lớp Bò sát.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Rễ, thân, lá phát triển; có mạch dẫn; cơ quan sinh sản là nón, hạt nằm trên lá noãn hở là đặc điểm của ngành thực vật nào? A. Ngành Hạt kín.",
+    "options": [
+      {
+        "text": "Ngành Hạt trần",
+        "isCorrect": true
+      },
+      {
+        "text": "Ngành Dương xỉ",
+        "isCorrect": false
+      },
+      {
+        "text": "Ngành Rêu",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Rễ, thân, lá phát triển; có mạch dẫn; cơ quan sinh sản là nón, hạt nằm trên lá noãn hở là đặc điểm của ngành thực vật Hạt trần.",
+    "hint": "Ngành thực vật này có nón và hạt nằm trên lá noãn hở.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Vai trò nào sau đây không là của đa dạng sinh học đối với môi trường?",
+    "options": [
+      {
+        "text": "Rừng ngập mặn chắn sóng, chống sạt lở ven biển",
+        "isCorrect": false
+      },
+      {
+        "text": "Cây cối che phủ trên đồi chống sạt lở, hạn hán,",
+        "isCorrect": false
+      },
+      {
+        "text": "Cung cấp lương thực, thực phẩm cho con người",
+        "isCorrect": true
+      },
+      {
+        "text": "Điều hòa khí hậu",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Cung cấp lương thực, thực phẩm cho con người là vai trò của đa dạng sinh học đối với con người, không phải môi trường.",
+    "hint": "Đa dạng sinh học có vai trò quan trọng đối với môi trường, nhưng cung cấp lương thực không phải là vai trò đối với môi trường.",
+    "difficulty": "hard",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Sinh vật nào dưới đây thuộc lớp Bò sát? A. Cá cóc bụng hoA.",
+    "options": [
+      {
+        "text": "Cá ngựA",
+        "isCorrect": false
+      },
+      {
+        "text": "Cá sấu",
+        "isCorrect": true
+      },
+      {
+        "text": "Cá heo",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Cá sấu thuộc lớp Bò sát vì nó là một loài động vật có vú, có vảy và đẻ trứng.",
+    "hint": "Lớp Bò sát bao gồm các loài động vật có vú, có vảy và đẻ trứng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Động vật có xương sống chia thành mấy lớp? A. 3.",
+    "options": [
+      {
+        "text": "4",
+        "isCorrect": true
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Động vật có xương sống được chia thành 4 lớp: Cá, Bò sát, Chim và Thú.",
+    "hint": "Hãy nhớ lại các nhóm động vật có xương sống chính.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Đa dạng sinh học ở môi trường đới lạnh và hoang mạc đới nóng rất thấp vì",
+    "options": [
+      {
+        "text": "điều kiện khí hậu khắc nghiệt",
+        "isCorrect": true
+      },
+      {
+        "text": "điều kiện khí hậu thuận lợi",
+        "isCorrect": false
+      },
+      {
+        "text": "động vật ngủ đông dài",
+        "isCorrect": false
+      },
+      {
+        "text": "sinh vật sinh sản ít",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Điều kiện khí hậu khắc nghiệt ở môi trường đới lạnh và hoang mạc đới nóng làm giảm đa dạng sinh học.",
+    "hint": "Hãy nghĩ về cách điều kiện khí hậu ảnh hưởng đến sự sống của các loài.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Sự đa dạng sinh học được thể hiện chủ yếu qua",
+    "options": [
+      {
+        "text": "số lượng lớp",
+        "isCorrect": false
+      },
+      {
+        "text": "số lượng cá thể trong quần xã",
+        "isCorrect": false
+      },
+      {
+        "text": "số lượng loài",
+        "isCorrect": true
+      },
+      {
+        "text": "số lượng cá thể trong một loài",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Sự đa dạng sinh học được thể hiện chủ yếu qua số lượng loài, vì mỗi loài có đặc điểm và vai trò riêng trong hệ sinh thái.",
+    "hint": "Hãy xem xét các yếu tố đóng góp vào sự đa dạng sinh học.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cá cóc là đại diện của nhóm động vật",
+    "options": [
+      {
+        "text": "cá",
+        "isCorrect": true
+      },
+      {
+        "text": "lưỡng cư",
+        "isCorrect": false
+      },
+      {
+        "text": "bò sát",
+        "isCorrect": false
+      },
+      {
+        "text": "thú",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Cá cóc là một loài cá, thuộc nhóm động vật có vây và mang.",
+    "hint": "Hãy nhớ lại các đặc điểm của cá cóc.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Giới động vật được chia thành",
+    "options": [
+      {
+        "text": "động vật nhân sơ và nhân thựC",
+        "isCorrect": false
+      },
+      {
+        "text": "động vật sống dưới nước và trên cạn",
+        "isCorrect": false
+      },
+      {
+        "text": "động vật kích thước lớn và nhỏ",
+        "isCorrect": false
+      },
+      {
+        "text": "động vật có xương sống và không xương sống",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Giới động vật được chia thành động vật có xương sống và không xương sống, dựa trên sự hiện diện hoặc vắng mặt của xương sống.",
+    "hint": "Hãy nghĩ về các đặc điểm chính phân chia giới động vật.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khi một vận động viên bắt đầu đẩy quả tạ, vận động viên đã tác dụng vào quả tạ một",
+    "options": [
+      {
+        "text": "lực đẩy",
+        "isCorrect": true
+      },
+      {
+        "text": "lực nén",
+        "isCorrect": false
+      },
+      {
+        "text": "lực kéo",
+        "isCorrect": false
+      },
+      {
+        "text": "lực uốn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Khi một vận động viên bắt đầu đẩy quả tạ, vận động viên đã tác dụng vào quả tạ một lực đẩy. Lực này làm cho quả tạ chuyển động.",
+    "hint": "Hãy nghĩ về hành động đẩy một vật, lực nào được sử dụng?",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quả táo bị rơi xuống đất do chịu tác dụng của lực hút trái đất có đặc điểm",
+    "options": [
+      {
+        "text": "Phương thẳng đứng, chiều từ dưới lên trên",
+        "isCorrect": false
+      },
+      {
+        "text": "Phương thẳng đứng, chiều từ trên xuống dưới",
+        "isCorrect": true
+      },
+      {
+        "text": "Phương nằm ngang, chiều từ trái sang phải",
+        "isCorrect": false
+      },
+      {
+        "text": "Phương nằm ngang, chiều từ trên xuống dưới",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Quả táo bị rơi xuống đất do chịu tác dụng của lực hút trái đất có phương thẳng đứng, chiều từ trên xuống dưới.",
+    "hint": "Hãy nghĩ về hướng của lực hấp dẫn tác động lên các vật trên Trái Đất.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phát biểu nào sau đây không đúng?",
+    "options": [
+      {
+        "text": "Lực là nguyên nhân làm cho vật chuyển động",
+        "isCorrect": true
+      },
+      {
+        "text": "Lực là nguyên nhân làm cho vật thay đổi hướng chuyển động",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực là nguyên nhân làm cho vật thay đổi tốc độ chuyển động",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực là nguyên nhân làm cho vật bị biến dạng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lực không phải là nguyên nhân duy nhất làm cho vật chuyển động. Vật có thể chuyển động do quán tính nếu không có lực tác động.",
+    "hint": "Hãy xem xét các trường hợp vật chuyển động mà không cần lực tác động.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khi quả bóng đập vào một bức tường, lực do tường tác dụng lên bóng:",
+    "options": [
+      {
+        "text": "chỉ làm biến đổi chuyển động của quả bóng",
+        "isCorrect": false
+      },
+      {
+        "text": "chỉ làm biến dạng quả bóng",
+        "isCorrect": false
+      },
+      {
+        "text": "vừa làm biến đổi chuyển động vừa làm biến dạng quả bóng",
+        "isCorrect": true
+      },
+      {
+        "text": "không làm biến đổi chuyển động và không làm biến đạng quả bóng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Khi quả bóng đập vào một bức tường, lực do tường tác dụng lên bóng vừa làm biến đổi chuyển động vừa làm biến dạng quả bóng.",
+    "hint": "Hãy nghĩ về cả hai hiệu ứng của lực tác động lên quả bóng khi va chạm.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một ô tô đồi chơi có khối lượng là 0,5 kg thì trọng lượng của ô tô đó là",
+    "options": [
+      {
+        "text": "5 N",
+        "isCorrect": true
+      },
+      {
+        "text": "500 N",
+        "isCorrect": false
+      },
+      {
+        "text": "5000 N",
+        "isCorrect": false
+      },
+      {
+        "text": "0,5 N",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Trọng lượng của ô tô đồ chơi là 0,5 kg * 10 m/s^2 = 5 N.",
+    "hint": "Hãy nhớ công thức tính trọng lượng: Trọng lượng = Khối lượng * Gia tốc hấp dẫn.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một xe tải có khối lượng là 5 tấn thì trọng lượng của xe đó là",
+    "options": [
+      {
+        "text": "50000 N",
+        "isCorrect": true
+      },
+      {
+        "text": "500 N",
+        "isCorrect": false
+      },
+      {
+        "text": "5000 N",
+        "isCorrect": false
+      },
+      {
+        "text": "50 N",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Trọng lượng của xe tải được tính bằng công thức P = m * g, với m là khối lượng (5 tấn = 5000 kg) và g là gia tốc trọng trường (khoảng 10 m/s^2). Do đó, trọng lượng của xe là 5000 kg * 10 m/s^2 = 50000 N.",
+    "hint": "Sử dụng công thức tính trọng lượng và nhớ rằng 1 tấn bằng 1000 kg.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phát biểu nào sau đây sai?",
+    "options": [
+      {
+        "text": "Khối lượng được đo bằng gam",
+        "isCorrect": false
+      },
+      {
+        "text": "Kilôgam là đơn vị đo khối lượng",
+        "isCorrect": false
+      },
+      {
+        "text": "Trái Đất hút các vật",
+        "isCorrect": false
+      },
+      {
+        "text": "Không có lực hấp dẫn trên Mặt Trăng",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Trên Mặt Trăng vẫn có lực hấp dẫn, mặc dù lực hấp dẫn này yếu hơn so với lực hấp dẫn trên Trái Đất do khối lượng của Mặt Trăng nhỏ hơn.",
+    "hint": "Lực hấp dẫn phụ thuộc vào khối lượng của các vật và khoảng cách giữa chúng, vì vậy không thể nói không có lực hấp dẫn trên Mặt Trăng.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một thùng hoa quả có trọng lượng 50 N thì thùng hoa quả đó có khối lượng bao nhiêu kg?",
+    "options": [
+      {
+        "text": "5 kg",
+        "isCorrect": false
+      },
+      {
+        "text": "0,5 kg",
+        "isCorrect": true
+      },
+      {
+        "text": "50 kg",
+        "isCorrect": false
+      },
+      {
+        "text": "500 kg",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Khối lượng của thùng hoa quả có thể được tính bằng công thức m = P / g, với P là trọng lượng (50 N) và g là gia tốc trọng trường (khoảng 10 m/s^2). Do đó, khối lượng của thùng hoa quả là 50 N / 10 m/s^2 = 5 kg.",
+    "hint": "Sử dụng công thức tính khối lượng và nhớ rằng gia tốc trọng trường trên Trái Đất khoảng 10 m/s^2.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Lực nào sau đây là lực tiếp xúc?",
+    "options": [
+      {
+        "text": "Lực cả Trái Đất tác dụng lên bóng đèn treo trên trần nhà",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực của quả cân tác dụng lên lò xo khi treo quả cân vào lò xo",
+        "isCorrect": true
+      },
+      {
+        "text": "Lực của nam châm hút thanh sắt đặt cách nó một đoạn",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực hút giữa Trái Đất và Mặt Trăng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lực của quả cân tác dụng lên lò xo khi treo quả cân vào lò xo là một ví dụ về lực tiếp xúc, vì lực này được truyền qua sự tiếp xúc trực tiếp giữa quả cân và lò xo.",
+    "hint": "Lực tiếp xúc là lực được truyền qua sự tiếp xúc trực tiếp giữa các vật.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Lực nào sau đây là lực không tiếp xúc?",
+    "options": [
+      {
+        "text": "Lực của bạn Linh tác dụng lên cửa để mở cửa",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực của chân cầu thủ tác dụng lên quả bóng",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực Trái Đất tác dụng lên quyển sách đặt trên mặt bàn",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực của gió tác dụng lên cánh buồm",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Lực Trái Đất tác dụng lên quyển sách đặt trên mặt bàn là một lực tiếp xúc, nhưng lực Trái Đất tác dụng lên Mặt Trăng là một lực không tiếp xúc. Tuy nhiên, trong các lựa chọn, lực Trái Đất tác dụng lên Mặt Trăng không được đề cập, và lực Trái Đất tác dụng lên quyển sách là lực tiếp xúc. Lực của gió tác dụng lên cánh buồm là một lực tiếp xúc. Do đó, lực không tiếp xúc trong các lựa chọn là không có, nhưng lực Trái Đất tác dụng lên Mặt Trăng (không được đề cập) là một lực không tiếp xúc.",
+    "hint": "Lực không tiếp xúc là lực được truyền mà không cần sự tiếp xúc trực tiếp giữa các vật.",
+    "difficulty": "hard",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Treo thẳng đứng một lò xo có chiều dài tự nhiên 5cm vào giá thí nghiệm. Người ta treo vào đầu dưới của lò co một khối gỗ thì chiều dài của lò xo đo được là 6cm. Chiều dài của lò xo đã",
+    "options": [
+      {
+        "text": "tăng 1cm",
+        "isCorrect": true
+      },
+      {
+        "text": "tăng 1m",
+        "isCorrect": false
+      },
+      {
+        "text": "giảm 1 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "giảm 11 cm",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Chiều dài của lò xo đã tăng từ 5cm lên 6cm khi treo khối gỗ vào đầu dưới của lò xo.",
+    "hint": "Hãy xem xét sự thay đổi chiều dài của lò xo khi có vật nặng được treo vào.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Lực xuất hiện trong trường hợp nào sau đây không phải là lực ma sát?",
+    "options": [
+      {
+        "text": "Lực xuất hiện khi bánh xe trượt trên mặt đường",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực xuất hiện giữa má phanh và vành xe khi phan",
+        "isCorrect": false
+      },
+      {
+        "text": "Lực của dây cung tác dụng lên mũi tên khi bắn",
+        "isCorrect": true
+      },
+      {
+        "text": "Lực xuất hiện khi các chi tiết máy cọ xát với nhau",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lực của dây cung tác dụng lên mũi tên khi bắn không phải là lực ma sát vì nó là lực đàn hồi.",
+    "hint": "Lực ma sát thường liên quan đến sự tiếp xúc và trượt giữa các bề mặt.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Lực ma sát trượt xuất hiện trong trường hợp nào sau đây?",
+    "options": [
+      {
+        "text": "Ma sát giữa các viên bị với ổ trục xe đạp, xe máy",
+        "isCorrect": false
+      },
+      {
+        "text": "Ma sát giữa cốc nước đang đứng yên trên mặt bàn nghiêng",
+        "isCorrect": false
+      },
+      {
+        "text": "Ma sát giữa lốp xe với mặt đường khi xe đang chuyển động",
+        "isCorrect": true
+      },
+      {
+        "text": "Ma sắt giữa má phanh với vành xe",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Lực ma sát trượt xuất hiện khi lốp xe đang chuyển động trên mặt đường.",
+    "hint": "Lực ma sát trượt liên quan đến sự chuyển động của vật trên bề mặt khác.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Vật liệu nào không phải là nhiên liệu?",
+    "options": [
+      {
+        "text": "Than đá",
+        "isCorrect": false
+      },
+      {
+        "text": "Hơi nướC",
+        "isCorrect": true
+      },
+      {
+        "text": "Gas",
+        "isCorrect": false
+      },
+      {
+        "text": "Khí đốt",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hơi nước không phải là nhiên liệu vì nó không thể đốt cháy để tạo ra năng lượng.",
+    "hint": "Nhiên liệu thường là các chất có thể đốt cháy để tạo ra năng lượng.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một quả xoài đang ở trên cành có dạng năng lượng dự trữ nào?",
+    "options": [
+      {
+        "text": "Động năng",
+        "isCorrect": false
+      },
+      {
+        "text": "Thế năng đàn hồi",
+        "isCorrect": false
+      },
+      {
+        "text": "Thế năng hấp dẫn",
+        "isCorrect": true
+      },
+      {
+        "text": "Quang",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Quả xoài đang ở trên cành có thế năng hấp dẫn do nó được đặt ở vị trí cao so với mặt đất.",
+    "hint": "Thế năng hấp dẫn liên quan đến vị trí của vật so với mặt đất.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khi sử dụng lò sưởi điện, năng lượng nào đã biến đổi thành nhiệt năng?",
+    "options": [
+      {
+        "text": "Cơ năng",
+        "isCorrect": false
+      },
+      {
+        "text": "Điện năng",
+        "isCorrect": true
+      },
+      {
+        "text": "Hoá năng",
+        "isCorrect": false
+      },
+      {
+        "text": "Quang",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Năng lượng điện năng đã biến đổi thành nhiệt năng khi sử dụng lò sưởi điện.",
+    "hint": "Hãy nghĩ về quá trình hoạt động của lò sưởi điện và loại năng lượng được tạo ra.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phát biểu nào sau đây đúng? Khi quạt điện hoạt động,",
+    "options": [
+      {
+        "text": "phần lớn điện năng tiêu thụ chuyển hoá thành nhiệt năng",
+        "isCorrect": true
+      },
+      {
+        "text": "phần lớn điện năng tiêu thụ chuyển hoá thành thế năng",
+        "isCorrect": false
+      },
+      {
+        "text": "phần năng lượng hữu ích thu được cuối cùng bao giờ cũng lớn hơn phần năng lượng ban",
+        "isCorrect": false
+      },
+      {
+        "text": "phần năng lượng hao hụt biến đổi thành dạng năng lượng kháC",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Phần lớn điện năng tiêu thụ chuyển hoá thành nhiệt năng khi quạt điện hoạt động.",
+    "hint": "Hãy xem xét quá trình hoạt động của quạt điện và loại năng lượng được tạo ra.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB03",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Trong các dụng cụ và thiết bị điện sau đây, thiết bị nào chủ yếu biến đổi điện năng thành nhiệt năng:",
+    "options": [
+      {
+        "text": "Máy quạt",
+        "isCorrect": false
+      },
+      {
+        "text": "Bàn là điện",
+        "isCorrect": true
+      },
+      {
+        "text": "Máy khoan",
+        "isCorrect": false
+      },
+      {
+        "text": "Máy bơm nướC",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Bàn là điện chủ yếu biến đổi điện năng thành nhiệt năng.",
+    "hint": "Hãy nghĩ về mục đích sử dụng của bàn là điện và loại năng lượng được tạo ra.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

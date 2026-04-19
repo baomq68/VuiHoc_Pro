@@ -1,0 +1,697 @@
+[
+  {
+    "questionText": "What does the word extinct in line 2 mean?",
+    "options": [
+      {
+        "text": "dead",
+        "isCorrect": false
+      },
+      {
+        "text": "no longer in existence",
+        "isCorrect": true
+      },
+      {
+        "text": "not in a place because of illness",
+        "isCorrect": false
+      },
+      {
+        "text": "suffering from a mental or physical handicap",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Từ \"extinct\" có nghĩa là tuyệt chủng, không còn tồn tại.",
+    "hint": "Hãy đọc kỹ câu và hiểu từ \"extinct\".",
+    "difficulty": "medium",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "The word this in line 3 refers to",
+    "options": [
+      {
+        "text": "wildlife",
+        "isCorrect": false
+      },
+      {
+        "text": "danger",
+        "isCorrect": false
+      },
+      {
+        "text": "the fact that people are more aware that wildlife is in danger",
+        "isCorrect": true
+      },
+      {
+        "text": "the fact that many species of animals could easily become extinct",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Từ \"this\" ám chỉ sự thật rằng mọi người nhận thức được rằng động vật hoang dã đang gặp nguy hiểm.",
+    "hint": "Hãy đọc kỹ câu và hiểu từ \"this\".",
+    "difficulty": "medium",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "According to the passage, one of the reasons that people hunt animals is",
+    "options": [
+      {
+        "text": "They want their fur or other valuable parts of their bodies",
+        "isCorrect": true
+      },
+      {
+        "text": "they want to kill them",
+        "isCorrect": false
+      },
+      {
+        "text": "they consider this a sport",
+        "isCorrect": false
+      },
+      {
+        "text": "they want to sell them as pets",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Theo đoạn văn, một trong những lý do con người săn bắt động vật là để lấy lông hoặc các bộ phận quý giá khác của chúng.",
+    "hint": "Hãy đọc kỹ đoạn văn và hiểu lý do con người săn bắt động vật.",
+    "difficulty": "medium",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Which of the following is not true?",
+    "options": [
+      {
+        "text": "Human beings are the most successful animals on earth",
+        "isCorrect": false
+      },
+      {
+        "text": "If we can solve the problem, we will soon be the only ones left",
+        "isCorrect": true
+      },
+      {
+        "text": "Farmers use chemicals in order to grow better crops",
+        "isCorrect": false
+      },
+      {
+        "text": "Chemicals pollute the environment",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Câu không đúng là: Nếu chúng ta có thể giải quyết vấn đề, chúng ta sẽ sớm là những người duy nhất còn lại.",
+    "hint": "Hãy đọc kỹ đoạn văn và hiểu những gì được nói.",
+    "difficulty": "hard",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "What can be the best title of the passage?",
+    "options": [
+      {
+        "text": "Birds are in danger",
+        "isCorrect": false
+      },
+      {
+        "text": "the threat to the environment",
+        "isCorrect": false
+      },
+      {
+        "text": "the most successful animals",
+        "isCorrect": false
+      },
+      {
+        "text": "protect our earth",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Tiêu đề phù hợp nhất cho đoạn văn là \"Bảo vệ Trái Đất\".",
+    "hint": "Hãy đọc kỹ đoạn văn và hiểu nội dung chính.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Many people (1) ______. attending the international robot show in Ho Chi Minh City today.",
+    "options": [
+      {
+        "text": "will be",
+        "isCorrect": true
+      },
+      {
+        "text": "is",
+        "isCorrect": false
+      },
+      {
+        "text": "are",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Nhiều người sẽ tham dự triển lãm robot quốc tế tại Thành phố Hồ Chí Minh hôm nay.",
+    "hint": "Hãy đọc kỹ câu và hiểu thì của động từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Young people are very interested (2) ______ home robots.",
+    "options": [
+      {
+        "text": "at",
+        "isCorrect": false
+      },
+      {
+        "text": "in",
+        "isCorrect": true
+      },
+      {
+        "text": "for",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Thanh niên rất quan tâm đến rô-bốt gia đình.",
+    "hint": "Hãy đọc kỹ câu và hiểu giới từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "These robots can cook, (3) ______ coffee and tea, make bed, do the washing up clean the floors and toilets and do the gardening.",
+    "options": [
+      {
+        "text": "makes",
+        "isCorrect": false
+      },
+      {
+        "text": "make",
+        "isCorrect": true
+      },
+      {
+        "text": "making",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Những rô-bốt này có thể nấu ăn, pha cà phê và trà, dọn giường, rửa chén, lau sàn và nhà vệ sinh, và làm vườn.",
+    "hint": "Hãy đọc kỹ câu và hiểu thì của động từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "The children like teaching robots. These robots can help students (4) ______",
+    "options": [
+      {
+        "text": "study",
+        "isCorrect": false
+      },
+      {
+        "text": "studies",
+        "isCorrect": false
+      },
+      {
+        "text": "studying",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Trẻ em thích dạy rô-bốt. Những rô-bốt này có thể giúp học sinh học tập.",
+    "hint": "Hãy đọc kỹ câu và hiểu thì của động từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Teaching robots (5) ______ teach students mathematics, music and other subjects.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": false
+      },
+      {
+        "text": "can",
+        "isCorrect": true
+      },
+      {
+        "text": "could",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Rô-bốt dạy học có thể dạy học sinh toán, âm nhạc và các môn học khác.",
+    "hint": "Hãy đọc kỹ câu và hiểu thì của động từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "They can help children speak, write, read and listen English (6) ______",
+    "options": [
+      {
+        "text": "good",
+        "isCorrect": false
+      },
+      {
+        "text": "well",
+        "isCorrect": true
+      },
+      {
+        "text": "quick",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Chúng có thể giúp trẻ em nói, viết, đọc và nghe tiếng Anh tốt.",
+    "hint": "Hãy đọc kỹ câu và hiểu trạng từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Adults like worker robots (7) ______ they can build houses, big buildings and bridges and they can build cars, doctor robots can help to find out the diseases for sick people and space robots can build space stations (8) ______ the Moon.",
+    "options": [
+      {
+        "text": "that",
+        "isCorrect": false
+      },
+      {
+        "text": "so",
+        "isCorrect": false
+      },
+      {
+        "text": "because",
+        "isCorrect": true
+      },
+      {
+        "text": "in",
+        "isCorrect": false
+      },
+      {
+        "text": "on",
+        "isCorrect": false
+      },
+      {
+        "text": "at",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Người lớn thích rô-bốt công nhân vì chúng có thể xây nhà, tòa nhà lớn và cầu, và chúng có thể xây ô tô, rô-bốt bác sĩ có thể giúp tìm ra bệnh tật cho người bệnh và rô-bốt không gian có thể xây trạm không gian trên Mặt Trăng.",
+    "hint": "Hãy đọc kỹ câu và hiểu liên từ và giới từ.",
+    "difficulty": "medium",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Watch the (1) _________ world of plants, flowers, and animals in their real life.",
+    "options": [
+      {
+        "text": "colourful",
+        "isCorrect": true
+      },
+      {
+        "text": "colour",
+        "isCorrect": false
+      },
+      {
+        "text": "coloured",
+        "isCorrect": false
+      },
+      {
+        "text": "colouring",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hãy xem thế giới đầy màu sắc của thực vật, hoa và động vật trong cuộc sống thực.",
+    "hint": "Hãy đọc kỹ câu và hiểu tính từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Have a lot of fun with a fox teacher and his students on (2) ________ first day at school.",
+    "options": [
+      {
+        "text": "them",
+        "isCorrect": false
+      },
+      {
+        "text": "their",
+        "isCorrect": true
+      },
+      {
+        "text": "they",
+        "isCorrect": false
+      },
+      {
+        "text": "theirs",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hãy tận hưởng ngày đầu tiên tại trường với một giáo viên cáo và học sinh của mình.",
+    "hint": "Hãy đọc kỹ câu và hiểu đại từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Watch the cute pigs compete in the most exciting races. (3) ________  wins?",
+    "options": [
+      {
+        "text": "Where",
+        "isCorrect": false
+      },
+      {
+        "text": "What",
+        "isCorrect": false
+      },
+      {
+        "text": "When",
+        "isCorrect": false
+      },
+      {
+        "text": "Who",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Hãy xem những con lợn dễ thương cạnh tranh trong các cuộc đua thú vị nhất. Ai thắng?",
+    "hint": "Hãy đọc kỹ câu và hiểu đại từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "(4) __________  this game show today and try to answer interesting questions about pets.",
+    "options": [
+      {
+        "text": "Join",
+        "isCorrect": true
+      },
+      {
+        "text": "Play",
+        "isCorrect": false
+      },
+      {
+        "text": "Watch",
+        "isCorrect": false
+      },
+      {
+        "text": "Listen",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hãy tham gia chương trình trò chơi này hôm nay và cố gắng trả lời các câu hỏi thú vị về thú cưng.",
+    "hint": "Hãy đọc kỹ câu và hiểu động từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Watch funny and interesting clips of intelligent dolphins in their natural life (5) ________  sea.",
+    "options": [
+      {
+        "text": "a",
+        "isCorrect": false
+      },
+      {
+        "text": "the",
+        "isCorrect": true
+      },
+      {
+        "text": "an",
+        "isCorrect": false
+      },
+      {
+        "text": "no article",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hãy xem những đoạn phim hài hước và thú vị về cá heo thông minh trong cuộc sống tự nhiên của chúng ở biển.",
+    "hint": "Hãy đọc kỹ câu và hiểu mạo từ.",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Don’t leave your keys on the table. You will / won’t forget it.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": false
+      },
+      {
+        "text": "won’t",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng未来 đơn để diễn tả một hành động có thể xảy ra trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Susan will / won’t be very happy if she passes the exam.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": true
+      },
+      {
+        "text": "won’t",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một kết quả có thể xảy ra trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "I’m afraid I will / won’t be able to come tomorrow.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": false
+      },
+      {
+        "text": "won’t",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một khả năng không xảy ra trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "I’m told you are ill. I hope you will / won’t feel better again.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": true
+      },
+      {
+        "text": "won’t",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một mong muốn trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "I’m sure you will / won’t like that film. It’s very frightening. Let’s choose another one.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": false
+      },
+      {
+        "text": "won’t",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một dự đoán không xảy ra trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "Turn on your laptop tonight We will / won’t chat a little bit.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": true
+      },
+      {
+        "text": "won’t",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một kế hoạch trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "You needn’t wear your cap. It will / won’t be cold today.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": false
+      },
+      {
+        "text": "won’t",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một dự đoán không xảy ra trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "questionText": "I am really tired. I will / won’t have a rest.",
+    "options": [
+      {
+        "text": "will",
+        "isCorrect": true
+      },
+      {
+        "text": "won’t",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Câu hỏi này yêu cầu sử dụng đúng dạng tương lai đơn để diễn tả một kế hoạch trong tương lai.",
+    "hint": "Hãy chọn từ phù hợp để hoàn thành câu",
+    "difficulty": "easy",
+    "subjectId": "SUB02",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

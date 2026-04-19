@@ -1,0 +1,684 @@
+[
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cuộc khởi nghĩa chống ách đô hộ nhà Hán năm 40 do ai lãnh đạo?",
+    "options": [
+      {
+        "text": "Lý Bí",
+        "isCorrect": true
+      },
+      {
+        "text": "Hai Bà Trưng",
+        "isCorrect": false
+      },
+      {
+        "text": "Mai Thúc Loan",
+        "isCorrect": false
+      },
+      {
+        "text": "Phùng Hưng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cuộc khởi nghĩa năm 248 chống quân Ngô do ai lãnh đạo?",
+    "options": [
+      {
+        "text": "Bà Triệu",
+        "isCorrect": true
+      },
+      {
+        "text": "Lý Bí",
+        "isCorrect": false
+      },
+      {
+        "text": "Phùng Hưng",
+        "isCorrect": false
+      },
+      {
+        "text": "Khúc Thừa Dụ",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cuộc khởi nghĩa của Lý Bí bùng nổ vào thời gian nào?",
+    "options": [
+      {
+        "text": "Năm 542",
+        "isCorrect": true
+      },
+      {
+        "text": "Năm 713",
+        "isCorrect": false
+      },
+      {
+        "text": "Năm 938",
+        "isCorrect": false
+      },
+      {
+        "text": "Năm 980",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Sau khi giành thắng lợi, Lý Bí đã đặt quốc hiệu là gì?",
+    "options": [
+      {
+        "text": "Đại Việt",
+        "isCorrect": true
+      },
+      {
+        "text": "Vạn Xuân",
+        "isCorrect": false
+      },
+      {
+        "text": "Đại Cồ Việt",
+        "isCorrect": false
+      },
+      {
+        "text": "Âu Lạc",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Trong thời kì Bắc thuộc, người Việt có thái độ như thế nào đối với văn hóa bản địa?",
+    "options": [
+      {
+        "text": "Từ bỏ hoàn toàn",
+        "isCorrect": true
+      },
+      {
+        "text": "Giữ gìn và bảo vệ",
+        "isCorrect": false
+      },
+      {
+        "text": "Thay thế bằng văn hóa Trung Hoa",
+        "isCorrect": false
+      },
+      {
+        "text": "Không quan tâm",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tín ngưỡng truyền thống nào sau đây của người Việt tiếp tục được duy trì?",
+    "options": [
+      {
+        "text": "Thờ cúng tổ tiên",
+        "isCorrect": true
+      },
+      {
+        "text": "Thờ Thành hoàng làng",
+        "isCorrect": false
+      },
+      {
+        "text": "Thờ thần Si-va",
+        "isCorrect": false
+      },
+      {
+        "text": "Thờ Phật",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tín ngưỡng truyền thống nào sau đây của người Việt tiếp tục được duy trì?",
+    "options": [
+      {
+        "text": "Thờ thần tự nhiên",
+        "isCorrect": true
+      },
+      {
+        "text": "Phật giáo",
+        "isCorrect": false
+      },
+      {
+        "text": "Thờ thần Si-va",
+        "isCorrect": false
+      },
+      {
+        "text": "Đạo giáo",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Ngô Quyền chọn nơi nào để xây dựng trận địa chống quân Nam Hán?",
+    "options": [
+      {
+        "text": "Sông Hồng",
+        "isCorrect": true
+      },
+      {
+        "text": "Sông Mã",
+        "isCorrect": false
+      },
+      {
+        "text": "Sông Bạch Đằng",
+        "isCorrect": false
+      },
+      {
+        "text": "Sông Thu Bồn",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Năm 938, quân Nam Hán do ai chỉ huy sang xâm lược nước ta?",
+    "options": [
+      {
+        "text": "Tô Định",
+        "isCorrect": true
+      },
+      {
+        "text": "Hoằng Tháo",
+        "isCorrect": false
+      },
+      {
+        "text": "Mã Viện",
+        "isCorrect": false
+      },
+      {
+        "text": "Thoát Hoan",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Năm 938, quân ngoại xâm nào mang quân tiến đánh nước ta?",
+    "options": [
+      {
+        "text": "Đường",
+        "isCorrect": true
+      },
+      {
+        "text": "Tùy",
+        "isCorrect": false
+      },
+      {
+        "text": "Đông Hán",
+        "isCorrect": false
+      },
+      {
+        "text": "Nam Hán",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Năm 192, ai lãnh đạo nhân dân kháng chiến và lập ra nước Lâm Ấp?",
+    "options": [
+      {
+        "text": "Khu Liên",
+        "isCorrect": true
+      },
+      {
+        "text": "Phùng Hưng",
+        "isCorrect": false
+      },
+      {
+        "text": "Khúc Hạo",
+        "isCorrect": false
+      },
+      {
+        "text": "Chế Mân",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Ngành kinh tế chính của cư dân Chăm-pa là",
+    "options": [
+      {
+        "text": "trồng lúa nước",
+        "isCorrect": true
+      },
+      {
+        "text": "trồng lúa mì",
+        "isCorrect": false
+      },
+      {
+        "text": "trồng nho",
+        "isCorrect": false
+      },
+      {
+        "text": "trồng ô liu",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Năm đại dương lớn cấu tạo nên đại dương thế giới bao gồm",
+    "options": [
+      {
+        "text": "Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương, Biển Đông, Nam Đại Dương",
+        "isCorrect": true
+      },
+      {
+        "text": "Thái Bình Dương, Đại Tây Dương, Biển Đông, Bắc Băng Dương, Nam Đại Dương",
+        "isCorrect": false
+      },
+      {
+        "text": "Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương, Bắc Băng Dương, Nam Đại Dương",
+        "isCorrect": false
+      },
+      {
+        "text": "Đại Tây Dương, Ấn Độ Dương, Bắc Băng Dương, Địa Trung Hải, Nam Đại Dương",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Lớp nước liên tục của đại dương thế giới bao phủ khoảng bao nhiêu phần trăm diện tích bề mặt Trái Đất?",
+    "options": [
+      {
+        "text": "30%",
+        "isCorrect": true
+      },
+      {
+        "text": "50%",
+        "isCorrect": false
+      },
+      {
+        "text": "70%",
+        "isCorrect": false
+      },
+      {
+        "text": "80%",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nguyên nhân chủ yếu nào sau đây sinh ra hiện tượng sóng biển?",
+    "options": [
+      {
+        "text": "Sức hút của Mặt Trăng và Mặt Trời",
+        "isCorrect": true
+      },
+      {
+        "text": "Tác động của gió thổi",
+        "isCorrect": false
+      },
+      {
+        "text": "Động đất, núi lửa dưới đáy biển",
+        "isCorrect": false
+      },
+      {
+        "text": "Sự chênh lệch nhiệt độ giữa các vùng biển",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hiện tượng nước biển dâng cao và hạ thấp theo quy luật hằng ngày được gọi là",
+    "options": [
+      {
+        "text": "dòng biển",
+        "isCorrect": true
+      },
+      {
+        "text": "sóng biển",
+        "isCorrect": false
+      },
+      {
+        "text": "sóng thần",
+        "isCorrect": false
+      },
+      {
+        "text": "thuỷ triều",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Theo cấu tạo tự nhiên, đất bao gồm 4 thành phần chính nào sau đây?",
+    "options": [
+      {
+        "text": "Khoáng, mùn, sinh vật, nước",
+        "isCorrect": true
+      },
+      {
+        "text": "Đá mẹ, chất hữu cơ, sinh vật, không khí",
+        "isCorrect": false
+      },
+      {
+        "text": "Khoáng, chất hữu cơ, không khí, nước",
+        "isCorrect": false
+      },
+      {
+        "text": "Cát, sét, bùn, nước",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát biểu đồ tỉ lệ các thành phần trong đất, thành phần nào chiếm tỉ lệ lớn nhất?",
+    "options": [
+      {
+        "text": "Hạt khoáng",
+        "isCorrect": true
+      },
+      {
+        "text": "Chất hữu cơ",
+        "isCorrect": false
+      },
+      {
+        "text": "Nước",
+        "isCorrect": false
+      },
+      {
+        "text": "Không khí",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát bản đồ phân bố các đới thiên nhiên trên Trái Đất, khu vực ở vĩ độ thấp nằm quanh Xích đạo là nơi phân bố chủ yếu của đới thiên nhiên nào?",
+    "options": [
+      {
+        "text": "Đới ôn hoà",
+        "isCorrect": true
+      },
+      {
+        "text": "Đới lạnh",
+        "isCorrect": false
+      },
+      {
+        "text": "Đới nóng",
+        "isCorrect": false
+      },
+      {
+        "text": "Đới núi cao",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Dựa vào bản đồ các đới thiên nhiên, đới ôn hoà có vị trí phân bố nằm ở đâu?",
+    "options": [
+      {
+        "text": "Bao quanh khu vực Xích đạo",
+        "isCorrect": true
+      },
+      {
+        "text": "Mang tính trung gian, nằm giữa đới nóng và đới lạnh",
+        "isCorrect": false
+      },
+      {
+        "text": "Chỉ phân bố ở Bắc bán cầu",
+        "isCorrect": false
+      },
+      {
+        "text": "Nằm xung quanh khu vực hai cực của Trái Đất",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nhận định nào sau đây là đúng nhất khi nói về đặc điểm phân bố dân cư trên thế giới?",
+    "options": [
+      {
+        "text": "Dân cư phân bố rất đồng đều giữa các châu lục",
+        "isCorrect": true
+      },
+      {
+        "text": "Dân cư phân bố không đều trong không gian",
+        "isCorrect": false
+      },
+      {
+        "text": "Dân cư chỉ tập trung sinh sống ở khu vực đồi núi cao",
+        "isCorrect": false
+      },
+      {
+        "text": "Mật độ dân số ở mọi nơi trên Trái Đất là như nhau",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB04",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát biểu đồ Dự báo dân số thế giới, theo báo cáo tháng 7/2024, dân số thế giới đạt mốc bao nhiêu tỷ người vào giữa những năm 2080? (Nguồn: Thông tấn xã Việt Nam, 2024)",
+    "options": [
+      {
+        "text": "10,4",
+        "isCorrect": true
+      },
+      {
+        "text": "10,2",
+        "isCorrect": false
+      },
+      {
+        "text": "10,3",
+        "isCorrect": false
+      },
+      {
+        "text": "8,2",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

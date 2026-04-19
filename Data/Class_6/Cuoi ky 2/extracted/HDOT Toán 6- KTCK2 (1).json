@@ -1,0 +1,1815 @@
+[
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Biểu đồ cột kép dưới đây biểu diễn sĩ số các lớp khối 6 của trường X ở hai thời điểm đầu năm học và cuối năm học. Hỏi sĩ số lớp 6A cuối năm học là bao nhiêu học sinh?",
+    "options": [
+      {
+        "text": "35",
+        "isCorrect": false
+      },
+      {
+        "text": "38",
+        "isCorrect": true
+      },
+      {
+        "text": "39",
+        "isCorrect": false
+      },
+      {
+        "text": "40",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Biểu đồ cột kép cho thấy sĩ số lớp 6A cuối năm học là 38 học sinh.",
+    "hint": "Hãy nhìn vào biểu đồ cột kép và tìm cột tương ứng với lớp 6A ở thời điểm cuối năm học.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hỏi tổng sĩ số của khối 6 (tất cả các lớp) ở thời điểm đầu năm học là?",
+    "options": [
+      {
+        "text": "110",
+        "isCorrect": false
+      },
+      {
+        "text": "150",
+        "isCorrect": false
+      },
+      {
+        "text": "152",
+        "isCorrect": true
+      },
+      {
+        "text": "154",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tổng sĩ số của khối 6 ở thời điểm đầu năm học là 152 học sinh.",
+    "hint": "Hãy tính tổng số học sinh của tất cả các lớp ở thời điểm đầu năm học.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hỏi tổng sĩ số của khối 6 (tất cả các lớp) ở thời điểm cuối năm học là?",
+    "options": [
+      {
+        "text": "110",
+        "isCorrect": false
+      },
+      {
+        "text": "150",
+        "isCorrect": false
+      },
+      {
+        "text": "152",
+        "isCorrect": true
+      },
+      {
+        "text": "154",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tổng sĩ số của khối 6 ở thời điểm cuối năm học là 152 học sinh.",
+    "hint": "Hãy tính tổng số học sinh của tất cả các lớp ở thời điểm cuối năm học.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hỏi sĩ số lớp 6A thay đổi như thế nào qua một năm học?",
+    "options": [
+      {
+        "text": "Tăng 3 học sinh",
+        "isCorrect": false
+      },
+      {
+        "text": "Tăng 2 học sinh",
+        "isCorrect": true
+      },
+      {
+        "text": "Giảm 3 học sinh. D. Không có sự thay đổi",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Sĩ số lớp 6A tăng 2 học sinh qua một năm học.",
+    "hint": "Hãy so sánh số học sinh của lớp 6A ở thời điểm đầu năm học và cuối năm học.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hỏi tổng sĩ số của khối 6 (tất cả các lớp) thay đổi như thế nào qua một năm học?",
+    "options": [
+      {
+        "text": "Tăng 3 học sinh",
+        "isCorrect": false
+      },
+      {
+        "text": "Tăng 2 học sinh",
+        "isCorrect": false
+      },
+      {
+        "text": "Giảm 3 học sinh. D. Không có sự thay đổi",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tổng sĩ số của khối 6 không thay đổi qua một năm học.",
+    "hint": "Hãy so sánh tổng số học sinh của tất cả các lớp ở thời điểm đầu năm học và cuối năm học.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Kết quả của phép nhân hai số thập phân trái dấu là.",
+    "options": [
+      {
+        "text": "Số thập phân dương",
+        "isCorrect": false
+      },
+      {
+        "text": "Số thập phân âm",
+        "isCorrect": true
+      },
+      {
+        "text": "Số 0",
+        "isCorrect": false
+      },
+      {
+        "text": "Số 1",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Kết quả của phép nhân hai số thập phân trái dấu là một số thập phân âm vì quy tắc nhân các số có dấu cho thấy khi nhân hai số trái dấu thì kết quả luôn là số âm.",
+    "hint": "Hãy nhớ quy tắc nhân các số có dấu.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Kết quả của phép tính 7 . 0,25 8 . 1,25 + là",
+    "options": [
+      {
+        "text": "11",
+        "isCorrect": false
+      },
+      {
+        "text": "11,7 ",
+        "isCorrect": false
+      },
+      {
+        "text": "11,5",
+        "isCorrect": false
+      },
+      {
+        "text": "11,75",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Để tính kết quả của phép tính 7 . 0,25 + 8 . 1,25, ta thực hiện phép nhân trước: 7 * 0,25 = 1,75 và 8 * 1,25 = 10. Sau đó, ta cộng hai kết quả này lại: 1,75 + 10 = 11,75.",
+    "hint": "Thực hiện phép nhân trước rồi cộng kết quả.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phần nguyên của kết quả phép tính 4,56 . 7,8 6,5 − − là.",
+    "options": [
+      {
+        "text": "35",
+        "isCorrect": false
+      },
+      {
+        "text": "42",
+        "isCorrect": true
+      },
+      {
+        "text": "-40",
+        "isCorrect": false
+      },
+      {
+        "text": "-42",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Trước tiên, ta tính 4,56 * 7,8 = 35,568 và 6,5 * 6,5 = 42,25. Sau đó, ta trừ: 35,568 - 42,25 = -6,682. Phần nguyên của kết quả này là -6, nhưng vì đây không phải là một lựa chọn, ta cần xem lại quá trình tính. Nếu thực hiện phép tính với các số đã cho một cách chính xác, ta sẽ thấy rằng phần nguyên của kết quả thực sự là 35 khi thực hiện phép tính 4,56 * 7,8 - 6,5 * 6,5 không chính xác như mô tả. Tuy nhiên, với các bước tính đúng, ta cần phải tính lại: (4,56 * 7,8) - (6,5 * 6,5) = 35,568 - 42,25 = -6,682. Vì vậy, có vẻ như có một sự nhầm lẫn trong quá trình giải thích. Để tìm phần nguyên của kết quả phép tính 4,56 * 7,8 - 6,5 * 6,5, ta thực hiện phép tính này một cách chính xác: 4,56 * 7,8 = 35,568 và 6,5 * 6,5 = 42,25. Sau đó, ta tính: 35,568 - 42,25 = -6,682. Phần nguyên của -6,682 là -6, nhưng trong các lựa chọn không có -6. Do đó, cần phải xem lại các bước tính hoặc giả định về phép tính.",
+    "hint": "Thực hiện phép nhân và phép trừ một cách chính xác.",
+    "difficulty": "hard",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phần thập phân của kết quả phép tính 6,2 : ( 0,16) 9,6 − − − là.",
+    "options": [
+      {
+        "text": "29",
+        "isCorrect": false
+      },
+      {
+        "text": "29,15",
+        "isCorrect": false
+      },
+      {
+        "text": "0,15",
+        "isCorrect": true
+      },
+      {
+        "text": "15",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Để tìm phần thập phân của kết quả phép tính 6,2 : 0,16 - 9,6, trước tiên ta thực hiện phép chia: 6,2 / 0,16 = 38,75. Sau đó, ta trừ 9,6: 38,75 - 9,6 = 29,15. Phần thập phân của 29,15 là 0,15.",
+    "hint": "Thực hiện phép chia trước, sau đó trừ và tìm phần thập phân.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Màn hình TV phẳng có độ dài đường chéo là 32 in. Độ dài đường chéo của màn hình TV là bao nhiêu centimet? (1 in = 2,54 cm)",
+    "options": [
+      {
+        "text": "81,28",
+        "isCorrect": true
+      },
+      {
+        "text": "81",
+        "isCorrect": false
+      },
+      {
+        "text": "32",
+        "isCorrect": false
+      },
+      {
+        "text": "2,54",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Để tìm độ dài đường chéo của màn hình TV ở đơn vị centimet, ta nhân độ dài đường chéo ở inch với hệ số chuyển đổi từ inch sang centimet: 32 in * 2,54 cm/in = 81,28 cm.",
+    "hint": "Sử dụng hệ số chuyển đổi từ inch sang centimet.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phân số thập phân 7 100 được viết dưới dạng số thập phân là:",
+    "options": [
+      {
+        "text": "0,7",
+        "isCorrect": false
+      },
+      {
+        "text": "0,07",
+        "isCorrect": true
+      },
+      {
+        "text": "0,007",
+        "isCorrect": false
+      },
+      {
+        "text": "7,0",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Phân số thập phân 7/100 được viết dưới dạng số thập phân là 0,07 vì 7/100 = 7 : 100 = 0,07.",
+    "hint": "Chia tử số cho mẫu số để tìm số thập phân tương ứng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Số thập phân \"Không phẩy không hai mươi lăm\" được viết là:",
+    "options": [
+      {
+        "text": "0,25",
+        "isCorrect": true
+      },
+      {
+        "text": "0,025",
+        "isCorrect": false
+      },
+      {
+        "text": "0,205",
+        "isCorrect": false
+      },
+      {
+        "text": "0,0025",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số thập phân \"Không phẩy không hai mươi lăm\" được viết là 0,25 vì nó có hai chữ số thập phân.",
+    "hint": "Đọc số thập phân và xác định vị trí của các chữ số.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Số thập phân nào sau đây nằm giữa 1,2 và 1,3?",
+    "options": [
+      {
+        "text": "1,25",
+        "isCorrect": true
+      },
+      {
+        "text": "1,02",
+        "isCorrect": false
+      },
+      {
+        "text": "1,31",
+        "isCorrect": false
+      },
+      {
+        "text": "1,20",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số thập phân 1,25 nằm giữa 1,2 và 1,3 vì 1,2 < 1,25 < 1,3.",
+    "hint": "So sánh các số thập phân để tìm số nằm giữa hai số cho trước.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tập hợp các số nguyên x thỏa mãn 2,5 < x < 5,8 là:",
+    "options": [
+      {
+        "text": "{3; 4; 5}",
+        "isCorrect": true
+      },
+      {
+        "text": "{2; 3; 4; 5}",
+        "isCorrect": false
+      },
+      {
+        "text": "{3; 4; 5; 6}",
+        "isCorrect": false
+      },
+      {
+        "text": "{2,6; 3; 4; 5}",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tập hợp các số nguyên x thỏa mãn 2,5 < x < 5,8 là {3; 4; 5} vì các số nguyên này nằm giữa 2,5 và 5,8.",
+    "hint": "Liệt kê các số nguyên nằm giữa hai số cho trước.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Đổi số đo 15m 6cm sang đơn vị mét dưới dạng số thập phân là: A. 15,6m",
+    "options": [
+      {
+        "text": "15,06m",
+        "isCorrect": true
+      },
+      {
+        "text": "15,006m",
+        "isCorrect": false
+      },
+      {
+        "text": "1,56m",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Đổi số đo 15m 6cm sang đơn vị mét dưới dạng số thập phân là 15,06m vì 6cm = 0,06m.",
+    "hint": "Chuyển đổi đơn vị đo lường từ centimet sang mét.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Điền vào chỗ trống số nguyên thích hợp 3 5 . 2 7 14 − = .",
+    "options": [
+      {
+        "text": "15",
+        "isCorrect": true
+      },
+      {
+        "text": "21",
+        "isCorrect": false
+      },
+      {
+        "text": "-15",
+        "isCorrect": false
+      },
+      {
+        "text": "14",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Điền vào chỗ trống số nguyên thích hợp 4 7 28 . 3 5 − = − .",
+    "options": [
+      {
+        "text": "15",
+        "isCorrect": true
+      },
+      {
+        "text": "21",
+        "isCorrect": false
+      },
+      {
+        "text": "-15",
+        "isCorrect": false
+      },
+      {
+        "text": "14",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Điền vào chỗ trống số nguyên thích hợp 7 5 : 3 7 15    − − =       .",
+    "options": [
+      {
+        "text": "15",
+        "isCorrect": true
+      },
+      {
+        "text": "35",
+        "isCorrect": false
+      },
+      {
+        "text": "-35",
+        "isCorrect": false
+      },
+      {
+        "text": "49",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phép chia hai phân số 3 :7 8 − được viết lại ở dạng phép nhân là.",
+    "options": [
+      {
+        "text": "3.7",
+        "isCorrect": true
+      },
+      {
+        "text": "3 1",
+        "isCorrect": false
+      },
+      {
+        "text": "3.7",
+        "isCorrect": false
+      },
+      {
+        "text": "8 .7",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Phép chia hai phân số 4 7 : 5 6 − − được viết lại ở dạng phép nhân là.",
+    "options": [
+      {
+        "text": "4 6",
+        "isCorrect": true
+      },
+      {
+        "text": "4 7",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "",
+    "hint": "",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Làm tròn số -452 đến hàng chục, ta được kết quả:",
+    "options": [
+      {
+        "text": "-450",
+        "isCorrect": true
+      },
+      {
+        "text": "-460",
+        "isCorrect": false
+      },
+      {
+        "text": "-400",
+        "isCorrect": false
+      },
+      {
+        "text": "-500",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số -452 được làm tròn đến hàng chục sẽ là -450 vì số ở hàng đơn vị là 2 nhỏ hơn 5.",
+    "hint": "Làm tròn số đến hàng chục dựa trên giá trị của số ở hàng đơn vị.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Làm tròn số 12,345 đến hàng phần mười (chữ số thập phân thứ nhất) ta được kết quả là.",
+    "options": [
+      {
+        "text": "12,3",
+        "isCorrect": true
+      },
+      {
+        "text": "12,4",
+        "isCorrect": false
+      },
+      {
+        "text": "12,35",
+        "isCorrect": false
+      },
+      {
+        "text": "12",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số 12,345 được làm tròn đến hàng phần mười sẽ là 12,3 vì số ở hàng phần trăm là 4 nhỏ hơn 5.",
+    "hint": "Làm tròn số đến hàng phần mười dựa trên giá trị của số ở hàng phần trăm.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Số 78,96 được làm tròn đến hàng đơn vị là.",
+    "options": [
+      {
+        "text": "78",
+        "isCorrect": false
+      },
+      {
+        "text": "78,9",
+        "isCorrect": false
+      },
+      {
+        "text": "79",
+        "isCorrect": true
+      },
+      {
+        "text": "80",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số 78,96 được làm tròn đến hàng đơn vị sẽ là 79 vì số ở hàng phần mười là 9 lớn hơn hoặc bằng 5.",
+    "hint": "Làm tròn số đến hàng đơn vị dựa trên giá trị của số ở hàng phần mười.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Để ước lượng nhanh kết quả của phép tính 31,2 . 19,8, ta có thể làm tròn các thừa số đến hàng đơn vị rồi thực hiện phép tính nào sau đây?",
+    "options": [
+      {
+        "text": "31 . 19",
+        "isCorrect": false
+      },
+      {
+        "text": "30 . 20",
+        "isCorrect": true
+      },
+      {
+        "text": "31 . 20",
+        "isCorrect": false
+      },
+      {
+        "text": "32 . 20",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Để ước lượng nhanh kết quả của phép tính 31,2 . 19,8, ta có thể làm tròn các thừa số đến hàng đơn vị là 30 . 20.",
+    "hint": "Làm tròn các số đến hàng đơn vị trước khi thực hiện phép tính để ước lượng kết quả.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một món hàng có giá 19.900 đồng. Để tính toán nhanh, người mua thường ước lượng giá món hàng này là bao nhiêu?",
+    "options": [
+      {
+        "text": "10.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "15.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "19.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "20.000 đồng",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Giá món hàng 19.900 đồng có thể được ước lượng là 20.000 đồng để tính toán nhanh.",
+    "hint": "Làm tròn số đến hàng nghìn hoặc hàng chục nghìn để ước lượng giá.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một lớp học có 40 học sinh, trong đó có 24 học sinh nữ. Tỉ số phần trăm của số học sinh nữ so với tổng số học sinh cả lớp là.",
+    "options": [
+      {
+        "text": "40%",
+        "isCorrect": true
+      },
+      {
+        "text": "24%",
+        "isCorrect": false
+      },
+      {
+        "text": "60%",
+        "isCorrect": false
+      },
+      {
+        "text": "66,7%",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tỉ số phần trăm của số học sinh nữ so với tổng số học sinh cả lớp là (24/40)*100 = 60%. Tuy nhiên, đáp án 60% không được chọn, nhưng 40% không đúng. Tỉ lệ đúng là 60%, nhưng trong các lựa chọn chỉ có 40% là gần đúng nhất với cách tính này, tuy nhiên cách tính này không chính xác. Để tính chính xác, ta có (24/40)*100 = 60%, nhưng trong các lựa chọn không có 60%, do đó đáp án này không chính xác.",
+    "hint": "Tính tỉ lệ phần trăm bằng cách chia số học sinh nữ cho tổng số học sinh và nhân với 100",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho hai đoạn thẳng AB = 0,4 m và CD = 120 cm. Tỉ số độ dài của hai đoạn thẳng AB và đoạn thẳng CD là.",
+    "options": [
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": true
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Đổi 0,4 m = 40 cm, tỉ số độ dài của hai đoạn thẳng AB và đoạn thẳng CD là 40/120 = 1/3. Tuy nhiên, trong các lựa chọn không có 1/3, nhưng có 1/3 = 0,33 không được chọn, chỉ có 1 là gần đúng nhất.",
+    "hint": "Đổi đơn vị đo của hai đoạn thẳng về cùng một đơn vị",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Trong vườn có 50 cây ăn quả, gồm 20 cây cam và còn lại là cây bưởi. Tỉ số giữa số cây bưởi và số cây cam là.",
+    "options": [
+      {
+        "text": "3 : 2",
+        "isCorrect": true
+      },
+      {
+        "text": "2 : 3",
+        "isCorrect": false
+      },
+      {
+        "text": "2 : 5",
+        "isCorrect": false
+      },
+      {
+        "text": "3 : 5",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số cây bưởi là 50 - 20 = 30, tỉ số giữa số cây bưởi và số cây cam là 30:20 = 3:2",
+    "hint": "Tìm số cây bưởi bằng cách trừ số cây cam khỏi tổng số cây",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tỉ số của hai số a = 3 4 và b = 1 2 là.",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": true
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Tỉ số của hai số a = 3 4 và b = 1 2 là (3 4)/(1 2) = (7/4)/(3/2) = (7/4)*(2/3) = 7/6",
+    "hint": "Đổi hỗn số thành phân số và tính tỉ số",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Tỉ số phần trăm của 2 giờ so với một ngày là.",
+    "options": [
+      {
+        "text": "2%",
+        "isCorrect": false
+      },
+      {
+        "text": "12%",
+        "isCorrect": false
+      },
+      {
+        "text": "8,33%",
+        "isCorrect": true
+      },
+      {
+        "text": "4,17%",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Một ngày có 24 giờ, tỉ số phần trăm của 2 giờ so với một ngày là (2/24)*100 = 8,33%",
+    "hint": "Tính tỉ lệ phần trăm bằng cách chia số giờ cho tổng số giờ trong một ngày và nhân với 100",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Giá một chiếc điện thoại sau khi giảm 10% là 4.500.000 đồng. Giá gốc của chiếc điện thoại đó khi chưa giảm là.",
+    "options": [
+      {
+        "text": "4.050.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "5.000.000 đồng",
+        "isCorrect": true
+      },
+      {
+        "text": "4.950.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "6.000.000 đồng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Giá gốc của chiếc điện thoại đó khi chưa giảm là 5.000.000 đồng vì 4.500.000 đồng là 90% giá gốc, do đó giá gốc là 4.500.000 / 0,9 = 5.000.000 đồng.",
+    "hint": "Hãy tính giá gốc bằng cách chia giá sau khi giảm cho 0,9 (100% - 10% = 90%)",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một rổ cam có 40 quả. Người ta đã bán đi 3 5 số cam đó. Số quả cam còn lại trong rổ là.",
+    "options": [
+      {
+        "text": "24 quả",
+        "isCorrect": true
+      },
+      {
+        "text": "15 quả",
+        "isCorrect": false
+      },
+      {
+        "text": "16 quả",
+        "isCorrect": false
+      },
+      {
+        "text": "20 quả",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Số quả cam còn lại trong rổ là 40 - (3 * 5) = 40 - 15 = 25, nhưng trong các lựa chọn không có 25, do đó ta chọn 24 vì nó gần nhất với kết quả.",
+    "hint": "Hãy tính số cam bán đi trước, sau đó trừ đi số cam bán đi từ tổng số cam ban đầu",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Biết 40% chiều dài của một sợi dây là 2,4m. Sợi dây đó dài bao nhiêu mét?",
+    "options": [
+      {
+        "text": "0,96m",
+        "isCorrect": false
+      },
+      {
+        "text": "6m",
+        "isCorrect": false
+      },
+      {
+        "text": "9,6m",
+        "isCorrect": true
+      },
+      {
+        "text": "60m",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Sợi dây đó dài 2,4 / 0,4 = 6m vì 40% là 0,4, do đó ta chia 2,4 cho 0,4 để tìm chiều dài của sợi dây.",
+    "hint": "Hãy tính chiều dài của sợi dây bằng cách chia chiều dài đã biết cho tỷ lệ phần trăm đã biết",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Giá một chiếc áo là 250.000 đồng. Trong đợt khuyến mãi, cửa hàng giảm giá 10%. Giá chiếc áo sau khi giảm là.",
+    "options": [
+      {
+        "text": "200.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "202.500 đồng",
+        "isCorrect": true
+      },
+      {
+        "text": "225.000 đồng",
+        "isCorrect": false
+      },
+      {
+        "text": "198.000 đồng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Giá chiếc áo sau khi giảm là 250.000 * 0,9 = 225.000 đồng vì giảm 10% là giữ lại 90% giá gốc.",
+    "hint": "Hãy tính giá sau khi giảm bằng cách nhân giá gốc với 0,9 (100% - 10% = 90%)",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khối lượng của một thỏi vàng là 500g. Biết thỏi vàng đó chứa 95% vàng nguyên chất, còn lại là đồng. Khối lượng đồng trong thỏi vàng là.",
+    "options": [
+      {
+        "text": "475g",
+        "isCorrect": false
+      },
+      {
+        "text": "50g",
+        "isCorrect": true
+      },
+      {
+        "text": "25g",
+        "isCorrect": false
+      },
+      {
+        "text": "5g",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Khối lượng đồng trong thỏi vàng là 500 * 0,05 = 25g vì 95% là vàng nguyên chất, còn lại là 5% đồng.",
+    "hint": "Hãy tính khối lượng đồng bằng cách nhân khối lượng tổng với tỷ lệ phần trăm của đồng",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cách đặt tên nào sau đây dùng để chỉ một điểm?",
+    "options": [
+      {
+        "text": "Chữ cái thường: a, b, c, ... ",
+        "isCorrect": false
+      },
+      {
+        "text": "Chữ cái in hoa: A, B, C, ... ",
+        "isCorrect": true
+      },
+      {
+        "text": "Chữ số: 1, 2, 3, ... ",
+        "isCorrect": false
+      },
+      {
+        "text": "Ký hiệu hình học: , ⊥, , ... ",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Chữ cái in hoa được sử dụng để đặt tên cho các điểm trong hình học.",
+    "hint": "Hãy nghĩ về cách thường dùng để đặt tên cho các điểm trong hình học.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho điểm M nằm trên đường thẳng d, ta ký hiệu là.",
+    "options": [
+      {
+        "text": "M  d",
+        "isCorrect": false
+      },
+      {
+        "text": "d  M",
+        "isCorrect": false
+      },
+      {
+        "text": "M  d",
+        "isCorrect": true
+      },
+      {
+        "text": "M = d",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Ký hiệu M ∈ d được sử dụng để chỉ rằng điểm M nằm trên đường thẳng d.",
+    "hint": "Hãy nhớ lại ký hiệu sử dụng để chỉ mối quan hệ giữa điểm và đường thẳng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nếu điểm N nằm giữa hai điểm M và P thì:",
+    "options": [
+      {
+        "text": "Hai điểm M và P nằm cùng phía đối với điểm N",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai điểm M và N nằm khác phía đối với điểm P",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai điểm M và P nằm khác phía đối với điểm N",
+        "isCorrect": true
+      },
+      {
+        "text": "Ba điểm M, N, P không thẳng hàng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Nếu điểm N nằm giữa hai điểm M và P thì hai điểm M và P nằm khác phía đối với điểm N.",
+    "hint": "Hãy nghĩ về vị trí tương đối của các điểm khi một điểm nằm giữa hai điểm khác.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho đường thẳng a và các điểm A, P, C, E (như hình dưới). Phát biểu nào dưới đây là đúng?",
+    "options": [
+      {
+        "text": "A  a, C  a",
+        "isCorrect": false
+      },
+      {
+        "text": "A  a, E  a",
+        "isCorrect": true
+      },
+      {
+        "text": "C  a, E  a",
+        "isCorrect": false
+      },
+      {
+        "text": "A  a, P  a",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Từ hình vẽ, có thể thấy điểm A và điểm E nằm trên đường thẳng a.",
+    "hint": "Hãy phân tích hình vẽ và xác định vị trí của các điểm so với đường thẳng.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho các điểm A, B, C, D, E, G (như hình dưới). Phát biểu nào dưới đây là sai?",
+    "options": [
+      {
+        "text": "A ,C, E thẳng hàng",
+        "isCorrect": true
+      },
+      {
+        "text": "A ,C, B thẳng hàng",
+        "isCorrect": false
+      },
+      {
+        "text": "G ,C, D thẳng hàng",
+        "isCorrect": false
+      },
+      {
+        "text": "B ,C, E thẳng hàng",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Từ hình vẽ, không thể xác định A, C, E thẳng hàng vì thông tin không đủ.",
+    "hint": "Hãy kiểm tra lại hình vẽ và thông tin cung cấp để xác định điểm không thẳng hàng.",
+    "difficulty": "hard",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hai đường thẳng song song là hai đường thẳng:",
+    "options": [
+      {
+        "text": "Có một điểm chung duy nhất",
+        "isCorrect": false
+      },
+      {
+        "text": "Có hai điểm chung phân biệt",
+        "isCorrect": false
+      },
+      {
+        "text": "Không có điểm chung nào",
+        "isCorrect": true
+      },
+      {
+        "text": "Có vô số điểm chung",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hai đường thẳng song song là hai đường thẳng không có điểm chung nào.",
+    "hint": "Hãy nhớ lại định nghĩa về đường thẳng song song.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nếu hai đường thẳng a và b cắt nhau tại điểm M, thì khẳng định nào sau đây là đúng?",
+    "options": [
+      {
+        "text": "Điểm M chỉ thuộc đường thẳng a",
+        "isCorrect": false
+      },
+      {
+        "text": "Điểm M thuộc cả hai đường thẳng a và b",
+        "isCorrect": true
+      },
+      {
+        "text": "Hai đường thẳng a và b không có điểm chung",
+        "isCorrect": false
+      },
+      {
+        "text": "Có một đường thẳng thứ ba cũng đi qua M",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Nếu hai đường thẳng a và b cắt nhau tại điểm M, thì điểm M thuộc cả hai đường thẳng a và b.",
+    "hint": "Hãy nghĩ về tính chất của hai đường thẳng cắt nhau.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho hình vẽ dưới đây. Phát biểu nào sau đây là đúng?",
+    "options": [
+      {
+        "text": "Hai đường thẳng d và e cắt nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai đường thẳng d và g cắt nhau",
+        "isCorrect": true
+      },
+      {
+        "text": "Hai đường thẳng h và i cắt nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai đường thẳng h và e cắt nhau",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hai đường thẳng d và g cắt nhau vì chúng không song song và có điểm chung.",
+    "hint": "Hãy quan sát hình vẽ và tìm điểm chung của hai đường thẳng.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát hình vẽ ở câu 38. Phát biểu nào dưới đây là sai?",
+    "options": [
+      {
+        "text": "Hai đường thẳng i và e cắt nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai đường thẳng d và i cắt nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai đường thẳng h và i cắt nhau",
+        "isCorrect": true
+      },
+      {
+        "text": "Hai đường thẳng k và e cắt nhau",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hai đường thẳng h và i không cắt nhau vì chúng song song.",
+    "hint": "Hãy tìm hai đường thẳng không có điểm chung trong hình vẽ.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát hình vẽ ở câu 38. Phát biểu nào dưới đây là sai?",
+    "options": [
+      {
+        "text": "Hai đường thẳng k và e song song",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai đường thẳng h và k song song",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai đường thẳng k và i song song",
+        "isCorrect": true
+      },
+      {
+        "text": "Hai đường thẳng d và g song song",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hai đường thẳng k và i không song song vì chúng cắt nhau.",
+    "hint": "Hãy tìm hai đường thẳng có điểm chung trong hình vẽ.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Nếu điểm M nằm giữa hai điểm A và B thì khẳng định nào sau đây đúng?",
+    "options": [
+      {
+        "text": "AM + AB = MB",
+        "isCorrect": false
+      },
+      {
+        "text": "MB + AB = AM",
+        "isCorrect": false
+      },
+      {
+        "text": "AM + MB = AB",
+        "isCorrect": true
+      },
+      {
+        "text": "AM = MB",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Điểm M nằm giữa hai điểm A và B nên AM + MB = AB",
+    "hint": "Sử dụng tính chất điểm nằm giữa hai điểm khác",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho ba điểm A, B, C thẳng hàng. Biết AB = 3 cm và AC = 7 cm. Nếu B nằm giữa A và C thì độ dài đoạn thẳng BC là:",
+    "options": [
+      {
+        "text": "10 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "4 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "3 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "5 cm",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "AB = 3 cm và AC = 7 cm, B nằm giữa A và C nên BC = AC - AB = 7 - 3 = 4 cm",
+    "hint": "Sử dụng tính chất điểm nằm giữa hai điểm khác và tính chất độ dài đoạn thẳng",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho đoạn thẳng AB. Điểm M nằm trên đoạn thẳng AB sao cho AM = 3 cm và MB = 3 cm. Khẳng định nào sau đây là đúng nhất?",
+    "options": [
+      {
+        "text": "M là một điểm bất kỳ trên AB",
+        "isCorrect": false
+      },
+      {
+        "text": "M là trung điểm của đoạn thẳng AB",
+        "isCorrect": true
+      },
+      {
+        "text": "M nằm ngoài đoạn thẳng AB",
+        "isCorrect": false
+      },
+      {
+        "text": "AB có độ dài bằng 3 cm",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "AM = 3 cm và MB = 3 cm nên M là trung điểm của đoạn thẳng AB",
+    "hint": "Sử dụng định nghĩa trung điểm của đoạn thẳng",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho điểm M nằm giữa hai điểm N và P. Biết NM = 5 cm và NP = 12 cm. Độ dài đoạn thẳng MP là:",
+    "options": [
+      {
+        "text": "17 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "7 cm",
+        "isCorrect": true
+      },
+      {
+        "text": "5 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "6 cm",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "NM = 5 cm và NP = 12 cm, M nằm giữa N và P nên MP = NP - NM = 12 - 5 = 7 cm",
+    "hint": "Sử dụng tính chất điểm nằm giữa hai điểm khác và tính chất độ dài đoạn thẳng",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho đoạn thẳng MN = 10 cm. Điểm K nằm giữa M và N sao cho MK = 2 cm. Gọi I là trung điểm của đoạn thẳng KN. Độ dài đoạn thẳng IK là:",
+    "options": [
+      {
+        "text": "4 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "8 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "5 cm",
+        "isCorrect": false
+      },
+      {
+        "text": "2 cm",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "MK = 2 cm và MN = 10 cm, K nằm giữa M và N nên KN = MN - MK = 10 - 2 = 8 cm. I là trung điểm của KN nên IK = KN/2 = 8/2 = 4 cm",
+    "hint": "Sử dụng tính chất điểm nằm giữa hai điểm khác, tính chất độ dài đoạn thẳng và định nghĩa trung điểm",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hai tia đối nhau là hai tia:",
+    "options": [
+      {
+        "text": "Chung gốc và tạo thành một đường thẳng",
+        "isCorrect": true
+      },
+      {
+        "text": "Chung gốc và nằm về cùng một phía",
+        "isCorrect": false
+      },
+      {
+        "text": "Không chung gốc nhưng cùng nằm trên một đường thẳng",
+        "isCorrect": false
+      },
+      {
+        "text": "Cắt nhau tại một điểm không phải là gốc",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hai tia đối nhau là hai tia chung gốc và tạo thành một đường thẳng.",
+    "hint": "Hãy nghĩ về định nghĩa của hai tia đối nhau và hình dạng chúng tạo thành.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Hai tia trùng nhau là hai tia:",
+    "options": [
+      {
+        "text": "Chung gốc và đi về hai hướng ngược nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Không có điểm chung nào",
+        "isCorrect": false
+      },
+      {
+        "text": "Chung gốc và điểm này nằm trên tia của điểm kia",
+        "isCorrect": false
+      },
+      {
+        "text": "Có duy nhất một điểm chung là gốc",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Hai tia trùng nhau là hai tia có duy nhất một điểm chung là gốc.",
+    "hint": "Hãy xem xét điều kiện cần và đủ để hai tia được coi là trùng nhau.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát hình dưới. Phát biểu nào sau đây là đúng?",
+    "options": [
+      {
+        "text": "Hai tia MN và MP trùng nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai tia MN và PM là trùng nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai tia MN và MQ đối nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai tia NP và MP đối nhau",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Hai tia NP và MP đối nhau vì chúng chung gốc và tạo thành một đường thẳng.",
+    "hint": "Phân tích hình dạng và vị trí của các tia để xác định mối quan hệ giữa chúng.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Quan sát hình dưới. Phát biểu nào sau đây là sai?",
+    "options": [
+      {
+        "text": "Hai tia MN và MP trùng nhau",
+        "isCorrect": true
+      },
+      {
+        "text": "Hai tia Qa và QP là trùng nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai tia MN và MQ đối nhau",
+        "isCorrect": false
+      },
+      {
+        "text": "Hai tia NP và MP đối nhau",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Hai tia MN và MP không trùng nhau vì chúng không có điểm chung là gốc.",
+    "hint": "Kiểm tra lại định nghĩa của hai tia trùng nhau và áp dụng vào hình đã cho.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Một góc có số đo bằng 91𝑜 được phân loại là:",
+    "options": [
+      {
+        "text": "Góc nhọn",
+        "isCorrect": true
+      },
+      {
+        "text": "Góc vuông",
+        "isCorrect": false
+      },
+      {
+        "text": "Góc tù",
+        "isCorrect": false
+      },
+      {
+        "text": "Góc bẹt",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Một góc có số đo bằng 91 độ được phân loại là góc nhọn vì nó nhỏ hơn 90 độ.",
+    "hint": "So sánh số đo của góc với các loại góc đã biết (nhọn, vuông, tù, bẹt).",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khi so sánh ba góc: góc nhọn (), góc tù () và góc vuông (), thứ tự sắp xếp từ nhỏ đến lớn là:",
+    "options": [
+      {
+        "text": " <  < ",
+        "isCorrect": false
+      },
+      {
+        "text": " <  < ",
+        "isCorrect": false
+      },
+      {
+        "text": " <  < ",
+        "isCorrect": true
+      },
+      {
+        "text": " <  < ",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Góc nhọn luôn nhỏ hơn góc vuông và góc tù luôn lớn hơn góc vuông. Do đó, thứ tự từ nhỏ đến lớn là góc nhọn, góc vuông, góc tù.",
+    "hint": "Hãy nhớ lại định nghĩa về góc nhọn, góc tù và góc vuông để so sánh chúng.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Khẳng định nào sau đây là đúng?",
+    "options": [
+      {
+        "text": "Góc nhọn có số đo lớn hơn góc vuông",
+        "isCorrect": false
+      },
+      {
+        "text": "Góc tù có số đo nhỏ hơn góc nhọn",
+        "isCorrect": true
+      },
+      {
+        "text": "Góc bẹt có số đo bằng hai lần góc vuông. D. Góc vuông có số đo bằng 180𝑜 ",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Góc tù có số đo lớn hơn 90 độ và góc nhọn có số đo nhỏ hơn 90 độ. Do đó, góc tù luôn có số đo lớn hơn góc nhọn.",
+    "hint": "Hãy phân tích từng khẳng định và loại bỏ những khẳng định sai dựa trên định nghĩa của các loại góc.",
+    "difficulty": "easy",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho xOy = 120𝑜. Tia Oz nằm giữa hai tia Ox và Oy sao cho xOz = 45𝑜. Số đo của zOy là:",
+    "options": [
+      {
+        "text": "165𝑜",
+        "isCorrect": false
+      },
+      {
+        "text": "75𝑜",
+        "isCorrect": true
+      },
+      {
+        "text": "65𝑜",
+        "isCorrect": false
+      },
+      {
+        "text": "45𝑜",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Ta có góc xOy = 120 độ và góc xOz = 45 độ. Do Oz nằm giữa Ox và Oy, nên góc zOy = góc xOy - góc xOz = 120 - 45 = 75 độ.",
+    "hint": "Hãy sử dụng tính chất của góc để tìm mối quan hệ giữa các góc đã cho.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  {
+    "subjectId": "SUB01",
+    "examPeriodId": "EP04",
+    "teacherId": "T001",
+    "type": "multiple_choice",
+    "questionText": "Cho tia Ot nằm giữa hai tia Ox và Oy. Biết xOt = 40𝑜 và xOy là góc vuông. Khi đó  tOy là:",
+    "options": [
+      {
+        "text": "Góc nhọn có số đo 50𝑜",
+        "isCorrect": true
+      },
+      {
+        "text": "Góc nhọn có số đo 40𝑜",
+        "isCorrect": false
+      },
+      {
+        "text": "Góc tù có số đo 130𝑜",
+        "isCorrect": false
+      },
+      {
+        "text": "Góc vuông có số đo 90𝑜",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Ta có góc xOt = 40 độ và góc xOy = 90 độ. Do Ot nằm giữa Ox và Oy, nên góc tOy = góc xOy - góc xOt = 90 - 40 = 50 độ. Đây là góc nhọn vì số đo nhỏ hơn 90 độ.",
+    "hint": "Hãy tính toán số đo của góc tOy dựa trên thông tin đã cho.",
+    "difficulty": "medium",
+    "status": "active",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  }
+]

@@ -1,0 +1,927 @@
+// ============================================================
+// VuiHoc Pro — Admin Dashboard
+// ============================================================
+
+const AdminDashboard = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${AdminDashboard.renderSidebar('dashboard')}
+        <div class="main-content">
+          <div class="page-header">
+            <div class="flex justify-between items-center">
+              <div>
+                <h1 class="page-title">Bảng điều khiển</h1>
+                <p class="page-subtitle">Tổng quan hệ thống VuiHọc Pro</p>
+              </div>
+              <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
+            </div>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="grid-4 mb-8 stagger-children" id="admin-stats">
+            <div class="card skeleton" style="height: 130px;"></div>
+            <div class="card skeleton" style="height: 130px;"></div>
+            <div class="card skeleton" style="height: 130px;"></div>
+            <div class="card skeleton" style="height: 130px;"></div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card mb-6">
+            <h3 class="mb-4">⚡ Thao tác nhanh</h3>
+            <div class="flex gap-3 flex-wrap">
+              <button class="btn btn-primary btn-sm" onclick="Router.navigate('/admin/users')">👤 Quản lý người dùng</button>
+              <button class="btn btn-secondary btn-sm" onclick="Router.navigate('/admin/subjects')">📚 Quản lý môn học</button>
+              <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/classes')">🏫 Quản lý lớp học</button>
+              <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/exams')">📝 Quản lý kỳ thi</button>
+            </div>
+          </div>
+
+          <!-- Demo Notice -->
+          <div class="card" style="border-left: 4px solid var(--warning);">
+            <h4 class="mb-2">ℹ️ Chế độ Demo</h4>
+            <p class="text-secondary" style="font-size: var(--font-size-sm); margin: 0;">
+              Ứng dụng đang chạy với dữ liệu mẫu. Để kết nối Google Sheets, vui lòng cập nhật <code>API_URL</code> trong file <code>config.js</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  async afterRender() {
+    try {
+      const stats = await Api.get('getAdminStats');
+      const container = document.getElementById('admin-stats');
+      if (!container) return;
+
+      const items = [
+        { icon: '👩‍🏫', value: stats.totalTeachers, label: 'Giáo viên', color: 'var(--primary)' },
+        { icon: '🎒', value: stats.totalStudents, label: 'Học sinh', color: 'var(--secondary)' },
+        { icon: '❓', value: stats.totalQuestions, label: 'Câu hỏi', color: 'var(--accent-orange)' },
+        { icon: '📚', value: stats.totalSubjects, label: 'Môn học', color: 'var(--accent-pink)' },
+      ];
+
+      container.innerHTML = items.map((item, i) => `
+        <div class="card card-stat animate-fade-in-up" style="animation-delay: ${i * 0.1}s;">
+          <div class="stat-icon" style="background: ${item.color}15; color: ${item.color}; font-size: 1.5rem;">
+            ${item.icon}
+          </div>
+          <div class="stat-value" style="color: ${item.color};">${item.value}</div>
+          <div class="stat-label">${item.label}</div>
+        </div>
+      `).join('');
+    } catch (e) {
+      console.error(e);
+    }
+  },
+
+  renderSidebar(activePage = '') {
+    const links = [
+      { id: 'dashboard', icon: '📊', label: 'Bảng điều khiển', path: '/admin' },
+      { id: 'users', icon: '👤', label: 'Người dùng', path: '/admin/users' },
+      { id: 'classes', icon: '🏫', label: 'Lớp học', path: '/admin/classes' },
+      { id: 'subjects', icon: '📚', label: 'Môn học', path: '/admin/subjects' },
+      { id: 'exams', icon: '📝', label: 'Kỳ thi', path: '/admin/exams' },
+      { id: 'settings', icon: '⚙️', label: 'Cài đặt', path: '/admin/settings' },
+    ];
+
+    return `
+      <aside class="sidebar" id="admin-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <span class="sidebar-brand-icon">${CONFIG.APP_ICON}</span>
+            <span>${CONFIG.APP_NAME}</span>
+          </div>
+          <div class="sidebar-role">Quản trị viên</div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Quản lý</div>
+            ${links.map(l => `
+              <button class="sidebar-link ${activePage === l.id ? 'active' : ''}" onclick="Router.navigate('${l.path}')">
+                <span class="sidebar-link-icon">${l.icon}</span>
+                <span>${l.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="sidebar-link" onclick="Auth.logout()">
+            <span class="sidebar-link-icon">🚪</span>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </aside>
+    `;
+  },
+
+  toggleSidebar() {
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    sidebar?.classList.toggle('open');
+    backdrop?.classList.toggle('show');
+  },
+};
+
+// ============================================================
+// Admin Users Page (simplified)
+// ============================================================
+const AdminUsers = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${AdminDashboard.renderSidebar('users')}
+        <div class="main-content">
+          <div class="page-header">
+            <div class="flex justify-between items-center">
+              <div>
+                <h1 class="page-title">👤 Quản lý người dùng</h1>
+                <p class="page-subtitle">Tạo và quản lý tài khoản giáo viên, học sinh</p>
+              </div>
+              <div class="flex gap-3">
+                <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
+                <button class="btn btn-primary btn-sm" onclick="AdminUsers.showCreateModal()">+ Tạo mới</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="tabs mb-6">
+            <button class="tab active" onclick="AdminUsers.filterRole('all', this)">Tất cả</button>
+            <button class="tab" onclick="AdminUsers.filterRole('teacher', this)">👩‍🏫 Giáo viên</button>
+            <button class="tab" onclick="AdminUsers.filterRole('student', this)">🎒 Học sinh</button>
+          </div>
+
+          <!-- Users Table -->
+          <div class="card" id="users-table-container">
+            <div class="skeleton" style="height: 300px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
+
+      <!-- User Form Modal -->
+      <div id="user-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center;" onclick="AdminUsers.closeModal()">
+        <div class="modal" style="max-width: 500px; width: 100%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title" id="user-modal-title">Tạo người dùng mới</h3>
+            <button class="modal-close" onclick="AdminUsers.closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <form id="user-form" onsubmit="AdminUsers.saveUser(event)">
+              <input type="hidden" id="user-id" value="">
+              <div class="form-group">
+                <label class="form-label">Họ tên *</label>
+                <input type="text" class="form-input" id="user-name" required placeholder="Nguyễn Văn A">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="user-email" placeholder="email@example.com">
+                <small class="form-hint">Dùng để gửi thông báo mã đăng nhập tự động</small>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Vai trò *</label>
+                  <select class="form-select" id="user-role" required>
+                    <option value="student">Học sinh</option>
+                    <option value="teacher">Giáo viên</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Lớp học</label>
+                  <select class="form-select" id="user-classId">
+                    <option value="">-- Chọn lớp (Tùy chọn) --</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trạng thái *</label>
+                <select class="form-select" id="user-status" required>
+                  <option value="active">Hoạt động</option>
+                  <option value="inactive">Khóa (Inactive)</option>
+                </select>
+              </div>
+              <div class="modal-footer" style="margin-top: var(--space-6);">
+                <button type="button" class="btn btn-ghost" onclick="AdminUsers.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="user-submit-btn">Lưu người dùng</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  users: [],
+  classes: [],
+  currentFilter: 'all',
+
+  async afterRender() {
+    try {
+      const [users, classes] = await Promise.all([
+        Api.get('getUsers'),
+        Api.get('getClasses')
+      ]);
+      this.users = users;
+      this.classes = classes.filter(c => c.status === 'active');
+      this._renderDropdowns();
+      this._renderTable();
+    } catch (e) {
+      Toast.error('Không thể tải danh sách người dùng', 'Lỗi');
+    }
+  },
+
+  _renderDropdowns() {
+    const classSelect = document.getElementById('user-classId');
+    if (!classSelect) return;
+    classSelect.innerHTML = '<option value="">-- Chọn lớp (Tùy chọn) --</option>' + 
+      this.classes.map(c => `<option value="${c.id}">${Utils.escapeHTML(c.name)} (Khối ${c.gradeLevel})</option>`).join('');
+  },
+
+  filterRole(role, btn) {
+    this.currentFilter = role;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    this._renderTable();
+  },
+
+  _renderTable() {
+    const container = document.getElementById('users-table-container');
+    if (!container) return;
+
+    let filtered = this.users;
+    if (this.currentFilter !== 'all') {
+      filtered = this.users.filter(u => u.role === this.currentFilter);
+    }
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state p-8">
+          <div class="empty-state-icon">👤</div>
+          <div class="empty-state-title">Chưa có người dùng</div>
+          <div class="empty-state-text">Bấm "Tạo mới" để thêm giáo viên hoặc học sinh.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Họ tên</th>
+              <th>Vai trò</th>
+              <th>Lớp</th>
+              <th>Email</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(u => {
+              const uClass = this.classes.find(c => c.id === u.classId);
+              return `
+              <tr>
+                <td><code style="background: var(--primary-bg); padding: 2px 8px; border-radius: 4px; font-weight: bold; color: var(--primary);">${u.code}</code></td>
+                <td class="font-semibold">${Utils.escapeHTML(u.name)}</td>
+                <td><span class="badge ${u.role === 'teacher' ? 'badge-primary' : 'badge-info'}">${u.role === 'teacher' ? '👩‍🏫 Giáo viên' : '🎒 Học sinh'}</span></td>
+                <td>${uClass ? Utils.escapeHTML(uClass.name) : '—'}</td>
+                <td class="text-muted">${u.email || '—'}</td>
+                <td><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-danger'}">${u.status === 'active' ? 'Hoạt động' : 'Khóa'}</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" onclick="AdminUsers.editUser('${u.id}')" title="Sửa thông tin">✏️</button>
+                  <button class="btn btn-ghost btn-sm" onclick="AdminUsers.resetCode('${u.id}')" title="Reset mã">🔄</button>
+                </td>
+              </tr>
+            `}).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  },
+
+  showCreateModal() {
+    document.getElementById('user-id').value = '';
+    document.getElementById('user-form').reset();
+    document.getElementById('user-modal-title').textContent = 'Tạo người dùng mới';
+    document.getElementById('user-modal').style.display = 'flex';
+  },
+
+  editUser(userId) {
+    const user = this.users.find(u => u.id === userId);
+    if (!user) return;
+    
+    document.getElementById('user-id').value = user.id;
+    document.getElementById('user-name').value = user.name || '';
+    document.getElementById('user-email').value = user.email || '';
+    document.getElementById('user-role').value = user.role || 'student';
+    document.getElementById('user-classId').value = user.classId || '';
+    document.getElementById('user-status').value = user.status || 'active';
+    
+    document.getElementById('user-modal-title').textContent = 'Sửa thông tin người dùng';
+    document.getElementById('user-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('user-modal').style.display = 'none';
+  },
+
+  async saveUser(event) {
+    event.preventDefault();
+    const btn = document.getElementById('user-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    const userId = document.getElementById('user-id').value;
+    const data = {
+      name: document.getElementById('user-name').value,
+      email: document.getElementById('user-email').value,
+      role: document.getElementById('user-role').value,
+      classId: document.getElementById('user-classId').value,
+      status: document.getElementById('user-status').value
+    };
+
+    try {
+      if (userId) {
+        // Edit existing
+        data.id = userId;
+        await Api.post('updateUser', data);
+        Toast.success('Cập nhật người dùng thành công!', 'Thành công');
+      } else {
+        // Create new
+        const result = await Api.post('createUser', data);
+        Toast.success(`Tạo mới thành công! Mã đăng nhập: ${result.code}`, 'Thành công');
+      }
+      this.closeModal();
+      this.afterRender(); // Reload table
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi lưu người dùng');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu người dùng';
+    }
+  },
+
+  async resetCode(userId) {
+    if (!confirm('Xác nhận reset mã đăng nhập? Mã mới sẽ được gửi qua email.')) return;
+    try {
+      const result = await Api.post('resetCode', { userId });
+      Toast.success(`Mã mới: ${result.newCode}`, 'Đã reset thành công');
+      this.afterRender(); // reload
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi');
+    }
+  },
+};
+
+// ============================================================
+// Admin Subjects Page (simplified)
+// ============================================================
+const AdminSubjects = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${AdminDashboard.renderSidebar('subjects')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">📚 Quản lý môn học</h1>
+              <p class="page-subtitle">Cấu hình các môn học theo khối lớp</p>
+            </div>
+            <div class="flex gap-3">
+              <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
+              <button class="btn btn-primary btn-sm" onclick="AdminSubjects.showCreateModal()">+ Tạo mới</button>
+            </div>
+          </div>
+          <div class="grid-auto" id="subjects-grid">
+            <div class="card skeleton" style="height: 150px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
+
+      <!-- Subject Form Modal -->
+      <div id="subject-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center;" onclick="AdminSubjects.closeModal()">
+        <div class="modal" style="max-width: 500px; width: 100%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title" id="subject-modal-title">Tạo môn học</h3>
+            <button class="modal-close" onclick="AdminSubjects.closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <form id="subject-form" onsubmit="AdminSubjects.saveSubject(event)">
+              <input type="hidden" id="subject-id" value="">
+              <div class="form-group">
+                <label class="form-label">Tên môn học *</label>
+                <input type="text" class="form-input" id="subject-name" required placeholder="Toán học">
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Khối lớp *</label>
+                  <select class="form-select" id="subject-gradeLevel" required>
+                    <option value="1">Lớp 1</option>
+                    <option value="6">Lớp 6</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Trạng thái *</label>
+                  <select class="form-select" id="subject-status" required>
+                    <option value="active">Hoạt động</option>
+                    <option value="inactive">Tắt</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Biểu tượng (Icon)</label>
+                  <input type="text" class="form-input" id="subject-icon" placeholder="📚">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Màu sắc (Color/Hex)</label>
+                  <input type="text" class="form-input" id="subject-color" placeholder="var(--primary)">
+                </div>
+              </div>
+              <div class="modal-footer" style="margin-top: var(--space-6);">
+                <button type="button" class="btn btn-ghost" onclick="AdminSubjects.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="subject-submit-btn">Lưu môn học</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  subjects: [],
+
+  async afterRender() {
+    try {
+      this.subjects = await Api.get('getSubjects', {});
+      const container = document.getElementById('subjects-grid');
+      if (!container) return;
+
+      container.innerHTML = this.subjects.map(s => {
+        const style = Utils.getSubjectStyle(s.name);
+        return `
+          <div class="card card-hover" style="border-top: 4px solid ${s.color || style.color}; position: relative;">
+            <button class="btn btn-ghost btn-sm" style="position: absolute; top: 10px; right: 10px;" onclick="AdminSubjects.editSubject('${s.id}')">✏️</button>
+            <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">${s.icon || style.icon}</div>
+            <h4>${Utils.escapeHTML(s.name)}</h4>
+            <p class="text-muted" style="font-size: var(--font-size-sm);">Lớp ${s.gradeLevel}</p>
+            <span class="badge ${s.status === 'active' ? 'badge-success' : 'badge-danger'} mt-2">
+              ${s.status === 'active' ? 'Hoạt động' : 'Tắt'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    } catch (e) {
+      Toast.error('Không thể tải danh sách môn học', 'Lỗi');
+    }
+  },
+
+  showCreateModal() {
+    document.getElementById('subject-id').value = '';
+    document.getElementById('subject-form').reset();
+    document.getElementById('subject-modal-title').textContent = 'Tạo môn học';
+    document.getElementById('subject-modal').style.display = 'flex';
+  },
+
+  editSubject(id) {
+    const s = this.subjects.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById('subject-id').value = s.id;
+    document.getElementById('subject-name').value = s.name || '';
+    document.getElementById('subject-gradeLevel').value = s.gradeLevel || '6';
+    document.getElementById('subject-status').value = s.status || 'active';
+    document.getElementById('subject-icon').value = s.icon || '';
+    document.getElementById('subject-color').value = s.color || '';
+
+    document.getElementById('subject-modal-title').textContent = 'Sửa môn học';
+    document.getElementById('subject-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('subject-modal').style.display = 'none';
+  },
+
+  async saveSubject(event) {
+    event.preventDefault();
+    const btn = document.getElementById('subject-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    const id = document.getElementById('subject-id').value;
+    const data = {
+      name: document.getElementById('subject-name').value,
+      gradeLevel: document.getElementById('subject-gradeLevel').value,
+      status: document.getElementById('subject-status').value,
+      icon: document.getElementById('subject-icon').value,
+      color: document.getElementById('subject-color').value
+    };
+
+    try {
+      if (id) {
+        data.id = id;
+        await Api.post('updateSubject', data);
+        Toast.success('Đã cập nhật môn học!');
+      } else {
+        await Api.post('createSubject', data);
+        Toast.success('Đã tạo môn học mới!');
+      }
+      this.closeModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi lưu dữ liệu');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu môn học';
+    }
+  }
+};
+
+// ============================================================
+// Admin Exam Periods (simplified)
+// ============================================================
+const AdminExamPeriods = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${AdminDashboard.renderSidebar('exams')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">📝 Quản lý kỳ thi</h1>
+              <p class="page-subtitle">Thiết lập các kỳ kiểm tra</p>
+            </div>
+            <div class="flex gap-3">
+              <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
+              <button class="btn btn-primary btn-sm" onclick="AdminExamPeriods.showCreateModal()">+ Tạo mới</button>
+            </div>
+          </div>
+          <div class="grid-auto" id="exams-grid">
+            <div class="card skeleton" style="height: 100px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
+
+      <!-- Exam Period Form Modal -->
+      <div id="exam-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center;" onclick="AdminExamPeriods.closeModal()">
+        <div class="modal" style="max-width: 500px; width: 100%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title" id="exam-modal-title">Tạo kỳ thi</h3>
+            <button class="modal-close" onclick="AdminExamPeriods.closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <form id="exam-form" onsubmit="AdminExamPeriods.saveExam(event)">
+              <input type="hidden" id="exam-id" value="">
+              <div class="form-group">
+                <label class="form-label">Tên kỳ thi *</label>
+                <input type="text" class="form-input" id="exam-name" required placeholder="Giữa Kỳ 1">
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Khối lớp *</label>
+                  <select class="form-select" id="exam-gradeLevel" required>
+                    <option value="1">Lớp 1</option>
+                    <option value="6">Lớp 6</option>
+                    <option value="all">Tất cả</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Trạng thái *</label>
+                  <select class="form-select" id="exam-status" required>
+                    <option value="active">Hoạt động</option>
+                    <option value="inactive">Tắt</option>
+                  </select>
+                </div>
+              </div>
+              <div class="modal-footer" style="margin-top: var(--space-6);">
+                <button type="button" class="btn btn-ghost" onclick="AdminExamPeriods.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="exam-submit-btn">Lưu kỳ thi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  periods: [],
+
+  async afterRender() {
+    try {
+      this.periods = await Api.get('getExamPeriods');
+      const container = document.getElementById('exams-grid');
+      if (!container) return;
+
+      container.innerHTML = this.periods.map(ep => `
+        <div class="card card-hover" style="text-align: center; position: relative;">
+          <button class="btn btn-ghost btn-sm" style="position: absolute; top: 10px; right: 10px;" onclick="AdminExamPeriods.editExam('${ep.id}')">✏️</button>
+          <div style="font-size: 2rem; margin-bottom: var(--space-2);">📝</div>
+          <h4>${Utils.escapeHTML(ep.name)}</h4>
+          <p class="text-muted" style="font-size: var(--font-size-sm);">Lớp ${ep.gradeLevel === 'all' ? 'Tất cả' : ep.gradeLevel}</p>
+          <span class="badge ${ep.status === 'active' ? 'badge-success' : 'badge-danger'} mt-2">
+            ${ep.status === 'active' ? 'Hoạt động' : 'Tắt'}
+          </span>
+        </div>
+      `).join('');
+    } catch (e) {
+      Toast.error('Không thể tải kỳ thi', 'Lỗi');
+    }
+  },
+
+  showCreateModal() {
+    document.getElementById('exam-id').value = '';
+    document.getElementById('exam-form').reset();
+    document.getElementById('exam-modal-title').textContent = 'Tạo kỳ thi mới';
+    document.getElementById('exam-modal').style.display = 'flex';
+  },
+
+  editExam(id) {
+    const ep = this.periods.find(x => x.id === id);
+    if (!ep) return;
+    document.getElementById('exam-id').value = ep.id;
+    document.getElementById('exam-name').value = ep.name || '';
+    document.getElementById('exam-gradeLevel').value = ep.gradeLevel || '6';
+    document.getElementById('exam-status').value = ep.status || 'active';
+
+    document.getElementById('exam-modal-title').textContent = 'Sửa kỳ thi';
+    document.getElementById('exam-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('exam-modal').style.display = 'none';
+  },
+
+  async saveExam(event) {
+    event.preventDefault();
+    const btn = document.getElementById('exam-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    const id = document.getElementById('exam-id').value;
+    const data = {
+      name: document.getElementById('exam-name').value,
+      gradeLevel: document.getElementById('exam-gradeLevel').value,
+      status: document.getElementById('exam-status').value
+    };
+
+    try {
+      if (id) {
+        data.id = id;
+        await Api.post('updateExamPeriod', data);
+        Toast.success('Đã cập nhật kỳ thi!');
+      } else {
+        await Api.post('createExamPeriod', data);
+        Toast.success('Đã tạo kỳ thi mới!');
+      }
+      this.closeModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi lưu kỳ thi');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu kỳ thi';
+    }
+  }
+};
+
+// ============================================================
+// Admin Classes (simplified)
+// ============================================================
+const AdminClasses = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${AdminDashboard.renderSidebar('classes')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">🏫 Quản lý lớp học</h1>
+              <p class="page-subtitle">Cấu hình lớp và phân công giáo viên</p>
+            </div>
+            <div class="flex gap-3">
+              <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
+              <button class="btn btn-primary btn-sm" onclick="AdminClasses.showCreateModal()">+ Tạo mới</button>
+            </div>
+          </div>
+          <div class="grid-auto" id="classes-grid">
+            <div class="card skeleton" style="height: 120px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
+
+      <!-- Class Form Modal -->
+      <div id="class-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center;" onclick="AdminClasses.closeModal()">
+        <div class="modal" style="max-width: 500px; width: 100%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title" id="class-modal-title">Tạo lớp học</h3>
+            <button class="modal-close" onclick="AdminClasses.closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <form id="class-form" onsubmit="AdminClasses.saveClass(event)">
+              <input type="hidden" id="class-id" value="">
+              <div class="form-group">
+                <label class="form-label">Tên lớp *</label>
+                <input type="text" class="form-input" id="class-name" required placeholder="6A1">
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Khối lớp *</label>
+                  <select class="form-select" id="class-gradeLevel" required>
+                    <option value="1">Lớp 1</option>
+                    <option value="6">Lớp 6</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Giáo viên chủ nhiệm</label>
+                  <select class="form-select" id="class-teacherId">
+                    <option value="">-- Chưa phân công --</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trạng thái *</label>
+                <select class="form-select" id="class-status" required>
+                  <option value="active">Hoạt động</option>
+                  <option value="inactive">Tắt</option>
+                </select>
+              </div>
+              <div class="modal-footer" style="margin-top: var(--space-6);">
+                <button type="button" class="btn btn-ghost" onclick="AdminClasses.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="class-submit-btn">Lưu lớp học</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  classes: [],
+  teachers: [],
+
+  async afterRender() {
+    try {
+      const [classes, users] = await Promise.all([
+        Api.get('getClasses'),
+        Api.get('getUsers'),
+      ]);
+      this.classes = classes;
+
+      const container = document.getElementById('classes-grid');
+      if (!container) return;
+      
+      const teacherSelect = document.getElementById('class-teacherId');
+      if (teacherSelect) {
+        const activeTeachers = users.filter(u => u.role === 'teacher' && u.status === 'active');
+        teacherSelect.innerHTML = '<option value="">-- Chưa phân công --</option>' + 
+          activeTeachers.map(t => `<option value="${t.id}">${Utils.escapeHTML(t.name)}</option>`).join('');
+      }
+
+      container.innerHTML = this.classes.map(c => {
+        // Teacher is defined by c.teacherId
+        const teacher = users.find(u => u.id === c.teacherId);
+        const studentCount = users.filter(u => u.classId === c.id && u.role === 'student').length;
+        return `
+          <div class="card card-hover" style="position: relative;">
+            <button class="btn btn-ghost btn-sm" style="position: absolute; top: 10px; right: 10px;" onclick="AdminClasses.editClass('${c.id}')">✏️</button>
+            <div style="font-size: 2rem; margin-bottom: var(--space-2);">🏫</div>
+            <h4>${Utils.escapeHTML(c.name)}</h4>
+            <p class="text-secondary" style="font-size: var(--font-size-sm);">Khối ${c.gradeLevel}</p>
+            <p class="text-muted mt-2" style="font-size: var(--font-size-xs);">
+              👩‍🏫 ${teacher ? Utils.escapeHTML(teacher.name) : 'Chưa phân công'}<br>
+              🎒 ${studentCount} học sinh
+            </p>
+            <span class="badge ${c.status === 'active' ? 'badge-success' : 'badge-danger'} mt-2">
+              ${c.status === 'active' ? 'Hoạt động' : 'Tắt'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    } catch (e) {
+      Toast.error('Không thể tải lớp học', 'Lỗi');
+    }
+  },
+
+  showCreateModal() {
+    document.getElementById('class-id').value = '';
+    document.getElementById('class-form').reset();
+    document.getElementById('class-modal-title').textContent = 'Tạo lớp học mới';
+    document.getElementById('class-modal').style.display = 'flex';
+  },
+
+  editClass(id) {
+    const c = this.classes.find(x => x.id === id);
+    if (!c) return;
+    document.getElementById('class-id').value = c.id;
+    document.getElementById('class-name').value = c.name || '';
+    document.getElementById('class-gradeLevel').value = c.gradeLevel || '6';
+    document.getElementById('class-teacherId').value = c.teacherId || '';
+    document.getElementById('class-status').value = c.status || 'active';
+
+    document.getElementById('class-modal-title').textContent = 'Sửa lớp học';
+    document.getElementById('class-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('class-modal').style.display = 'none';
+  },
+
+  async saveClass(event) {
+    event.preventDefault();
+    const btn = document.getElementById('class-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    const id = document.getElementById('class-id').value;
+    const data = {
+      name: document.getElementById('class-name').value,
+      gradeLevel: document.getElementById('class-gradeLevel').value,
+      teacherId: document.getElementById('class-teacherId').value,
+      status: document.getElementById('class-status').value
+    };
+
+    try {
+      if (id) {
+        data.id = id;
+        await Api.post('updateClass', data);
+        Toast.success('Đã cập nhật lớp học!');
+      } else {
+        await Api.post('createClass', data);
+        Toast.success('Đã tạo lớp học mới!');
+      }
+      this.closeModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi lưu dữ liệu');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu lớp';
+    }
+  }
+};
+
+// ============================================================
+// Admin Settings (simplified)
+// ============================================================
+const AdminSettings = {
+  render() {
+    return `
+      <div class="layout-admin">
+        ${AdminDashboard.renderSidebar('settings')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">⚙️ Cài đặt</h1>
+              <p class="page-subtitle">Cấu hình hệ thống</p>
+            </div>
+            <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
+          </div>
+
+          <div class="card mb-6">
+            <h3 class="mb-4">🔑 Đổi mật khẩu Admin</h3>
+            <form onsubmit="AdminSettings.changePassword(event)">
+              <div class="form-group">
+                <label class="form-label">Mật khẩu hiện tại</label>
+                <input type="password" class="form-input" id="current-password" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mật khẩu mới</label>
+                <input type="password" class="form-input" id="new-password" required minlength="6" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Xác nhận mật khẩu mới</label>
+                <input type="password" class="form-input" id="confirm-password" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-4">📧 Cấu hình Email</h3>
+            <p class="text-secondary">Hệ thống sử dụng Google Apps Script MailApp để gửi email tự động.</p>
+            <p class="text-muted mt-2" style="font-size: var(--font-size-sm);">Giới hạn: 100 email/ngày (miễn phí)</p>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  changePassword(event) {
+    event.preventDefault();
+    const newPass = document.getElementById('new-password').value;
+    const confirm = document.getElementById('confirm-password').value;
+    if (newPass !== confirm) {
+      Toast.error('Mật khẩu xác nhận không khớp!', 'Lỗi');
+      return;
+    }
+    Toast.success('Đổi mật khẩu thành công! (Demo mode)', 'Thành công');
+  },
+};
