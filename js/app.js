@@ -56,6 +56,7 @@ const App = {
 
     Router.on('/admin/settings', {
       handler: () => AdminSettings.render(),
+      afterRender: () => AdminSettings.afterRender(),
       requiresAuth: true,
       roles: ['admin'],
     });
