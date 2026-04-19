@@ -34,7 +34,7 @@
 - **Frontend**: HTML/CSS/JS thuần (SPA với Hash Router)
 - **Backend**: Google Apps Script (Web App) — 25+ API endpoints
 - **Database**: Google Sheets (8 sheets)
-- **Hosting**: Vercel (auto-deploy)
+- **Hosting & CI/CD**: Vercel (Auto-deploy từ Github Branch `main`)
 - **AI Engine**: DeepSeek API (trích xuất đề cương)
 
 ---
@@ -151,8 +151,9 @@ VuiHoc_Pro/
 | Phase 4 | Admin Panel (6 trang) | ✅ Hoàn thành |
 | Phase 5 | Teacher Module (4 trang) | ✅ Hoàn thành |
 | Phase 6 | Student Module (4 trang) | ✅ Hoàn thành |
-| Phase 7 | Polish & Responsive Testing | 🔄 Đang tiến hành |
-| Phase 8 | AI PDF Extraction | 📋 Chưa bắt đầu |
+| Phase 7 | Polish, Responsive & Data | ✅ Hoàn thành |
+| Phase 8 | Vercel Deploy & Github CI/CD | ✅ Hoàn thành |
+| Phase 9 | AI PDF Extraction | 📋 Chưa bắt đầu |
 
 ---
 
@@ -162,4 +163,4 @@ Private — Dự án cá nhân phục vụ giáo dục, không phân phối thư
 
 ---
 
-*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.0.0*
+*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.1.1*

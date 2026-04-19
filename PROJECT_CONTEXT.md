@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.0 |
+| **Phiên bản** | 1.1.1 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -233,6 +233,12 @@ Vercel CDN (Global)                                   Google Cloud
 
 ## 11. Changelog
 
+### v1.1.1 (2026-04-19)
+- 🚀 **Bổ sung CI/CD**: Hoàn thiện liên kết tự động Vercel với Github, push `main` nhận deploy ngay.
+- ⚙️ **SSOC Compliance**: 
+  - Khử toàn bộ Hardcode `admin@123` trong GAS Backend.
+  - Gom `GAS_URL` từ các Python Scripts tự động cập nhật qua proxy `config.py` đọc thẳng vào `js/config.js`. Giúp frontend và backend data sync không rủi ro lệch luồng.
+
 ### v1.1.0 (2026-04-18)
 - 🚀 Deploy lên Vercel Production: https://vuihoc-pro.vercel.app
 - ⚡ API Caching Layer (`ApiCache`) — giảm 80% round-trips tới GAS
@@ -256,4 +262,4 @@ Vercel CDN (Global)                                   Google Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-18 17:20 | Phiên bản: v1.1.0 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-19 19:35 | Phiên bản: v1.1.1 | Maintainer: Tiểu Bảo (Antigravity)*

@@ -48,4 +48,17 @@
 
 ---
 
-*Cập nhật lần cuối: 2026-04-18 | Format tuân thủ `error-logging.md` rule*
+## [2026-04-19 19:38] — Vi phạm nguyên tắc SSOC do Hardcode nhiều nơi
+
+- **Type**: Architecture (Technical Debt)
+- **Severity**: High
+- **Root Cause**: `GAS_URL` và mật khẩu `admin@123` bị hardcode rải rác. Mật khẩu admin nằm trong nhiều file `gas/Code.gs`, `AuthService.gs`, `EmailService.gs`. Các Python script tự động đẩy câu hỏi lại có URL `app_url` cũ rỉ.
+- **Fix Applied**: 
+  1. Backend: Gom `admin@123` thành hằng số `const DEFAULT_ADMIN_PASSWORD` tại đỉnh `Code.gs`.
+  2. Python/Frontend: Tạo cầu nối script Python (`config.py`) parse regex thẳng từ `js/config.js` để cấp URL cho mọi tool nhập liệu.
+- **Prevention**: Mọi Endpoint, API_URL, hoặc credentials mặc định PHẢI được định nghĩa ở 1 vị trí (Single Source). 
+- **Status**: Fixed ✅
+
+---
+
+*Cập nhật lần cuối: 2026-04-19 | Format tuân thủ `error-logging.md` rule*
