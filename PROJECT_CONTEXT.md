@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.2 |
+| **Phiên bản** | 1.1.3 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -58,7 +58,7 @@ Vercel CDN (Global)                                   Supabase Cloud
 | Service | URL |
 |---------|-----|
 | **Production (Vercel)** | `https://vuihoc-pro.vercel.app` |
-| **Web App (GAS API)** | `https://script.google.com/macros/s/AKfycbzxgu_5X9o2TwWCkqfybbvk_0LmAw9ITNKzLPmgCfdQReUPvbzkR5uLJ3zQ5DcLE_PD/exec` |
+| **Supabase Project** | `https://uvtdnzzuicccomjytcxb.supabase.co` |
 | **Spreadsheet** | `https://docs.google.com/spreadsheets/d/1TCWFX5XLzm5f1QIZDRD6XYIMESX1-N-DzBg3Z9xmh2c/edit` |
 | **Vercel Dashboard** | `https://vercel.com/baomq68s-projects/vuihoc-pro` |
 | **DeepSeek API** | `https://api.deepseek.com` (Phase 8) |
@@ -94,15 +94,15 @@ Vercel CDN (Global)                                   Supabase Cloud
 - **Lý do**: Giảm complexity, không cần build step, load time < 1s
 - **Hệ quả**: Phải tự xây Router, State management đơn giản
 
-**ADR-002: Google Apps Script làm Backend**
-- **Quyết định**: Dùng GAS thay vì Node.js/Express
-- **Lý do**: Miễn phí 100%, tích hợp sẵn Sheets/Gmail, không cần server
-- **Hệ quả**: Giới hạn 6 phút/execution, 100 email/ngày, cold start delay
+**ADR-002: Backend = Supabase**
+- **Quyết định**: Sử dụng Supabase PostgreSQL thay vì GAS
+- **Lý do**: Khắc phục triệt để tình trạng Cold Start Delay (5s) của GAS, hỗ trợ xử lý hàng chục kết nối đồng thời với tốc độ truy vấn < 50ms.
+- **Hệ quả**: Bỏ ApiCache do Supabase đã đủ nhanh. Code được refactor bằng `@supabase/supabase-js`.
 
-**ADR-003: Google Sheets làm Database**
-- **Quyết định**: Dùng Sheets thay vì Supabase/Firebase
-- **Lý do**: Miễn phí, trực quan, sếp có thể edit trực tiếp
-- **Hệ quả**: Không có index, query chậm khi > 10K rows
+**ADR-003: Supabase Storage cho Media**
+- **Quyết định**: Lưu ảnh câu hỏi (`questionImage`) qua Supabase Storage (Bucket: `vuihoc-assets`) thay vì GDive.
+- **Lý do**: Không bị lỗi CORS, tốc độ tải ảnh gốc cực nhanh.
+- **Hệ quả**: Hàm upload file được tích hợp thẳng vào api.js.
 
 **ADR-004: Design System "Candy Pop"**
 - **Quyết định**: Giao diện tươi sáng, bo tròn, hoạt hình mượt
@@ -200,11 +200,8 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 | # | Issue | Severity | Workaround |
 |---|-------|----------|------------|
-| 1 | GAS cold start delay (~2-5s) | Low | `ApiCache` TTL giảm 80% API calls |
-| 2 | Google Sheets giới hạn ~10K rows hiệu quả | Medium | Tách sheet theo năm học nếu cần |
-| 3 | MailApp giới hạn 100 email/ngày | Low | Đủ cho quy mô lớp học nhỏ |
-| 4 | Không có real-time sync | Low | TTL cache 30s cho dynamic data |
-| 5 | Google Drive image cần convert URL | Low | `Utils.getDirectImageUrl()` tự động convert |
+| 1 | Supabase Free Tier Limits | Low | Tối đa 500MB DB và 1GB Storage — dư dùng cho quy mô 1 cụm trường học. |
+| 2 | Không có real-time sync | Low | Không cần thiết do các kỳ thi update không đòi hỏi realtime, reload trang mới thấy KQ mới. |
 
 ---
 
@@ -220,44 +217,31 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ## 11. Changelog
 
+### v1.1.3 (2026-04-19)
+- 🐛 **Bugfixes**:
+  - Fix lỗi hiển thị câu hỏi: mapping cột dữ liệu (`optionsJson` -> `options`) để module Quiz Student đọc được dữ liệu JSON từ Supabase.
+  - Sửa lỗi Login Student: Loại bỏ `text-transform: uppercase` trên form nhập mã pin để hiển thị đúng mã thực tế (Case-Sensitive).
+  - Tránh lỗi cache UI StudentHome khi user đổi kỳ thi, không làm kẹt bài tập hiển thị.
+- 📝 **Tài liệu hóa**: Cập nhật lại 100% tài liệu hệ thống, bỏ toàn bộ config Google App Script (GAS) cũ, chốt nền tảng Supabase.
+
 ### v1.1.2 (2026-04-19)
 - 🚀 **Supabase Migration Completed**:
   - Chuyển toàn bộ Backend sang Supabase (PostgreSQL Database).
   - Chuyển đổi và lưu trữ hình ảnh minh hoạ câu hỏi qua `Supabase Storage` (Bucket `vuihoc-assets`), huỷ bỏ sự phụ thuộc vào Google Drive URL.
   - CRUD API được viết lại bằng `@supabase/supabase-js`.
-- 👩‍🏫 **Teacher Power-up**: Thêm trang `Quản lý học sinh` (`TeacherStudents`) cho giáo viên (liên kết với Sidebar thông qua route `/teacher/students`). Nhờ đó, giáo viên có thể tra cứu, thêm, chỉnh sửa học sinh riêng của lớp mình.
+- 👩‍🏫 **Teacher Power-up**: Thêm trang `Quản lý học sinh` (`TeacherStudents`) cho giáo viên.
 - 🐛 **Bugfixes**: 
   - Fix Sticky Header CSS ở bảng câu hỏi bị trượt xuyên (z-index bug).
-  - Cập nhật cơ chế **Cache Busting** (`v=1.3`) cho file HTML/JS.
-- 🎨 **Homepage Redesign (Pro Max)**: Thiết kế lại toàn bộ trang chủ với Dark Hero, Animated Orbs, Trust Indicators, Feature Cards và Premium Role Selection. Cross-browser compatible.
+  - Cập nhật cơ chế **Cache Busting** (`v=1.6`) cho file HTML/JS.
+- 🎨 **Homepage Redesign (Pro Max)**: Thiết kế lại toàn bộ trang chủ với Dark Hero, Animated Orbs.
 
 ### v1.1.1 (2026-04-19)
-- 🚀 **Bổ sung CI/CD**: Hoàn thiện liên kết tự động Vercel với Github, push `main` nhận deploy ngay.
-- ⚙️ **SSOC Compliance**: 
-  - Khử toàn bộ Hardcode `admin@123` trong GAS Backend.
-  - Gom `GAS_URL` từ các Python Scripts tự động cập nhật qua proxy `config.py` đọc thẳng vào `js/config.js`. Giúp frontend và backend data sync không rủi ro lệch luồng.
+- 🚀 **Bổ sung CI/CD**: Hoàn thiện liên kết tự động Vercel với Github.
+- ⚙️ **SSOC Compliance**: Đã chuyển cấu hình API vào `js/config.js`.
 
 ### v1.1.0 (2026-04-18)
-- 🚀 Deploy lên Vercel Production: https://vuihoc-pro.vercel.app
-- ⚡ API Caching Layer (`ApiCache`) — giảm 80% round-trips tới GAS
-- 🔧 Security headers (X-Frame, XSS, MIME sniffing)
-- ✅ Dạng câu hỏi Đúng/Sai (True/False Cluster)
-- ✅ Lọc môn học theo kỳ thi (chỉ hiện môn có câu hỏi active)
-- ✅ Fix hiển thị hình minh họa (Google Drive URL → Direct Image)
-- ✅ Ngăn lặp cấu hình bài thi + chức năng xóa cấu hình
-- ✅ Upload câu hỏi KHTN 6 tự động từ Excel
-- 📝 Endpoints mới: `getQuestionCountsByPeriod`, `deleteQuizSetting`, `uploadQuestionImage`
-
-### v1.0.0 (2026-04-18)
-- 🎉 Initial release
-- ✅ Frontend SPA hoàn chỉnh (16 files)
-- ✅ Backend GAS (7 files, 25+ endpoints)
-- ✅ Design System "Candy Pop"
-- ✅ 3 loại câu hỏi (MC, Fill, Matching)
-- ✅ 3 vai trò (Admin, Teacher, Student)
-- ✅ Mock data cho chế độ Demo
-- ✅ Email notifications
+- 🚀 Release VuiHọc Pro phiên bản đầu tiên với Frontend + GAS + Google Sheets.
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 21:28 | Phiên bản: v1.1.2 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-19 22:20 | Phiên bản: v1.1.3 | Maintainer: Tiểu Bảo (Antigravity)*
