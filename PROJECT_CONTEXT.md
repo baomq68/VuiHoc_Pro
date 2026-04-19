@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.8 |
+| **Phiên bản** | 1.1.9 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -216,6 +216,12 @@ Vercel CDN (Global)                                   Supabase Cloud
 ---
 
 ## 11. Changelog
+
+### v1.1.9 (2026-04-20)
+- 📧 **Tích hợp SmtpJS Gửi Mail Thực Tế**:
+  - Tích hợp thư viện `SmtpJS` vào hệ thống Frontend để xử lý việc gửi email trực tiếp qua cầu nối SMTP thay lặp giả lập (Mock).
+  - Kết nối thành công với tài khoản Gmail sử dụng App Password.
+  - Cập nhật luồng logic hàm `sendEmail` tại file `api.js` sử dụng đối tượng `window.Email.send`. Hỗ trợ chuyển đổi tự động xuống dòng (`\n`) thành thẻ `<br>` HTML để giao diện hiển thị email thân thiện, đẹp mắt.
 
 ### v1.1.8 (2026-04-19)
 - ⚙️ **Cài đặt Hệ thống & Email Templates**:
