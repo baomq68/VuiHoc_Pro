@@ -449,8 +449,8 @@ const AdminSubjects = {
                 <div class="form-group">
                   <label class="form-label">Khối lớp *</label>
                   <select class="form-select" id="subject-gradeLevel" required>
-                    <option value="1">Lớp 1</option>
-                    <option value="6">Lớp 6</option>
+                    <option value="Tiểu học">Khối Tiểu học</option>
+                    <option value="THCS">Khối THCS</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -497,7 +497,7 @@ const AdminSubjects = {
             <button class="btn btn-ghost btn-sm" style="position: absolute; top: 10px; right: 10px;" onclick="AdminSubjects.editSubject('${s.id}')">✏️</button>
             <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">${s.icon || style.icon}</div>
             <h4>${Utils.escapeHTML(s.name)}</h4>
-            <p class="text-muted" style="font-size: var(--font-size-sm);">Lớp ${s.gradeLevel}</p>
+            <p class="text-muted" style="font-size: var(--font-size-sm);">${s.gradeLevel.includes('Khối') ? s.gradeLevel : 'Khối ' + s.gradeLevel}</p>
             <span class="badge ${s.status === 'active' ? 'badge-success' : 'badge-danger'} mt-2">
               ${s.status === 'active' ? 'Hoạt động' : 'Tắt'}
             </span>
@@ -521,7 +521,7 @@ const AdminSubjects = {
     if (!s) return;
     document.getElementById('subject-id').value = s.id;
     document.getElementById('subject-name').value = s.name || '';
-    document.getElementById('subject-gradeLevel').value = s.gradeLevel || '6';
+    document.getElementById('subject-gradeLevel').value = s.gradeLevel || 'Tiểu học';
     document.getElementById('subject-status').value = s.status || 'active';
     document.getElementById('subject-icon').value = s.icon || '';
     document.getElementById('subject-color').value = s.color || '';
@@ -613,8 +613,8 @@ const AdminExamPeriods = {
                 <div class="form-group">
                   <label class="form-label">Khối lớp *</label>
                   <select class="form-select" id="exam-gradeLevel" required>
-                    <option value="1">Lớp 1</option>
-                    <option value="6">Lớp 6</option>
+                    <option value="Tiểu học">Khối Tiểu học</option>
+                    <option value="THCS">Khối THCS</option>
                     <option value="all">Tất cả</option>
                   </select>
                 </div>
@@ -650,7 +650,7 @@ const AdminExamPeriods = {
           <button class="btn btn-ghost btn-sm" style="position: absolute; top: 10px; right: 10px;" onclick="AdminExamPeriods.editExam('${ep.id}')">✏️</button>
           <div style="font-size: 2rem; margin-bottom: var(--space-2);">📝</div>
           <h4>${Utils.escapeHTML(ep.name)}</h4>
-          <p class="text-muted" style="font-size: var(--font-size-sm);">Lớp ${ep.gradeLevel === 'all' ? 'Tất cả' : ep.gradeLevel}</p>
+          <p class="text-muted" style="font-size: var(--font-size-sm);">${ep.gradeLevel === 'all' ? 'Tất cả các khối' : (String(ep.gradeLevel).includes('Khối') ? ep.gradeLevel : 'Khối ' + ep.gradeLevel)}</p>
           <span class="badge ${ep.status === 'active' ? 'badge-success' : 'badge-danger'} mt-2">
             ${ep.status === 'active' ? 'Hoạt động' : 'Tắt'}
           </span>
@@ -673,7 +673,7 @@ const AdminExamPeriods = {
     if (!ep) return;
     document.getElementById('exam-id').value = ep.id;
     document.getElementById('exam-name').value = ep.name || '';
-    document.getElementById('exam-gradeLevel').value = ep.gradeLevel || '6';
+    document.getElementById('exam-gradeLevel').value = ep.gradeLevel || 'THCS';
     document.getElementById('exam-status').value = ep.status || 'active';
 
     document.getElementById('exam-modal-title').textContent = 'Sửa kỳ thi';
@@ -761,8 +761,8 @@ const AdminClasses = {
                 <div class="form-group">
                   <label class="form-label">Khối lớp *</label>
                   <select class="form-select" id="class-gradeLevel" required>
-                    <option value="1">Lớp 1</option>
-                    <option value="6">Lớp 6</option>
+                    <option value="Tiểu học">Khối Tiểu học</option>
+                    <option value="THCS">Khối THCS</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -848,7 +848,7 @@ const AdminClasses = {
     if (!c) return;
     document.getElementById('class-id').value = c.id;
     document.getElementById('class-name').value = c.name || '';
-    document.getElementById('class-gradeLevel').value = c.gradeLevel || '6';
+    document.getElementById('class-gradeLevel').value = c.gradeLevel || 'Tiểu học';
     document.getElementById('class-teacherId').value = c.teacherId || '';
     document.getElementById('class-status').value = c.status || 'active';
 

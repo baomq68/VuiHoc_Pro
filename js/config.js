@@ -13,7 +13,7 @@ const CONFIG = {
 
   // App Info
   APP_NAME: 'VuiHọc Pro',
-  APP_VERSION: '1.1.6',
+  APP_VERSION: '1.1.7',
   APP_ICON: '🎮',
 
   // DeepSeek API (for AI extraction)

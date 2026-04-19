@@ -84,7 +84,7 @@ const StudentHome = {
       // Get class info to determine grade level
       const classes = await Api.get('getClasses');
       const myClass = classes.find(c => c.id === user?.classId);
-      const gradeLevel = myClass?.gradeLevel || 6;
+      const gradeLevel = myClass?.gradeLevel || 'THCS';
 
       const [subjects, examPeriods] = await Promise.all([
         Api.get('getSubjects', { gradeLevel }),

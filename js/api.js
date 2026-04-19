@@ -461,7 +461,7 @@ const Api = {
       // ── Subjects ──
       case 'getSubjects':
         return MockData.subjects.filter(s =>
-          payload.gradeLevel ? s.gradeLevel === Number(payload.gradeLevel) : true
+          payload.gradeLevel ? s.gradeLevel === payload.gradeLevel : true
         );
       case 'createSubject':
         return { success: true, id: Utils.uuid() };
@@ -559,7 +559,7 @@ const Api = {
 
   _mockTeacherStats(payload) {
     return {
-      subjectStats: MockData.subjects.filter(s => s.gradeLevel === 6).map(s => ({
+      subjectStats: MockData.subjects.filter(s => s.gradeLevel === 'THCS').map(s => ({
         subjectId: s.id,
         subjectName: s.name,
         totalQuestions: MockData.questions.filter(q => q.subjectId === s.id).length,
@@ -593,27 +593,27 @@ const MockData = {
   ],
 
   classes: [
-    { id: 'C6A1', gradeLevel: 6, name: 'Lớp 6A1', teacherId: 'T001', status: 'active' },
-    { id: 'C6A2', gradeLevel: 6, name: 'Lớp 6A2', teacherId: 'T002', status: 'active' },
-    { id: 'C1A1', gradeLevel: 1, name: 'Lớp 1A1', teacherId: null, status: 'active' },
+    { id: 'C6A1', gradeLevel: 'THCS', name: 'Lớp 6A1', teacherId: 'T001', status: 'active' },
+    { id: 'C6A2', gradeLevel: 'THCS', name: 'Lớp 6A2', teacherId: 'T002', status: 'active' },
+    { id: 'C1A1', gradeLevel: 'Tiểu học', name: 'Lớp 1A1', teacherId: null, status: 'active' },
   ],
 
   subjects: [
-    { id: 'SUB01', name: 'Toán', gradeLevel: 6, icon: '🔢', color: 'var(--subject-math)', status: 'active' },
-    { id: 'SUB02', name: 'Tiếng Anh', gradeLevel: 6, icon: '🌍', color: 'var(--subject-english)', status: 'active' },
-    { id: 'SUB03', name: 'Khoa học Tự nhiên', gradeLevel: 6, icon: '🔬', color: 'var(--subject-science)', status: 'active' },
-    { id: 'SUB04', name: 'Lịch sử và Địa lí', gradeLevel: 6, icon: '🗺️', color: 'var(--subject-history)', status: 'active' },
-    { id: 'SUB05', name: 'Ngữ văn', gradeLevel: 6, icon: '📖', color: 'var(--subject-literature)', status: 'active' },
-    { id: 'SUB06', name: 'GDCD', gradeLevel: 6, icon: '⚖️', color: 'var(--subject-civics)', status: 'active' },
-    { id: 'SUB07', name: 'Công nghệ', gradeLevel: 6, icon: '⚙️', color: 'var(--subject-technology)', status: 'active' },
+    { id: 'SUB01', name: 'Toán', gradeLevel: 'THCS', icon: '🔢', color: 'var(--subject-math)', status: 'active' },
+    { id: 'SUB02', name: 'Tiếng Anh', gradeLevel: 'THCS', icon: '🌍', color: 'var(--subject-english)', status: 'active' },
+    { id: 'SUB03', name: 'Khoa học Tự nhiên', gradeLevel: 'THCS', icon: '🔬', color: 'var(--subject-science)', status: 'active' },
+    { id: 'SUB04', name: 'Lịch sử và Địa lí', gradeLevel: 'THCS', icon: '🗺️', color: 'var(--subject-history)', status: 'active' },
+    { id: 'SUB05', name: 'Ngữ văn', gradeLevel: 'THCS', icon: '📖', color: 'var(--subject-literature)', status: 'active' },
+    { id: 'SUB06', name: 'GDCD', gradeLevel: 'THCS', icon: '⚖️', color: 'var(--subject-civics)', status: 'active' },
+    { id: 'SUB07', name: 'Công nghệ', gradeLevel: 'THCS', icon: '⚙️', color: 'var(--subject-technology)', status: 'active' },
   ],
 
   examPeriods: [
-    { id: 'EP01', name: 'Giữa kỳ 1', gradeLevel: 6, status: 'active' },
-    { id: 'EP02', name: 'Cuối kỳ 1', gradeLevel: 6, status: 'active' },
-    { id: 'EP03', name: 'Giữa kỳ 2', gradeLevel: 6, status: 'active' },
-    { id: 'EP04', name: 'Cuối kỳ 2', gradeLevel: 6, status: 'active' },
-    { id: 'EP05', name: 'Đánh giá năng lực', gradeLevel: 6, status: 'active' },
+    { id: 'EP01', name: 'Giữa kỳ 1', gradeLevel: 'THCS', status: 'active' },
+    { id: 'EP02', name: 'Cuối kỳ 1', gradeLevel: 'THCS', status: 'active' },
+    { id: 'EP03', name: 'Giữa kỳ 2', gradeLevel: 'THCS', status: 'active' },
+    { id: 'EP04', name: 'Cuối kỳ 2', gradeLevel: 'THCS', status: 'active' },
+    { id: 'EP05', name: 'Đánh giá năng lực', gradeLevel: 'THCS', status: 'active' },
   ],
 
   questions: [
