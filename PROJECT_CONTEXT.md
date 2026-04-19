@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.3 |
+| **Phiên bản** | 1.1.4 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -217,6 +217,14 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ## 11. Changelog
 
+### v1.1.4 (2026-04-19)
+- 🎨 **Pro Max UI Upgrade (Teacher)**:
+  - Tái thiết kế toàn bộ màn hình Dashboard Giáo viên (Thẻ ngang hiện đại, hệ thống Bento Grid, mảng màu Dark tinh tế).
+  - Tối ưu màu sắc nền Sidebar sang màu Navy-Dark-Gray tinh tế.
+- ✨ **Feature Tweak**: 
+  - Bổ sung ô tìm kiếm (Search theo text nội dung câu hỏi) ở danh sách Ngân hàng.
+  - Cân đối lại flex/width các cột trong bảng câu hỏi của Giáo viên để mở rộng diện tích hiển thị nội dung câu hỏi dài.
+
 ### v1.1.3 (2026-04-19)
 - 🐛 **Bugfixes**:
   - Fix lỗi hiển thị câu hỏi: mapping cột dữ liệu (`optionsJson` -> `options`) để module Quiz Student đọc được dữ liệu JSON từ Supabase.
@@ -244,4 +252,4 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 22:20 | Phiên bản: v1.1.3 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-19 23:06 | Phiên bản: v1.1.4 | Maintainer: Tiểu Bảo (Antigravity)*
