@@ -116,6 +116,20 @@ const Api = {
     return this.sbClient;
   },
 
+  // Map DB column names to frontend expected names
+  _mapQuestion(row) {
+    const q = { ...row };
+    // optionsJson -> options
+    if (q.optionsJson && !q.options) {
+      q.options = typeof q.optionsJson === 'string' ? JSON.parse(q.optionsJson) : q.optionsJson;
+    }
+    // matchingPairsJson -> matchingPairs
+    if (q.matchingPairsJson && !q.matchingPairs) {
+      q.matchingPairs = typeof q.matchingPairsJson === 'string' ? JSON.parse(q.matchingPairsJson) : q.matchingPairsJson;
+    }
+    return q;
+  },
+
   /**
    * Internal request handler mapping action to Supabase
    */
@@ -190,7 +204,8 @@ const Api = {
           if (payload.subjectId) q = q.eq('subjectId', payload.subjectId);
           if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
           const { data, error } = await q;
-          if (error) throw new Error(error.message); return data;
+          if (error) throw new Error(error.message);
+          return (data || []).map(r => this._mapQuestion(r));
         }
         case 'getQuizSettings': {
           const { data, error } = await sb.from('quiz_settings').select('*');
@@ -332,9 +347,10 @@ const Api = {
           if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
           const { data, error } = await q;
           if (error) throw new Error(error.message);
-          // Shuffle and limit
-          const shuffled = (data || []).sort(() => Math.random() - 0.5);
-          const limit = payload.limit || 10;
+          // Map columns and shuffle
+          const mapped = (data || []).map(r => this._mapQuestion(r));
+          const shuffled = mapped.sort(() => Math.random() - 0.5);
+          const limit = payload.count || payload.limit || 10;
           return shuffled.slice(0, limit);
         }
         case 'saveQuizSetting': {
