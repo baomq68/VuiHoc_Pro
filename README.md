@@ -16,8 +16,9 @@
 | 📱 **Responsive** | Chạy mượt trên PC, iPad, điện thoại |
 | 🔐 **Mã 6 ký tự** | Học sinh/Giáo viên đăng nhập bằng mã 6 ký tự dễ nhớ |
 | 🤖 **AI trích xuất** | Hỗ trợ DeepSeek API trích xuất đề cương PDF tự động |
-| 📧 **Email thông báo** | Gửi mã đăng nhập qua email khi tạo tài khoản |
+| 📧 **Email thông báo** | Gửi mã đăng nhập qua email khi tạo tài khoản thực tế qua SMTP |
 | 🎨 **Candy Pop Design** | Giao diện tươi sáng, hoạt hình mượt mà, thân thiện với trẻ em |
+| 🙈 **Pro Max UX** | Micro-interactions sống động (như 🐒 che mắt khi gõ mật khẩu, hiệu ứng rung) |
 
 ---
 

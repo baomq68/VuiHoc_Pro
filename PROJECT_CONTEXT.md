@@ -10,9 +10,9 @@
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Tên** | VuiHọc Pro |
-| **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.9 |
-| **Ngày khởi tạo** | 2026-04-18 |
+| **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh tiểu học & THCS |
+| **Phiên bản** | 1.1.14 |
+| **Ngày cập nhật** | 2026-04-20 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
 | **Production URL** | https://vuihoc-pro.vercel.app |
@@ -216,6 +216,16 @@ Vercel CDN (Global)                                   Supabase Cloud
 ---
 
 ## 11. Changelog
+
+### v1.1.14 (2026-04-20)
+- 🐒 **Giao diện Pro Max: Khỉ động che mắt**:
+  - Triển khai hoạt ảnh chú khỉ mượt mà tại màn hình đăng nhập của Giáo Viên và Học Sinh. Khi thao tác nhấn để gõ (focus) vào ô đăng nhập, chú khỉ trên đầu trang sẽ lấy tay che đôi mắt lại.
+  - Khi người dùng đăng nhập sai code nhập liệu, chú khỉ sẽ chuyển sang biểu cảm ngạc nhiên và lắc lư cái đầu kèm theo rung nhẹ màn hình để báo hiệu lỗi. Việc này đặc biệt thu hút sự chú ý và gia tăng tính vui vẻ cho nền tảng.
+- 🐛 **Sửa lỗi Database - Ghi nhận thời gian làm bài (Supabase Fix)**:
+  - Tối giản hóa và loại bỏ `startTime`, `endTime` do trong Schema bảng `results` database không hỗ trợ cột này, tránh PostgREST SDK gặp lỗi ngầm và không chịu lưu kết quả. Kết luận dùng chung cột tự động `createdAt` làm timestamp hệ thống thay thế giúp toàn bộ các bài thi trở lại hoạt động mượt mà và an toàn.
+- 🐛 **Cập nhật Bảng Thống kê Lịch sử làm bài (UX/Sorting)**:
+  - Sửa lỗi sắp xếp mảng Lịch sử làm bài do cơ chế Date đơn giản chưa thể đáp ứng việc Sort chính xác đến mili-giây.
+  - Định dạng lại cột "Thời gian" gây nhầm lẫn để người xem phân biệt được đâu là "Sự kiện được nộp trong thời điểm giờ nào" và "Bài thi này làm mất một khoảng thời gian dài bao lâu".  
 
 ### v1.1.9 (2026-04-20)
 - 📧 **Tích hợp SmtpJS Gửi Mail Thực Tế**:
