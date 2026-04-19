@@ -157,8 +157,12 @@ const StudentStats = {
       return;
     }
 
-    // Sort by date descending
-    const sorted = [...this.results].sort((a, b) => new Date(b.date) - new Date(a.date));
+    // Sort by endTime (precise) or date descending
+    const sorted = [...this.results].sort((a, b) => {
+      const timeA = new Date(a.endTime || a.createdAt || a.date).getTime();
+      const timeB = new Date(b.endTime || b.createdAt || b.date).getTime();
+      return timeB - timeA;
+    });
 
     container.innerHTML = `
       <h3 class="mb-4">📋 Lịch sử làm bài</h3>
@@ -166,17 +170,25 @@ const StudentStats = {
         <table class="table">
           <thead>
             <tr>
-              <th>Ngày</th>
+              <th>Ngày nộp bài</th>
               <th>Môn</th>
               <th>Đúng/Tổng</th>
               <th>Điểm</th>
-              <th>Thời gian</th>
+              <th>Làm bài trong</th>
             </tr>
           </thead>
           <tbody>
-            ${sorted.map(r => `
+            ${sorted.map(r => {
+              // Convert 04:20 to 04m 20s for clarity
+              const rawDuration = Utils.formatDuration(r.durationSeconds || 0);
+              const durationParts = rawDuration.split(':');
+              const displayDuration = durationParts.length === 3 
+                 ? \`\${durationParts[0]}h \${durationParts[1]}p \${durationParts[2]}s\` 
+                 : \`\${durationParts[0]}p \${durationParts[1]}s\`;
+                 
+              return `
               <tr>
-                <td>${Utils.formatDate(r.date)}</td>
+                <td>${Utils.formatDateTime(r.endTime || r.createdAt || r.date)}</td>
                 <td><span class="font-semibold">${Utils.escapeHTML(r.subjectName)}</span></td>
                 <td>
                   <span class="text-success font-bold">${r.correctCount}</span>
@@ -184,12 +196,12 @@ const StudentStats = {
                 </td>
                 <td>
                   <span class="badge ${r.score >= 7 ? 'badge-success' : r.score >= 5 ? 'badge-warning' : 'badge-danger'}">
-                    ${r.score}
+                    ${parseFloat(r.score).toFixed(1)}
                   </span>
                 </td>
-                <td class="text-muted">${Utils.formatDuration(r.durationSeconds)}</td>
+                <td class="text-muted">${displayDuration}</td>
               </tr>
-            `).join('')}
+            `}).join('')}
           </tbody>
         </table>
       </div>
