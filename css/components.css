@@ -330,7 +330,7 @@
   background: var(--bg-card);
   color: var(--primary);
   transition: all var(--transition-fast);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .code-input:focus {
