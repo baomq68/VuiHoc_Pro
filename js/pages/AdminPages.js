@@ -29,8 +29,8 @@ const AdminDashboard = {
           <!-- Quick Actions Bento -->
           <div class="mb-8">
             <h3 class="font-bold mb-4" style="font-size: 1.25rem;">⚡ Lối tắt quản trị</h3>
-            <div class="grid-4 stagger-children">
-              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/users')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="grid-4" style="gap: var(--space-4);">
+              <div class="card p-0 animate-fade-in-up" style="overflow: hidden; cursor: pointer; transition: transform 0.2s; animation-delay: 0.1s;" onclick="Router.navigate('/admin/users')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--primary) 0%, hsl(250, 60%, 40%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
                   <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">👤</span> Quản lý User</div>
                 </div>
@@ -39,7 +39,7 @@ const AdminDashboard = {
                 </div>
               </div>
 
-              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/subjects')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+              <div class="card p-0 animate-fade-in-up" style="overflow: hidden; cursor: pointer; transition: transform 0.2s; animation-delay: 0.2s;" onclick="Router.navigate('/admin/subjects')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--accent-pink) 0%, hsl(330, 70%, 50%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
                   <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">📚</span> Quản lý Môn học</div>
                 </div>
@@ -48,7 +48,7 @@ const AdminDashboard = {
                 </div>
               </div>
 
-              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/classes')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+              <div class="card p-0 animate-fade-in-up" style="overflow: hidden; cursor: pointer; transition: transform 0.2s; animation-delay: 0.3s;" onclick="Router.navigate('/admin/classes')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--info) 0%, hsl(200, 80%, 40%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
                   <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">🏫</span> Quản lý Lớp học</div>
                 </div>
@@ -57,7 +57,7 @@ const AdminDashboard = {
                 </div>
               </div>
 
-              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/exams')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+              <div class="card p-0 animate-fade-in-up" style="overflow: hidden; cursor: pointer; transition: transform 0.2s; animation-delay: 0.4s;" onclick="Router.navigate('/admin/exams')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--accent-orange) 0%, hsl(20, 90%, 50%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
                   <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">📝</span> Quản lý Kỳ thi</div>
                 </div>
