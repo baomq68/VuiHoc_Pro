@@ -26,23 +26,46 @@ const AdminDashboard = {
             <div class="card skeleton" style="height: 130px;"></div>
           </div>
 
-          <!-- Quick Actions -->
-          <div class="card mb-6">
-            <h3 class="mb-4">⚡ Thao tác nhanh</h3>
-            <div class="flex gap-3 flex-wrap">
-              <button class="btn btn-primary btn-sm" onclick="Router.navigate('/admin/users')">👤 Quản lý người dùng</button>
-              <button class="btn btn-secondary btn-sm" onclick="Router.navigate('/admin/subjects')">📚 Quản lý môn học</button>
-              <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/classes')">🏫 Quản lý lớp học</button>
-              <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/exams')">📝 Quản lý kỳ thi</button>
-            </div>
-          </div>
+          <!-- Quick Actions Bento -->
+          <div class="mb-8">
+            <h3 class="font-bold mb-4" style="font-size: 1.25rem;">⚡ Lối tắt quản trị</h3>
+            <div class="grid-4 stagger-children">
+              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/users')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--primary) 0%, hsl(250, 60%, 40%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
+                  <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">👤</span> Quản lý User</div>
+                </div>
+                <div style="padding: var(--space-3); background: var(--bg-surface); font-size: 0.85rem; color: var(--text-secondary);">
+                  Tạo cấp mã giáo viên, học sinh...
+                </div>
+              </div>
 
-          <!-- Demo Notice -->
-          <div class="card" style="border-left: 4px solid var(--warning);">
-            <h4 class="mb-2">ℹ️ Chế độ Demo</h4>
-            <p class="text-secondary" style="font-size: var(--font-size-sm); margin: 0;">
-              Ứng dụng đang chạy với dữ liệu mẫu. Để kết nối Google Sheets, vui lòng cập nhật <code>API_URL</code> trong file <code>config.js</code>.
-            </p>
+              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/subjects')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--accent-pink) 0%, hsl(330, 70%, 50%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
+                  <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">📚</span> Quản lý Môn học</div>
+                </div>
+                <div style="padding: var(--space-3); background: var(--bg-surface); font-size: 0.85rem; color: var(--text-secondary);">
+                  Cấu hình các môn học hệ thống...
+                </div>
+              </div>
+
+              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/classes')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--info) 0%, hsl(200, 80%, 40%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
+                  <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">🏫</span> Quản lý Lớp học</div>
+                </div>
+                <div style="padding: var(--space-3); background: var(--bg-surface); font-size: 0.85rem; color: var(--text-secondary);">
+                  Phân chia giáo viên chủ nhiệm...
+                </div>
+              </div>
+
+              <div class="card p-0" style="overflow: hidden; cursor: pointer; transition: transform 0.2s;" onclick="Router.navigate('/admin/exams')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="padding: var(--space-4); background: linear-gradient(135deg, var(--accent-orange) 0%, hsl(20, 90%, 50%) 100%); color: white; border-bottom: 1px solid var(--border-light);">
+                  <div class="font-bold flex items-center gap-2"><span style="font-size: 1.2rem;">📝</span> Quản lý Kỳ thi</div>
+                </div>
+                <div style="padding: var(--space-3); background: var(--bg-surface); font-size: 0.85rem; color: var(--text-secondary);">
+                  Mốc thời gian thi cuối kỳ, giữa kỳ...
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -64,12 +87,16 @@ const AdminDashboard = {
       ];
 
       container.innerHTML = items.map((item, i) => `
-        <div class="card card-stat animate-fade-in-up" style="animation-delay: ${i * 0.1}s;">
-          <div class="stat-icon" style="background: ${item.color}15; color: ${item.color}; font-size: 1.5rem;">
-            ${item.icon}
+        <div class="card animate-fade-in-up" style="animation-delay: ${i * 0.1}s; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-5); border: 1px solid var(--border-light); background: var(--bg-surface);">
+          <div class="flex justify-between items-center mb-4">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: ${item.color}15; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: ${item.color}; border: 1px solid ${item.color}30;">
+              ${item.icon}
+            </div>
           </div>
-          <div class="stat-value" style="color: ${item.color};">${item.value}</div>
-          <div class="stat-label">${item.label}</div>
+          <div>
+            <div style="font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 8px; color: ${item.color}; letter-spacing: -1px;">${item.value}</div>
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">${item.label}</div>
+          </div>
         </div>
       `).join('');
     } catch (e) {

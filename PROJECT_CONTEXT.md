@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.5 |
+| **Phiên bản** | 1.1.6 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -217,6 +217,12 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ## 11. Changelog
 
+### v1.1.6 (2026-04-19)
+- 👑 **Admin Dashboard Refinement**:
+  - Loft/Bento Grid UI: Quy hoạch lại hệ thống Card Thống kê theo Grid chuẩn và mượt mà hơn.
+  - Loại bỏ hoàn toàn khối thông báo "Chế độ Demo" cũ kỹ sau quá trình di chuyển sang Supabase.
+  - Tổ chức lại khu vực Lối tắt truy cập Nhanh thành Grid Panel màu sắc đa dạng bắt mắt thay vì các nút bấm pills khô khan.
+
 ### v1.1.5 (2026-04-19)
 - 👨‍🏫 **Teacher Power-up (Quản lý học sinh)**:
   - Tái thiết kế màn hình Quản lý học sinh theo chuẩn UI Pro Max. Căn chỉnh lại độ rộng cột và typography chuyên nghiệp.
@@ -259,4 +265,4 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 23:11 | Phiên bản: v1.1.5 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-19 23:18 | Phiên bản: v1.1.6 | Maintainer: Tiểu Bảo (Antigravity)*
