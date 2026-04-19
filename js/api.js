@@ -317,6 +317,86 @@ const Api = {
              mostPracticed: mostPracticedSub ? mostPracticedSub.subjectName : 'Chưa có'
           };
         }
+        case 'getQuestionCountsByPeriod': {
+          let q = sb.from('questions').select('id, subjectId').eq('status', 'active');
+          if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
+          const { data, error } = await q;
+          if (error) throw new Error(error.message);
+          const counts = {};
+          (data || []).forEach(row => { counts[row.subjectId] = (counts[row.subjectId] || 0) + 1; });
+          return counts;
+        }
+        case 'getRandomQuestions': {
+          let q = sb.from('questions').select('*').eq('status', 'active');
+          if (payload.subjectId) q = q.eq('subjectId', payload.subjectId);
+          if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
+          const { data, error } = await q;
+          if (error) throw new Error(error.message);
+          // Shuffle and limit
+          const shuffled = (data || []).sort(() => Math.random() - 0.5);
+          const limit = payload.limit || 10;
+          return shuffled.slice(0, limit);
+        }
+        case 'saveQuizSetting': {
+          const settingData = { ...payload };
+          if (settingData.id) {
+            const sid = settingData.id;
+            delete settingData.id;
+            const { error } = await sb.from('quiz_settings').update(settingData).eq('id', sid);
+            if (error) throw new Error(error.message);
+          } else {
+            delete settingData.id;
+            const { error } = await sb.from('quiz_settings').insert([settingData]);
+            if (error) throw new Error(error.message);
+          }
+          return { success: true };
+        }
+        case 'deleteQuizSetting': {
+          const { error } = await sb.from('quiz_settings').delete().eq('id', payload.id);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'createExamPeriod': {
+          const { error } = await sb.from('exam_periods').insert([payload]);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'updateExamPeriod': {
+          const epData = { ...payload };
+          const epId = epData.id; delete epData.id;
+          const { error } = await sb.from('exam_periods').update(epData).eq('id', epId);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'createSubject': {
+          const { error } = await sb.from('subjects').insert([payload]);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'updateSubject': {
+          const sData = { ...payload };
+          const sId = sData.id; delete sData.id;
+          const { error } = await sb.from('subjects').update(sData).eq('id', sId);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'createClass': {
+          const { error } = await sb.from('classes').insert([payload]);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'updateClass': {
+          const cData = { ...payload };
+          const cId = cData.id; delete cData.id;
+          const { error } = await sb.from('classes').update(cData).eq('id', cId);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'changePassword': {
+          const { error } = await sb.from('app_settings').update({ value: payload.newPassword }).eq('key', 'admin_password');
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
         default:
           return this._mockRequest(action, payload);
       }
