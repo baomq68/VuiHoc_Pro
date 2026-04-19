@@ -12,7 +12,7 @@ const LoginPage = {
     const isAdmin = this.role === 'admin';
 
     const roleInfo = {
-      teacher: { icon: '👩‍🏫', title: 'Đăng nhập Giáo Viên', desc: 'Nhập mã 6 ký tự được cấp' },
+      teacher: { icon: `<div id="monkey-avatar" style="font-size: 4.5rem; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-block;">🐵</div>`, title: 'Đăng nhập Giáo Viên', desc: 'Nhập mã 6 ký tự được cấp' },
       student: { icon: '🎒', title: 'Đăng nhập Học Sinh', desc: 'Nhập mã 6 ký tự của con' },
       admin: { icon: '🔐', title: 'Quản Trị Viên', desc: 'Đăng nhập tài khoản admin' },
     };
@@ -102,6 +102,27 @@ const LoginPage = {
     if (firstInput) {
       setTimeout(() => firstInput.focus(), 300);
     }
+
+    // Interactive Monkey
+    if (this.role === 'teacher') {
+      const monkey = document.getElementById('monkey-avatar');
+      for (let i = 0; i < 6; i++) {
+        const input = document.getElementById(`code-${i}`);
+        if (input && monkey) {
+          input.addEventListener('focus', () => {
+             monkey.textContent = '🙈';
+             monkey.classList.remove('animate-shake-head');
+          });
+          input.addEventListener('blur', () => {
+             setTimeout(() => {
+               if (!document.activeElement || !document.activeElement.id.startsWith('code-')) {
+                 monkey.textContent = '🐵';
+               }
+             }, 10);
+          });
+        }
+      }
+    }
   },
 
   handleCodeInput(event, index) {
@@ -173,6 +194,22 @@ const LoginPage = {
         inputs.classList.add('animate-shake');
         setTimeout(() => inputs.classList.remove('animate-shake'), 500);
       }
+      
+      // Error monkey animation
+      const monkey = document.getElementById('monkey-avatar');
+      if (monkey) {
+        monkey.textContent = '🙊';
+        monkey.classList.add('animate-shake-head');
+        setTimeout(() => {
+          monkey.classList.remove('animate-shake-head');
+          if (document.activeElement && document.activeElement.id.startsWith('code-')) {
+             monkey.textContent = '🙈';
+          } else {
+             monkey.textContent = '🐵';
+          }
+        }, 1000);
+      }
+
       // Clear and refocus
       for (let i = 0; i < 6; i++) {
         document.getElementById(`code-${i}`).value = '';

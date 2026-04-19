@@ -41,6 +41,19 @@
   20%, 40%, 60%, 80% { transform: translateX(6px); }
 }
 
+@keyframes shakeHead {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-15deg); }
+  40% { transform: rotate(15deg); }
+  60% { transform: rotate(-15deg); }
+  80% { transform: rotate(15deg); }
+}
+
+.animate-shake-head {
+  animation: shakeHead 0.5s ease-in-out;
+}
+
+
 /* ── Pulse (correct answer) ── */
 @keyframes pulse {
   0%   { transform: scale(1); }
