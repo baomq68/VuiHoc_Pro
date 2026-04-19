@@ -60,7 +60,7 @@
   --gradient-cool: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
   --gradient-sunset: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
   --gradient-ocean: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --gradient-sidebar: linear-gradient(180deg, hsl(250, 40%, 18%) 0%, hsl(250, 35%, 12%) 100%);
+  --gradient-sidebar: linear-gradient(180deg, hsl(240, 20%, 14%) 0%, hsl(240, 20%, 10%) 100%);
 
   /* ── Shadows ── */
   --shadow-xs: 0 1px 2px hsla(240, 20%, 15%, 0.05);
