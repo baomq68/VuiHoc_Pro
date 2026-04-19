@@ -160,6 +160,59 @@ const Api = {
           }
           throw new Error('Tài khoản hoặc mật khẩu không đúng!');
         }
+        case 'changeAdminPassword': {
+          const { data, error } = await sb.from('app_settings').select('*').eq('key', 'admin_password');
+          if (error) throw new Error(error.message);
+          let currentRealPass = 'admin@123';
+          if (data && data.length > 0) currentRealPass = data[0].value;
+          
+          if (payload.currentPassword !== currentRealPass) throw new Error('Mật khẩu hiện tại không đúng!');
+          
+          const { error: updateErr } = await sb.from('app_settings').upsert({ key: 'admin_password', value: payload.newPassword }, { onConflict: 'key' });
+          if(updateErr) throw new Error(updateErr.message);
+          return { success: true };
+        }
+        case 'getSettings': {
+          const { data, error } = await sb.from('app_settings').select('*');
+          if (error) throw new Error(error.message);
+          const settingsObj = {};
+          if (data) data.forEach(item => settingsObj[item.key] = item.value);
+          return settingsObj;
+        }
+        case 'saveSettings': {
+          const upsertData = Object.keys(payload).map(k => ({ key: k, value: payload[k] }));
+          const { error } = await sb.from('app_settings').upsert(upsertData, { onConflict: 'key' });
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'sendEmail': {
+          const { data, error } = await sb.from('app_settings').select('*');
+          if (error) throw new Error(error.message);
+          const settings = {};
+          if (data) data.forEach(item => settings[item.key] = item.value);
+
+          let subjectTemplate = '';
+          let bodyTemplate = '';
+          if (payload.type === 'create_teacher') {
+            subjectTemplate = settings.tpl_teacher_subject;
+            bodyTemplate = settings.tpl_teacher_body;
+          } else if (payload.type === 'create_student') {
+            subjectTemplate = settings.tpl_student_subject;
+            bodyTemplate = settings.tpl_student_body;
+          } else if (payload.type === 'reset_code') {
+            subjectTemplate = settings.tpl_reset_subject;
+            bodyTemplate = settings.tpl_reset_body;
+          }
+          
+          if (!subjectTemplate || !bodyTemplate) return { success: false, reason: 'Chưa cấu hình mẫu email' };
+          
+          const finalSubject = subjectTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
+          const finalBody = bodyTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
+          
+          console.log(`\n=================================\n[📧 MOCK SMTP EMAIL]\nTo: ${payload.email}\nSubject: ${finalSubject}\nBody:\n${finalBody}\n=================================\n`);
+          // Note: Real SMTP sending would require a backend function here.
+          return { success: true, message: 'Đã gửi email (Mock)' };
+        }
         case 'getUsers': {
           const { data, error } = await sb.from('users').select('*').order('createdAt', { ascending: false });
           if (error) throw new Error(error.message); return data;
@@ -441,6 +494,9 @@ const Api = {
         return this._mockLogin(payload);
       case 'adminLogin':
         return this._mockAdminLogin(payload);
+      case 'changeAdminPassword': return { success: true };
+      case 'getSettings': return {};
+      case 'saveSettings': return { success: true };
 
       // ── Users ──
       case 'getUsers':

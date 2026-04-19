@@ -382,6 +382,14 @@ const AdminUsers = {
         // Create new
         const result = await Api.post('createUser', data);
         Toast.success(`Tạo mới thành công! Mã đăng nhập: ${result.code}`, 'Thành công');
+        if (data.email) {
+          Api.post('sendEmail', {
+            type: data.role === 'teacher' ? 'create_teacher' : 'create_student',
+            name: data.name,
+            email: data.email,
+            code: result.code
+          }).catch(console.error);
+        }
       }
       this.closeModal();
       this.afterRender(); // Reload table
@@ -396,8 +404,19 @@ const AdminUsers = {
   async resetCode(userId) {
     if (!confirm('Xác nhận reset mã đăng nhập? Mã mới sẽ được gửi qua email.')) return;
     try {
+      const user = this.users.find(u => u.id === userId);
       const result = await Api.post('resetCode', { userId });
       Toast.success(`Mã mới: ${result.newCode}`, 'Đã reset thành công');
+      
+      if (user && user.email) {
+         Api.post('sendEmail', {
+           type: 'reset_code',
+           name: user.name,
+           email: user.email,
+           code: result.newCode
+         }).catch(console.error);
+      }
+      
       this.afterRender(); // reload
     } catch (e) {
       Toast.error(e.message, 'Lỗi');
@@ -895,9 +914,11 @@ const AdminClasses = {
 };
 
 // ============================================================
-// Admin Settings (simplified)
+// Admin Settings
 // ============================================================
 const AdminSettings = {
+  settings: {},
+
   render() {
     return `
       <div class="layout-admin">
@@ -906,49 +927,184 @@ const AdminSettings = {
           <div class="page-header flex justify-between items-center">
             <div>
               <h1 class="page-title">⚙️ Cài đặt</h1>
-              <p class="page-subtitle">Cấu hình hệ thống</p>
+              <p class="page-subtitle">Cấu hình hệ thống và Email</p>
             </div>
             <button class="sidebar-toggle" onclick="AdminDashboard.toggleSidebar()">☰</button>
           </div>
 
           <div class="card mb-6">
             <h3 class="mb-4">🔑 Đổi mật khẩu Admin</h3>
-            <form onsubmit="AdminSettings.changePassword(event)">
+            <form id="form-change-password" onsubmit="AdminSettings.changePassword(event)">
               <div class="form-group">
-                <label class="form-label">Mật khẩu hiện tại</label>
+                <label class="form-label">Mật khẩu hiện tại *</label>
                 <input type="password" class="form-input" id="current-password" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Mật khẩu mới</label>
+                <label class="form-label">Mật khẩu mới *</label>
                 <input type="password" class="form-input" id="new-password" required minlength="6" />
               </div>
               <div class="form-group">
-                <label class="form-label">Xác nhận mật khẩu mới</label>
+                <label class="form-label">Xác nhận mật khẩu mới *</label>
                 <input type="password" class="form-input" id="confirm-password" required />
               </div>
-              <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
+              <button type="submit" class="btn btn-primary" id="btn-change-pwd">Đổi mật khẩu</button>
+            </form>
+          </div>
+
+          <div class="card mb-6">
+            <h3 class="mb-4">📧 Cấu hình Email SMTP (Gmail)</h3>
+            <p class="text-secondary mb-4">Sử dụng tài khoản Gmail và Mật khẩu ứng dụng (App Password) để gửi email tự động.</p>
+            <form id="form-email-config" onsubmit="AdminSettings.saveEmailConfig(event)">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Tài khoản Email (Gmail)</label>
+                  <input type="email" class="form-input" id="smtp-email" placeholder="example@gmail.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mật khẩu ứng dụng (App Password)</label>
+                  <input type="password" class="form-input" id="smtp-password" placeholder="abcd efgh ijkl mnop" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tên hiển thị người gửi</label>
+                <input type="text" class="form-input" id="smtp-from-name" placeholder="VuiHoc Pro Admin" />
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-save-email">Lưu cấu hình Email</button>
             </form>
           </div>
 
           <div class="card">
-            <h3 class="mb-4">📧 Cấu hình Email</h3>
-            <p class="text-secondary">Hệ thống sử dụng Google Apps Script MailApp để gửi email tự động.</p>
-            <p class="text-muted mt-2" style="font-size: var(--font-size-sm);">Giới hạn: 100 email/ngày (miễn phí)</p>
+            <h3 class="mb-4">📝 Cấu hình Mẫu Email (Email Templates)</h3>
+            <p class="text-secondary mb-4">Sử dụng các biến động: <code>{name}</code> (Tên người dùng), <code>{code}</code> (Mã đăng nhập), <code>{email}</code> (Email người dùng).</p>
+            
+            <form id="form-email-templates" onsubmit="AdminSettings.saveTemplates(event)">
+              <div class="form-group">
+                <label class="form-label">1. Email tạo tài khoản Giáo viên mới</label>
+                <input type="text" class="form-input mb-2" id="tpl-teacher-subject" placeholder="Tiêu đề email" />
+                <textarea class="form-input" id="tpl-teacher-body" rows="4" placeholder="Nội dung email..."></textarea>
+              </div>
+
+              <div class="form-group" style="margin-top: 1.5rem;">
+                <label class="form-label">2. Email tạo tài khoản Học sinh mới</label>
+                <input type="text" class="form-input mb-2" id="tpl-student-subject" placeholder="Tiêu đề email" />
+                <textarea class="form-input" id="tpl-student-body" rows="4" placeholder="Nội dung email..."></textarea>
+              </div>
+
+              <div class="form-group" style="margin-top: 1.5rem;">
+                <label class="form-label">3. Email thông báo Reset mã đăng nhập</label>
+                <input type="text" class="form-input mb-2" id="tpl-reset-subject" placeholder="Tiêu đề email" />
+                <textarea class="form-input" id="tpl-reset-body" rows="4" placeholder="Nội dung email..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="btn-save-templates">Lưu Mẫu Email</button>
+            </form>
           </div>
+
         </div>
       </div>
       <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="AdminDashboard.toggleSidebar()"></div>
     `;
   },
 
-  changePassword(event) {
+  async afterRender() {
+    try {
+      this.settings = await Api.get('getSettings');
+      
+      // Load Email Config
+      if (this.settings['smtp_email']) document.getElementById('smtp-email').value = this.settings['smtp_email'];
+      if (this.settings['smtp_password']) document.getElementById('smtp-password').value = this.settings['smtp_password'];
+      if (this.settings['smtp_from_name']) document.getElementById('smtp-from-name').value = this.settings['smtp_from_name'];
+
+      // Load Templates
+      if (this.settings['tpl_teacher_subject']) document.getElementById('tpl-teacher-subject').value = this.settings['tpl_teacher_subject'];
+      if (this.settings['tpl_teacher_body']) document.getElementById('tpl-teacher-body').value = this.settings['tpl_teacher_body'];
+      
+      if (this.settings['tpl_student_subject']) document.getElementById('tpl-student-subject').value = this.settings['tpl_student_subject'];
+      if (this.settings['tpl_student_body']) document.getElementById('tpl-student-body').value = this.settings['tpl_student_body'];
+      
+      if (this.settings['tpl_reset_subject']) document.getElementById('tpl-reset-subject').value = this.settings['tpl_reset_subject'];
+      if (this.settings['tpl_reset_body']) document.getElementById('tpl-reset-body').value = this.settings['tpl_reset_body'];
+      
+    } catch (e) {
+      console.error(e);
+      Toast.error('Không thể tải cài đặt. Vui lòng thử lại.');
+    }
+  },
+
+  async changePassword(event) {
     event.preventDefault();
+    const currentPass = document.getElementById('current-password').value;
     const newPass = document.getElementById('new-password').value;
     const confirm = document.getElementById('confirm-password').value;
+
     if (newPass !== confirm) {
       Toast.error('Mật khẩu xác nhận không khớp!', 'Lỗi');
       return;
     }
-    Toast.success('Đổi mật khẩu thành công! (Demo mode)', 'Thành công');
+
+    const btn = document.getElementById('btn-change-pwd');
+    btn.disabled = true;
+    btn.textContent = 'Đang đổi...';
+
+    try {
+      await Api.post('changeAdminPassword', {
+        currentPassword: currentPass,
+        newPassword: newPass
+      });
+      Toast.success('Đổi mật khẩu thành công!', 'Thành công');
+      document.getElementById('form-change-password').reset();
+    } catch (e) {
+      Toast.error(e.message || 'Có lỗi xảy ra', 'Lỗi');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Đổi mật khẩu';
+    }
   },
+
+  async saveEmailConfig(event) {
+    event.preventDefault();
+    const btn = document.getElementById('btn-save-email');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    try {
+      const payload = {
+        smtp_email: document.getElementById('smtp-email').value,
+        smtp_password: document.getElementById('smtp-password').value,
+        smtp_from_name: document.getElementById('smtp-from-name').value
+      };
+      await Api.post('saveSettings', payload);
+      Toast.success('Cấu hình Email đã được lưu!');
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu cấu hình Email';
+    }
+  },
+
+  async saveTemplates(event) {
+    event.preventDefault();
+    const btn = document.getElementById('btn-save-templates');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+
+    try {
+      const payload = {
+        tpl_teacher_subject: document.getElementById('tpl-teacher-subject').value,
+        tpl_teacher_body: document.getElementById('tpl-teacher-body').value,
+        tpl_student_subject: document.getElementById('tpl-student-subject').value,
+        tpl_student_body: document.getElementById('tpl-student-body').value,
+        tpl_reset_subject: document.getElementById('tpl-reset-subject').value,
+        tpl_reset_body: document.getElementById('tpl-reset-body').value,
+      };
+      await Api.post('saveSettings', payload);
+      Toast.success('Cấu hình Email Mẫu đã được lưu!');
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu Mẫu Email';
+    }
+  }
 };

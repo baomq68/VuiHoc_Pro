@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.7 |
+| **Phiên bản** | 1.1.8 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -216,6 +216,13 @@ Vercel CDN (Global)                                   Supabase Cloud
 ---
 
 ## 11. Changelog
+
+### v1.1.8 (2026-04-19)
+- ⚙️ **Cài đặt Hệ thống & Email Templates**:
+  - API Auth/Settings: Cải thiện chức năng Đổi mật khẩu Admin, kết nối thành thực tế với Supabase (cập nhật bảng `app_settings`).
+  - Giao diện AdminSettings: Bổ sung form Cấu hình tài khoản SMTP (Gmail & App Password) thay cho giới hạn của MailApp (GAS).
+  - Giao diện Email Templates: Hỗ trợ cấu hình nội dung mail động (với biến `{name}`, `{email}`, `{code}`) cho các sự kiện: Tạo tài khoản Giáo viên mới, Tạo tài khoản Học sinh mới, và Reset Code.
+  - Tích hợp hàm API mô phỏng Trigger gửi Email khi thực hiện thao tác Tạo tài khoản hoặc Reset tài khoản trong Quản lý người dùng.
 
 ### v1.1.7 (2026-04-19)
 - 🏫 **Quản lý học thuật - Thay đổi cấp học**:
