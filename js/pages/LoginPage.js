@@ -13,7 +13,7 @@ const LoginPage = {
 
     const roleInfo = {
       teacher: { icon: `<div id="monkey-avatar" style="font-size: 4.5rem; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-block;">🐵</div>`, title: 'Đăng nhập Giáo Viên', desc: 'Nhập mã 6 ký tự được cấp' },
-      student: { icon: '🎒', title: 'Đăng nhập Học Sinh', desc: 'Nhập mã 6 ký tự của con' },
+      student: { icon: `<div id="monkey-avatar" style="font-size: 4.5rem; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-block;">🐵</div>`, title: 'Đăng nhập Học Sinh', desc: 'Nhập mã 6 ký tự của con' },
       admin: { icon: '🔐', title: 'Quản Trị Viên', desc: 'Đăng nhập tài khoản admin' },
     };
     const info = roleInfo[this.role] || roleInfo.student;
@@ -103,12 +103,12 @@ const LoginPage = {
       setTimeout(() => firstInput.focus(), 300);
     }
 
-    // Interactive Monkey
-    if (this.role === 'teacher') {
-      const monkey = document.getElementById('monkey-avatar');
+    // Interactive Monkey (for both Teacher and Student)
+    const monkey = document.getElementById('monkey-avatar');
+    if (monkey) {
       for (let i = 0; i < 6; i++) {
         const input = document.getElementById(`code-${i}`);
-        if (input && monkey) {
+        if (input) {
           input.addEventListener('focus', () => {
              monkey.textContent = '🙈';
              monkey.classList.remove('animate-shake-head');
