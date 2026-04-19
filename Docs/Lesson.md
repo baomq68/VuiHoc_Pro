@@ -61,4 +61,16 @@
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 | Format tuân thủ `error-logging.md` rule*
+## [2026-04-19 21:08] — Router Fallback 404 do Browser Cache
+
+- **Type**: Runtime / Integration Error
+- **Severity**: Medium
+- **File**: `index.html`, `js/app.js`
+- **Root Cause**: Phát triển tính năng mới (Thêm đường dẫn `'/teacher/students'` vào `app.js` và tạo Component `TeacherStudents` bên trong `TeacherPages.js`). Frontend tải lên nhưng khi ấn vào menu bị "văng" ra trang chủ (Index). Lý do là trình duyệt vẫn Cache các tệp JS cũ (bản v1.1). Lúc này Router không tìm thấy đường dẫn mới đã được cache nên tự động trigger 404 Handler -> Redirect về `/`.
+- **Fix Applied**: Cập nhật Version Flag (Cache-Busting) trên `index.html` cho các file `<script src="js/...?v=1.2">`. Đặc biệt gắn thêm version flag cho file entry là `js/app.js` (trước đó quên không đánh dấu).
+- **Prevention**: Luôn phải tăng biến phiên bản (ví dụ `?v=x.y.z`) bên trong `index.html` của thẻ script sau mỗi lần có bản cập nhật mới về code frontend hoặc liên quan đến danh sách Route.
+- **Status**: Fixed ✅
+
+---
+
+*Cập nhật lần cuối: 2026-04-19 21:15 | Format tuân thủ `error-logging.md` rule*

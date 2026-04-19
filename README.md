@@ -24,16 +24,15 @@
 ## 🏗️ Kiến trúc
 
 ```
-┌─────────────────┐     HTTPS/JSON     ┌─────────────────────┐     Read/Write     ┌──────────────────┐
-│   Frontend SPA  │ ──────────────────► │  Google Apps Script  │ ────────────────► │  Google Sheets   │
-│  (HTML/CSS/JS)  │ ◄────────────────── │     (Web App)        │ ◄──────────────── │   (Database)     │
-└─────────────────┘                     └─────────────────────┘                    └──────────────────┘
-     Vercel                                  Apps Script                              8 Sheets
+┌─────────────────┐     HTTPS/REST     ┌─────────────────────┐
+│   Frontend SPA  │ ──────────────────► │  Supabase (Postgres) │
+│  (HTML/CSS/JS)  │ ◄────────────────── │   (Database & Auth)  │
+└─────────────────┘      Supabase SDK  └─────────────────────┘
 ```
 
 - **Frontend**: HTML/CSS/JS thuần (SPA với Hash Router)
-- **Backend**: Google Apps Script (Web App) — 25+ API endpoints
-- **Database**: Google Sheets (8 sheets)
+- **Backend/Database**: PostgreSQL chuyên dụng được host trên Supabase
+- **Storage**: Cấu trúc Bucket Storage của Supabase để tải hình ảnh minh hoạ.
 - **Hosting & CI/CD**: Vercel (Auto-deploy từ Github Branch `main`)
 - **AI Engine**: DeepSeek API (trích xuất đề cương)
 
@@ -88,7 +87,7 @@ VuiHoc_Pro/
 │       ├── HomePage.js       #   Hero + Role selection
 │       ├── LoginPage.js      #   6-char code login + Admin form
 │       ├── AdminPages.js     #   Dashboard, Users, Subjects, Exams, Classes, Settings
-│       ├── TeacherPages.js   #   Dashboard, Questions, Quiz Settings, Stats
+│       ├── TeacherPages.js   #   Dashboard, Questions, Students, Quiz Settings, Stats
 │       ├── StudentHome.js    #   Subject grid + Exam period selector
 │       ├── StudentQuiz.js    #   Quiz engine (3 question types)
 │       ├── StudentResult.js  #   Score circle + Confetti + Review
@@ -133,8 +132,8 @@ VuiHoc_Pro/
 | Layer | Công nghệ | Lý do chọn |
 |-------|-----------|------------|
 | Frontend | HTML/CSS/JS (Vanilla) | Không dependency, load nhanh, dễ maintain |
-| Backend | Google Apps Script | Miễn phí, tích hợp Sheets/Gmail sẵn |
-| Database | Google Sheets | Miễn phí, trực quan, dễ quản lý dữ liệu |
+| Backend & DB | Supabase (PostgreSQL) | Phản hồi siêu tốc (<100ms), Relational models, dễ thao tác SDK CDN |
+| Storage | Supabase Storage | Dễ dàng quản lý dữ liệu Media thay vì Google Drive |
 | Font | Nunito (Google Fonts) | Bo tròn, thân thiện, phù hợp trẻ em |
 | Hosting | Vercel | Miễn phí, auto-deploy, HTTPS, CDN toàn cầu |
 | AI | DeepSeek API | Giá rẻ, hỗ trợ tiếng Việt tốt |
@@ -153,7 +152,8 @@ VuiHoc_Pro/
 | Phase 6 | Student Module (4 trang) | ✅ Hoàn thành |
 | Phase 7 | Polish, Responsive & Data | ✅ Hoàn thành |
 | Phase 8 | Vercel Deploy & Github CI/CD | ✅ Hoàn thành |
-| Phase 9 | AI PDF Extraction | 📋 Chưa bắt đầu |
+| Phase 9 | Migration sang Supabase DB | ✅ Hoàn thành |
+| Phase 10 | AI PDF Extraction | 📋 Chưa bắt đầu |
 
 ---
 
@@ -163,4 +163,4 @@ Private — Dự án cá nhân phục vụ giáo dục, không phân phối thư
 
 ---
 
-*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.1.1*
+*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.1.2*

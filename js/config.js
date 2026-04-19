@@ -3,12 +3,17 @@
 // ============================================================
 
 const CONFIG = {
-  // Google Apps Script Web App URL
-  API_URL: 'https://script.google.com/macros/s/AKfycbzxgu_5X9o2TwWCkqfybbvk_0LmAw9ITNKzLPmgCfdQReUPvbzkR5uLJ3zQ5DcLE_PD/exec',
+  // Google Apps Script Web App URL (Deprecated)
+  API_URL: '',
+
+  // Supabase Configuration
+  SUPABASE_URL: 'https://epvjceaqapqvbfldwyml.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_DKjdTmvVH3JmY_y9ldNJiQ_C67kh_cv',
+
 
   // App Info
   APP_NAME: 'VuiHọc Pro',
-  APP_VERSION: '1.0.0',
+  APP_VERSION: '1.1.2',
   APP_ICON: '🎮',
 
   // DeepSeek API (for AI extraction)

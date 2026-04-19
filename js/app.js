@@ -75,6 +75,13 @@ const App = {
       roles: ['teacher'],
     });
 
+    Router.on('/teacher/students', {
+      handler: () => TeacherStudents.render(),
+      afterRender: () => TeacherStudents.afterRender(),
+      requiresAuth: true,
+      roles: ['teacher'],
+    });
+
     Router.on('/teacher/quiz-settings', {
       handler: () => TeacherQuizSettings.render(),
       afterRender: () => TeacherQuizSettings.afterRender(),

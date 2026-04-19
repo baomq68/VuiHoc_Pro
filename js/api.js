@@ -108,40 +108,218 @@ const Api = {
     return result;
   },
 
+  // Initialize Supabase Client dynamically
+  _getSupabase() {
+    if (!this.sbClient && CONFIG.SUPABASE_URL && window.supabase) {
+      this.sbClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+    }
+    return this.sbClient;
+  },
+
   /**
-   * Internal request handler
+   * Internal request handler mapping action to Supabase
    */
   async _request(method, action, payload = {}) {
-    if (!CONFIG.API_URL) {
-      // Demo mode — use local mock data
-      return this._mockRequest(action, payload);
-    }
+    const sb = this._getSupabase();
+    // Fall back to mock if Supabase is not configured yet
+    if (!sb) return this._mockRequest(action, payload);
 
     this.loading = true;
     try {
-      let url = CONFIG.API_URL;
-      let options = {
-        redirect: 'follow',
-      };
+      switch (action) {
+        case 'login': {
+          const { data, error } = await sb.from('users').select('*').eq('code', payload.code).eq('status', 'active');
+          if (error) throw new Error(error.message);
+          if (!data || data.length === 0) throw new Error('Mã đăng nhập không hợp lệ!');
+          return data[0];
+        }
+        case 'adminLogin': {
+          const { data, error } = await sb.from('app_settings').select('*').in('key', ['admin_password', 'admin_email']);
+          if (error) throw new Error(error.message);
+          let adminPass = 'admin@123';
+          if (data) {
+             const setting = data.find(d => d.key === 'admin_password');
+             if (setting) adminPass = setting.value;
+          }
+          if (payload.username === CONFIG.DEFAULT_ADMIN.username && payload.password === adminPass) {
+             return { id: 'admin-001', name: 'Quản trị viên', role: 'admin', email: 'admin' };
+          }
+          throw new Error('Tài khoản hoặc mật khẩu không đúng!');
+        }
+        case 'getUsers': {
+          const { data, error } = await sb.from('users').select('*').order('createdAt', { ascending: false });
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'getClasses': {
+          const { data, error } = await sb.from('classes').select('*');
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'getSubjects': {
+          const { data, error } = await sb.from('subjects').select('*');
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'createUser': {
+          const code = Utils.generateCode(6);
+          const insertData = { ...payload, code, createdAt: new Date().toISOString() };
+          delete insertData.id;
+          const { data, error } = await sb.from('users').insert([insertData]).select();
+          if (error) throw new Error(error.message);
+          return { success: true, id: data[0].id, code };
+        }
+        case 'updateUser': {
+          const updateData = { ...payload };
+          const uid = updateData.id;
+          delete updateData.id;
+          delete updateData.code; // Prevent code change here
+          const { error } = await sb.from('users').update(updateData).eq('id', uid);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'resetCode': {
+          const newCode = Utils.generateCode(6);
+          const { error } = await sb.from('users').update({ code: newCode }).eq('id', payload.userId);
+          if (error) throw new Error(error.message);
+          return { success: true, newCode };
+        }
+        case 'getExamPeriods': {
+          const { data, error } = await sb.from('exam_periods').select('*');
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'getQuestions': {
+          let q = sb.from('questions').select('*').eq('status', 'active');
+          if (payload.subjectId) q = q.eq('subjectId', payload.subjectId);
+          if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
+          const { data, error } = await q;
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'getQuizSettings': {
+          const { data, error } = await sb.from('quiz_settings').select('*');
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'getStudentResults': {
+          const { data, error } = await sb.from('results').select('*').eq('studentId', payload.studentId);
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'getClassResults': {
+          const { data, error } = await sb.from('results').select('*');
+          if (error) throw new Error(error.message); return data;
+        }
+        case 'saveResult': {
+          const insertData = { ...payload };
+          delete insertData.id; // Let supabase generate ID
+          const { data, error } = await sb.from('results').insert([insertData]).select();
+          if (error) throw new Error(error.message); 
+          return data && data.length > 0 ? { success: true, id: data[0].id } : { success: true };
+        }
+        case 'createQuestion': {
+          const insertData = { ...payload };
+          delete insertData.id;
+          const { data, error } = await sb.from('questions').insert([insertData]).select();
+          if (error) throw new Error(error.message);
+          return data && data.length > 0 ? { success: true, id: data[0].id } : { success: true };
+        }
+        case 'updateQuestion': {
+          const updateData = { ...payload };
+          const qid = updateData.id;
+          delete updateData.id;
+          
+          if(updateData.options) { updateData.optionsJson = updateData.options; delete updateData.options; }
+          if(updateData.matchingPairs) { updateData.matchingPairsJson = updateData.matchingPairs; delete updateData.matchingPairs; }
+          
+          const { error } = await sb.from('questions').update(updateData).eq('id', qid);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'deleteQuestion': {
+          const { error } = await sb.from('questions').delete().eq('id', payload.id);
+          if (error) throw new Error(error.message);
+          return { success: true };
+        }
+        case 'uploadQuestionImage': {
+          const { id, filename, mimeType, base64 } = payload;
+          if(!base64) throw new Error("File rỗng");
+          
+          // Chuyển Data URI base64 string sang Blob để Upload Supabase Storage
+          const base64Data = base64.includes(',') ? base64.split(',')[1] : base64;
+          const byteCharacters = atob(base64Data);
+          const byteNumbers = new Array(byteCharacters.length);
+          for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+          }
+          const byteArray = new Uint8Array(byteNumbers);
+          const blob = new Blob([byteArray], {type: mimeType});
 
-      if (method === 'GET') {
-        const params = new URLSearchParams({ action, _t: new Date().getTime(), ...payload });
-        url += '?' + params.toString();
-        options.method = 'GET';
-      } else {
-        options.method = 'POST';
-        options.headers = { 'Content-Type': 'text/plain' };
-        options.body = JSON.stringify({ action, ...payload });
+          const fileExt = filename.split('.').pop() || 'jpg';
+          const pathName = `questions/${Date.now()}_${id}.${fileExt}`;
+          
+          // Note: Require Supabase Bucket "vuihoc-assets" created.
+          const { data, error } = await sb.storage.from('vuihoc-assets').upload(pathName, blob, {
+            cacheControl: '3600',
+            upsert: false
+          });
+          if (error) throw new Error(error.message);
+          
+          const { data: publicData } = sb.storage.from('vuihoc-assets').getPublicUrl(pathName);
+          const publicUrl = publicData.publicUrl;
+          
+          const { error: updateError } = await sb.from('questions').update({ questionImage: publicUrl }).eq('id', id);
+          if (updateError) throw new Error(updateError.message);
+          
+          return { success: true, url: publicUrl, questionImage: publicUrl };
+        }
+        case 'getAdminStats': {
+          const [{count: totalTeachers}, {count: totalStudents}, {count: totalQuestions}, {count: totalSubjects}] = await Promise.all([
+            sb.from('users').select('*', { count: 'exact', head: true }).eq('role', 'teacher').eq('status', 'active'),
+            sb.from('users').select('*', { count: 'exact', head: true }).eq('role', 'student').eq('status', 'active'),
+            sb.from('questions').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+            sb.from('subjects').select('*', { count: 'exact', head: true }).eq('status', 'active')
+          ]);
+          return { totalTeachers: totalTeachers || 0, totalStudents: totalStudents || 0, totalQuestions: totalQuestions || 0, totalSubjects: totalSubjects || 0 };
+        }
+        case 'getTeacherStats': {
+          const [{data: subjects}, {data: questions}, {data: results}, {data: users}] = await Promise.all([
+            sb.from('subjects').select('*').eq('status', 'active'),
+            sb.from('questions').select('id, subjectId').eq('status', 'active'),
+            sb.from('results').select('*'),
+            sb.from('users').select('*').eq('role', 'student').eq('status', 'active')
+          ]);
+
+          const subjectStats = (subjects || []).map(s => {
+             const subQuestions = (questions || []).filter(q => q.subjectId === s.id);
+             // Tránh lỗi khi db chưa có result
+             const subResults = (results || []).filter(r => r.subjectId === s.id);
+             return {
+                subjectId: s.id,
+                subjectName: s.name,
+                totalQuestions: subQuestions.length,
+                totalAttempts: subResults.length
+             }
+          });
+
+          const topStudents = (users || []).map(u => {
+             const userResults = (results || []).filter(r => r.studentId === u.id);
+             const totalScore = userResults.reduce((sum, r) => sum + r.score, 0);
+             const totalTime = userResults.reduce((sum, r) => sum + r.timeSpent, 0);
+             const avgScore = userResults.length > 0 ? (totalScore / userResults.length).toFixed(1) : 0;
+             return {
+                ...u,
+                avgScore,
+                totalTime,
+                attemptCount: userResults.length
+             };
+          }).filter(u => u.attemptCount > 0).sort((a,b) => parseFloat(b.avgScore) - parseFloat(a.avgScore)).slice(0, 5);
+
+          const mostPracticedSub = [...subjectStats].sort((a,b) => b.totalAttempts - a.totalAttempts)[0];
+
+          return {
+             subjectStats,
+             topStudents,
+             mostPracticed: mostPracticedSub ? mostPracticedSub.subjectName : 'Chưa có'
+          };
+        }
+        default:
+          return this._mockRequest(action, payload);
       }
-
-      const response = await fetch(url, options);
-      const result = await response.json();
-
-      if (result.error) {
-        throw new Error(result.error);
-      }
-
-      return result.data || result;
     } catch (error) {
       console.error(`API Error [${action}]:`, error);
       throw error;

@@ -106,6 +106,7 @@ const TeacherDashboard = {
     const links = [
       { id: 'dashboard', icon: '📊', label: 'Dashboard', path: '/teacher' },
       { id: 'questions', icon: '❓', label: 'Câu hỏi', path: '/teacher/questions' },
+      { id: 'students', icon: '👤', label: 'Học sinh', path: '/teacher/students' },
       { id: 'settings', icon: '⚙️', label: 'Thiết lập bài thi', path: '/teacher/quiz-settings' },
       { id: 'stats', icon: '📈', label: 'Thống kê học sinh', path: '/teacher/stats' },
     ];
@@ -194,7 +195,7 @@ const TeacherQuestions = {
             </div>
           </div> <!-- Close .questions-sticky-top -->
           
-          <div id="questions-container" style="flex: 1; overflow-y: auto; padding-bottom: var(--space-8); padding-top: var(--space-4);">
+          <div id="questions-container" style="flex: 1; overflow-y: auto; padding-bottom: var(--space-8); padding-top: 0; margin-top: var(--space-4);">
             <div class="skeleton" style="height: 300px;"></div>
           </div>
         </div> <!-- Close .main-content -->
@@ -380,19 +381,19 @@ const TeacherQuestions = {
     }
 
     container.innerHTML = `
-      <div class="table-container card pb-0 mb-0" style="border: 1px solid var(--border-light); overflow: visible;">
-        <table class="table" style="width: 100%; border-collapse: collapse;">
-          <thead style="position: sticky; top: 0; z-index: 10; background: var(--surface); box-shadow: 0 1px 0 var(--border-light);">
+      <div class="table-container card pb-0 mb-0" style="border: 1px solid var(--border-light); overflow: visible; position: relative;">
+        <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0;">
+          <thead style="position: sticky; top: -1px; z-index: 15; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
             <tr>
-              <th style="text-align: center; width: 50px;">#</th>
-              <th style="min-width: 120px;">Môn học</th>
-              <th>Câu hỏi</th>
-              <th style="text-align: center; width: 120px;">Dạng</th>
-              <th style="text-align: center; width: 120px;">Độ khó</th>
-              <th style="text-align: center; width: 150px;">Hành động</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 50px; border-bottom: 2px solid var(--border-light);">#</th>
+              <th style="background: var(--bg-surface, #ffffff); min-width: 120px; border-bottom: 2px solid var(--border-light);">Môn học</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light);">Câu hỏi</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 120px; border-bottom: 2px solid var(--border-light);">Dạng</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 120px; border-bottom: 2px solid var(--border-light);">Độ khó</th>
+              <th style="background: var(--bg-surface, #ffffff); text-align: center; width: 150px; border-bottom: 2px solid var(--border-light);">Hành động</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody style="background: var(--bg-surface, #ffffff);">
             ${this.filteredQuestions.map((q, i) => {
               const subjectName = this.subjects.find(s => s.id === q.subjectId)?.name || q.subjectId;
               const periodName = this.examPeriods.find(ep => ep.id === q.examPeriodId)?.name || '';
@@ -1092,4 +1093,204 @@ const TeacherStats = {
       </div>
     `;
   },
+};
+
+// ============================================================
+// Teacher Students Management
+// ============================================================
+const TeacherStudents = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${TeacherDashboard.renderSidebar('students')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">👤 Quản lý học sinh</h1>
+              <p class="page-subtitle">Quản lý các học sinh đang theo học trong lớp của bạn</p>
+            </div>
+            <div class="flex gap-3">
+              <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+              <button class="btn btn-primary btn-sm" onclick="TeacherStudents.showCreateModal()">+ Thêm học sinh</button>
+            </div>
+          </div>
+
+          <!-- Students Table -->
+          <div class="card" id="teacher-students-table">
+            <div class="skeleton" style="height: 300px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="TeacherDashboard.toggleSidebar()"></div>
+
+      <!-- Student Form Modal -->
+      <div id="student-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center;" onclick="TeacherStudents.closeModal()">
+        <div class="modal animate-scale" style="max-width: 500px; width: 100%;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title" id="student-modal-title">Thêm học sinh</h3>
+            <button class="modal-close" onclick="TeacherStudents.closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <form id="student-form" onsubmit="TeacherStudents.saveStudent(event)">
+              <input type="hidden" id="student-id" value="">
+              <div class="form-group">
+                <label class="form-label">Họ tên học sinh *</label>
+                <input type="text" class="form-input" id="student-name" required placeholder="Nguyễn Văn A">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email phụ huynh (Không bắt buộc)</label>
+                <input type="email" class="form-input" id="student-email" placeholder="phuhuynh@example.com">
+                <small class="form-hint">Dùng để khôi phục hoặc gửi kết quả báo cáo</small>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trạng thái *</label>
+                <select class="form-select" id="student-status" required>
+                  <option value="active">Đang học</option>
+                  <option value="inactive">Đã nghỉ</option>
+                </select>
+              </div>
+              <div class="modal-footer" style="margin-top: var(--space-6);">
+                <button type="button" class="btn btn-ghost" onclick="TeacherStudents.closeModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="student-submit-btn">Lưu thông tin</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  students: [],
+
+  async afterRender() {
+    try {
+      const users = await Api.get('getUsers');
+      const currentUser = Auth.getCurrentUser();
+      
+      this.students = users.filter(u => u.role === 'student' && (u.classId === currentUser.classId || u.teacherId === currentUser.id));
+      this._renderTable();
+    } catch (e) {
+      Toast.error('Không thể tải danh sách học sinh', 'Lỗi');
+    }
+  },
+
+  _renderTable() {
+    const container = document.getElementById('teacher-students-table');
+    if (!container) return;
+
+    if (this.students.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state p-8">
+          <div class="empty-state-icon">👤</div>
+          <div class="empty-state-title">Chưa có học sinh nào</div>
+          <div class="empty-state-text">Bấm "Thêm học sinh" ở góc phải để đưa danh sách học sinh vào lớp.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="table-container card pb-0 mb-0" style="border: 1px solid var(--border-light); overflow: visible; position: relative;">
+        <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0;">
+          <thead style="position: sticky; top: -1px; z-index: 15; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <tr>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px;">Mã Đăng Nhập</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light);">Họ & Tên</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light);">Email (PH)</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px;">Trạng thái</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 100px; text-align: center;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody style="background: var(--bg-surface, #ffffff);">
+            ${this.students.map(u => `
+              <tr>
+                <td><code style="background: var(--primary-bg); padding: 4px 8px; border-radius: 4px; font-weight: bold; color: var(--primary); font-size: 1.1em;">${u.code}</code></td>
+                <td class="font-bold">${Utils.escapeHTML(u.name)}</td>
+                <td class="text-muted"><a href="mailto:${u.email || ''}">${u.email || '—'}</a></td>
+                <td><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-danger'}">${u.status === 'active' ? 'Đang học' : 'Nghỉ'}</span></td>
+                <td style="text-align: center;">
+                  <button class="btn btn-ghost btn-sm" onclick="TeacherStudents.editStudent('${u.id}')" title="Sửa thông tin học sinh">✏️</button>
+                  <button class="btn btn-ghost btn-sm" onclick="TeacherStudents.resetCode('${u.id}')" title="Cấp lại mã đăng nhập tự động">🔄</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  },
+
+  showCreateModal() {
+    document.getElementById('student-id').value = '';
+    document.getElementById('student-form').reset();
+    document.getElementById('student-modal-title').textContent = 'Thêm Học sinh mới';
+    document.getElementById('student-modal').style.display = 'flex';
+  },
+
+  editStudent(id) {
+    const s = this.students.find(u => u.id === id);
+    if (!s) return;
+    
+    document.getElementById('student-id').value = s.id;
+    document.getElementById('student-name').value = s.name || '';
+    document.getElementById('student-email').value = s.email || '';
+    document.getElementById('student-status').value = s.status || 'active';
+    
+    document.getElementById('student-modal-title').textContent = 'Sửa thông tin Học sinh';
+    document.getElementById('student-modal').style.display = 'flex';
+  },
+
+  closeModal() {
+    document.getElementById('student-modal').style.display = 'none';
+  },
+
+  async saveStudent(event) {
+    event.preventDefault();
+    const btn = document.getElementById('student-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Đang đồng bộ...';
+
+    const userId = document.getElementById('student-id').value;
+    const currentUser = Auth.getCurrentUser();
+
+    const data = {
+      name: document.getElementById('student-name').value,
+      email: document.getElementById('student-email').value,
+      role: 'student',
+      classId: currentUser.classId,
+      teacherId: currentUser.id,
+      status: document.getElementById('student-status').value
+    };
+
+    try {
+      if (userId) {
+        data.id = userId;
+        await Api.post('updateUser', data);
+        Toast.success('Đã cập nhật thông tin học sinh!');
+      } else {
+        const result = await Api.post('createUser', data);
+        await Utils.confirm('Tạo mới thành công!', 'Vui lòng cung cấp mã đăng nhập này cho học sinh: ' + result.code, 'success');
+      }
+      this.closeModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lưu thông tin';
+    }
+  },
+
+  async resetCode(userId) {
+    const confirmAsk = await Utils.confirm('Đặt lại mã?', 'Bạn có chắc chắn muốn cấp lại mã Đăng Nhập cho học sinh này? Mã cũ sẽ không còn dùng được nữa.', 'warning');
+    if (!confirmAsk) return;
+    
+    try {
+      const result = await Api.post('resetCode', { userId });
+      await Utils.confirm('Reset thành công!', 'Mã đăng nhập MỚI của học sinh là: ' + result.newCode, 'success');
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi');
+    }
+  }
 };

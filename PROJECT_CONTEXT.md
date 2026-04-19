@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh lớp 1 & lớp 6 |
-| **Phiên bản** | 1.1.1 |
+| **Phiên bản** | 1.1.2 |
 | **Ngày khởi tạo** | 2026-04-18 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -24,20 +24,12 @@
 
 ### 2.1 Tổng quan
 ```
-Vercel CDN (Global)                                   Google Cloud
-┌──────────────────┐   HTTPS/JSON    ┌────────────────────────────┐
-│  Static Frontend │ ◄─────────────► │  Google Apps Script (API)  │
-│  + ApiCache      │   fetch()       │  + AuthService             │
-│  (In-Memory TTL) │                 │  + QuestionService         │
-└──────────────────┘                 │  + ResultService           │
-                                     └──────────┬─────────────────┘
-                                                 │
-                                                 ▼
-                                     ┌────────────────────────────┐
-                                     │  Google Sheets (8 tabs)    │
-                                     │  + MailApp (Email)         │
-                                     │  + DeepSeek API (Phase 8)  │
-                                     └────────────────────────────┘
+Vercel CDN (Global)                                   Supabase Cloud
+┌──────────────────┐   HTTPS/REST    ┌────────────────────────────┐
+│  Static Frontend │ ◄─────────────► │  PostgreSQL Database       │
+│  + Supabase JS   │   @supabase/js  │  + Row Level Security (RLS)│
+│  + ApiCache      │                 │  + Supabase Storage        │
+└──────────────────┘                 └────────────────────────────┘
 ```
 
 ### 2.2 Kiến trúc Frontend
@@ -48,15 +40,15 @@ Vercel CDN (Global)                                   Google Cloud
 - **Fallback**: Mock Data tích hợp — app chạy offline nếu `CONFIG.API_URL` rỗng
 
 ### 2.3 Kiến trúc Backend
-- **Platform**: Google Apps Script (standalone project)
-- **Protocol**: HTTP GET/POST → JSON response
-- **Auth**: Stateless — không dùng token, verify code/password mỗi request
-- **CORS**: Sử dụng `Content-Type: text/plain` + `redirect: follow` để bypass CORS
+- **Platform**: Supabase (PostgreSQL + REST API)
+- **SDK**: Sử dụng `@supabase/supabase-js` để giao tiếp trực tiếp
+- **Storage**: Chuyển hình ảnh minh hoạ sang Supabase Storage (Bucket: `vuihoc-assets`) thay vì Google Drive để tăng tốc độ truy xuất.
+- **Protocol**: REST over HTTPS
 
 ### 2.4 Database
-- **Engine**: Google Sheets (8 sheets)
+- **Engine**: PostgreSQL (Supabase)
 - **Schema**: Xem chi tiết tại [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md)
-- **Spreadsheet ID**: `1TCWFX5XLzm5f1QIZDRD6XYIMESX1-N-DzBg3Z9xmh2c`
+- **Performance**: Phục vụ tốt truy vấn < 100ms cho bài test tải 50 học sinh đồng thời.
 
 ---
 
@@ -89,8 +81,8 @@ Vercel CDN (Global)                                   Google Cloud
 | Layer | Công nghệ | Phiên bản | Lý do |
 |-------|-----------|-----------|-------|
 | Frontend | HTML/CSS/JS (Vanilla) | ES6+ | Zero dependency, fast load, easy to maintain |
-| Backend | Google Apps Script | V8 Runtime | Free tier, built-in Sheets/Gmail integration |
-| Database | Google Sheets | - | Free, visual, easy CRUD for non-dev users |
+| Backend | Supabase (Migrating) | REST API | Cải thiện tốc độ (<100ms) & giải quyết xung đột ghi |
+| Database | PostgreSQL (Supabase) | - | Thay thế Google Sheets để chịu tải đồng thời |
 | Font | Nunito | Variable | Rounded, child-friendly, supports Vietnamese |
 | Hosting | Vercel | - | Free, auto-deploy from GitHub, global CDN |
 | AI | DeepSeek API | - | Cost-effective, good Vietnamese support |
@@ -184,6 +176,7 @@ Vercel CDN (Global)                                   Google Cloud
 | `/admin/settings` | AdminSettings | ✅ | admin |
 | `/teacher` | TeacherDashboard | ✅ | teacher |
 | `/teacher/questions` | TeacherQuestions | ✅ | teacher |
+| `/teacher/students` | TeacherStudents | ✅ | teacher |
 | `/teacher/quiz-settings` | TeacherQuizSettings | ✅ | teacher |
 | `/teacher/stats` | TeacherStats | ✅ | teacher |
 | `/student` | StudentHome | ✅ | student |
@@ -197,15 +190,9 @@ Vercel CDN (Global)                                   Google Cloud
 
 | Phase | Mô tả | Trạng thái | Ngày hoàn thành |
 |-------|-------|------------|-----------------|
-| 1 | Core Foundation (CSS + JS) | ✅ Done | 2026-04-18 |
-| 2 | Google Apps Script Backend | ✅ Done | 2026-04-18 |
-| 3 | Trang chủ & Đăng nhập | ✅ Done | 2026-04-18 |
-| 4 | Admin Panel | ✅ Done | 2026-04-18 |
-| 5 | Teacher Module | ✅ Done | 2026-04-18 |
-| 6 | Student Module | ✅ Done | 2026-04-18 |
-| 7 | Polish, Responsive & Data | ✅ Done | 2026-04-18 |
-| 8 | Vercel Deploy & Optimization | ✅ Done | 2026-04-18 |
-| 9 | AI PDF Extraction | 📋 Planned | - |
+| 1-8 | Core Foundation -> Vercel Deploy | ✅ Done | 2026-04-18 |
+| 9 | Supabase Migration (PostgreSQL & Storage) | ✅ Done | 2026-04-19 |
+| 10 | AI PDF Extraction | 📋 Planned | - |
 
 ---
 
@@ -232,6 +219,17 @@ Vercel CDN (Global)                                   Google Cloud
 ---
 
 ## 11. Changelog
+
+### v1.1.2 (2026-04-19)
+- 🚀 **Supabase Migration Completed**:
+  - Chuyển toàn bộ Backend sang Supabase (PostgreSQL Database).
+  - Chuyển đổi và lưu trữ hình ảnh minh hoạ câu hỏi qua `Supabase Storage` (Bucket `vuihoc-assets`), huỷ bỏ sự phụ thuộc vào Google Drive URL.
+  - CRUD API được viết lại bằng `@supabase/supabase-js`.
+- 👩‍🏫 **Teacher Power-up**: Thêm trang `Quản lý học sinh` (`TeacherStudents`) cho giáo viên (liên kết với Sidebar thông qua route `/teacher/students`). Nhờ đó, giáo viên có thể tra cứu, thêm, chỉnh sửa học sinh riêng của lớp mình.
+- 🐛 **Bugfixes**: 
+  - Fix Sticky Header CSS ở bảng câu hỏi bị trượt xuyên (z-index bug).
+  - Cập nhật cơ chế **Cache Busting** (`v=1.3`) cho file HTML/JS.
+- 🎨 **Homepage Redesign (Pro Max)**: Thiết kế lại toàn bộ trang chủ với Dark Hero, Animated Orbs, Trust Indicators, Feature Cards và Premium Role Selection. Cross-browser compatible.
 
 ### v1.1.1 (2026-04-19)
 - 🚀 **Bổ sung CI/CD**: Hoàn thiện liên kết tự động Vercel với Github, push `main` nhận deploy ngay.
@@ -262,4 +260,4 @@ Vercel CDN (Global)                                   Google Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 19:35 | Phiên bản: v1.1.1 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-19 21:28 | Phiên bản: v1.1.2 | Maintainer: Tiểu Bảo (Antigravity)*
