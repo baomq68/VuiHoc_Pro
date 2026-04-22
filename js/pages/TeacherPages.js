@@ -436,11 +436,14 @@ const TeacherQuestions = {
               <!-- Child Questions -->
               <div class="flex justify-between items-center mb-3">
                 <h4 style="margin:0; font-weight:700;">📝 Các câu hỏi con</h4>
-                <button type="button" class="btn btn-sm btn-outline" onclick="TeacherQuestions.addGroupChild()" style="border-color: var(--accent-purple); color: var(--accent-purple);">+ Thêm câu</button>
               </div>
               <div id="group-children-container">
                 <!-- Dynamic children injected here -->
               </div>
+              <button type="button" class="btn btn-outline w-full mt-3 flex items-center justify-center gap-2" onclick="TeacherQuestions.addGroupChild()" style="border-style: dashed; border-color: var(--accent-purple); color: var(--accent-purple);">
+                <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                Thêm câu hỏi con
+              </button>
 
               <div class="modal-footer mt-6">
                 <button type="button" class="btn btn-ghost" onclick="TeacherQuestions.closeGroupModal()">Hủy</button>
@@ -1071,6 +1074,21 @@ const TeacherQuestions = {
     document.getElementById('group-modal').style.display = 'none';
   },
 
+  addChildOption(btn) {
+    const container = btn.closest('.mb-3').querySelector('.child-options-container');
+    const idx = container.dataset.childIdx;
+    const div = document.createElement('div');
+    div.className = 'flex items-center gap-2 option-row animate-fade-in-up';
+    div.innerHTML = `
+      <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
+        <input type="radio" name="child_correct_${idx}" value="new" style="transform:scale(1.2); cursor:pointer; margin:0;">
+      </label>
+      <input type="text" class="form-input flex-1 child-option-text" placeholder="Đáp án mới" style="font-size: 0.9rem;">
+      <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.option-row').remove()" title="Xóa đáp án">✕</button>
+    `;
+    container.appendChild(div);
+  },
+
   addGroupChild() {
     this._groupChildCount++;
     const idx = this._groupChildCount;
@@ -1089,16 +1107,21 @@ const TeacherQuestions = {
       </div>
       <div class="mb-3">
         <label class="form-label" style="font-size: 0.8rem;">Đáp án (đánh dấu ✔ đáp án đúng)</label>
-        <div class="child-options-container flex flex-col gap-2">
+        <div class="child-options-container flex flex-col gap-2" data-child-idx="${idx}">
           ${['A','B','C','D'].map((letter, optIdx) => `
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 option-row">
               <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
                 <input type="radio" name="child_correct_${idx}" value="${optIdx}" ${optIdx === 0 ? 'checked' : ''} style="transform:scale(1.2); cursor:pointer; margin:0;">
               </label>
               <input type="text" class="form-input flex-1 child-option-text" placeholder="Đáp án ${letter}" style="font-size: 0.9rem;">
+              <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.option-row').remove()" title="Xóa đáp án">✕</button>
             </div>
           `).join('')}
         </div>
+        <button type="button" class="btn btn-ghost btn-sm mt-2 flex items-center gap-1 text-primary" onclick="TeacherQuestions.addChildOption(this)" style="font-weight: 600;">
+          <svg style="width:14px;height:14px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          Thêm đáp án
+        </button>
       </div>
       <div class="form-group" style="margin-bottom:0;">
         <input type="text" class="form-input child-explanation" placeholder="Giải thích đáp án (tùy chọn)" style="font-size: 0.85rem;">

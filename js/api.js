@@ -353,6 +353,8 @@ const Api = {
         case 'createQuestion': {
           const insertData = { ...payload };
           delete insertData.id;
+          if(insertData.options) { insertData.optionsJson = insertData.options; delete insertData.options; }
+          if(insertData.matchingPairs) { insertData.matchingPairsJson = insertData.matchingPairs; delete insertData.matchingPairs; }
           const { data, error } = await sb.from('questions').insert([insertData]).select();
           if (error) throw new Error(error.message);
           return data && data.length > 0 ? { success: true, id: data[0].id } : { success: true };
@@ -436,9 +438,12 @@ const Api = {
           
           // Insert children with parentId reference
           const childInserts = children.map((child, idx) => {
-            delete child.id;
+            const childData = { ...child };
+            delete childData.id;
+            if(childData.options) { childData.optionsJson = childData.options; delete childData.options; }
+            if(childData.matchingPairs) { childData.matchingPairsJson = childData.matchingPairs; delete childData.matchingPairs; }
             return {
-              ...child,
+              ...childData,
               parentId: parentId,
               subjectId: parent.subjectId,
               examPeriodId: parent.examPeriodId,
