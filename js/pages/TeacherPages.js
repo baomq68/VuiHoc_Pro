@@ -398,6 +398,7 @@ const TeacherQuestions = {
           </div>
           <div class="modal-body">
             <form id="group-form" onsubmit="event.preventDefault(); TeacherQuestions.saveQuestionGroup();">
+              <input type="hidden" id="group-id" value="">
               <!-- Group Header -->
               <div class="card bg-surface mb-4" style="border: 2px solid var(--accent-purple); border-radius: var(--radius-lg); padding: var(--space-5);">
                 <div class="flex items-center gap-2 mb-4">
@@ -575,9 +576,15 @@ const TeacherQuestions = {
               const isGroupParent = q.type === 'group_context';
               const isChild = !!q.parentId;
               const childCount = isGroupParent ? this.filteredQuestions.filter(c => c.parentId === q.id).length : 0;
+              const childClass = isChild ? `child-of-${q.parentId}` : '';
+              const rowStyle = isChild ? `background: var(--primary-bg); display: none;` : (isGroupParent ? `background: linear-gradient(135deg, hsla(260,60%,60%,0.06), hsla(260,60%,60%,0.02));` : '');
+              const expandBtn = isGroupParent ? `<button type="button" class="btn btn-ghost btn-sm" style="padding: 0; min-width: 24px; height: 24px; margin-right: 4px;" onclick="TeacherQuestions.toggleGroup('${q.id}', this)" title="Mở rộng/Thu gọn">➕</button>` : '';
               return `
-              <tr style="${isChild ? 'background: var(--primary-bg);' : ''} ${isGroupParent ? 'background: linear-gradient(135deg, hsla(260,60%,60%,0.06), hsla(260,60%,60%,0.02));' : ''}">
-                <td class="text-muted text-center" style="padding: var(--space-4);">${isChild ? '↳' : (i + 1)}</td>
+              <tr class="${childClass}" style="${rowStyle}">
+                <td class="text-muted text-center" style="padding: var(--space-4); white-space: nowrap;">
+                  ${expandBtn}
+                  ${isChild ? '↳' : (i + 1)}
+                </td>
                 <td style="padding: var(--space-4);">
                   <div class="font-semibold" style="color: var(--primary); font-size: var(--font-size-sm);">${Utils.escapeHTML(subjectName)}</div>
                   <div class="text-muted" style="font-size: 0.70rem;">${Utils.escapeHTML(periodName)}</div>
@@ -603,7 +610,7 @@ const TeacherQuestions = {
                 </td>
                 <td style="padding: var(--space-4);">
                   <div class="flex gap-2 justify-center">
-                    ${!isGroupParent ? `<button class="btn btn-ghost btn-sm" style="color: var(--info);" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>` : ''}
+                    ${isGroupParent ? `<button class="btn btn-ghost btn-sm" style="color: var(--info);" onclick="TeacherQuestions.editGroup('${q.id}')">✏️ Sửa</button>` : `<button class="btn btn-ghost btn-sm" style="color: var(--info);" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>`}
                     <button class="btn btn-ghost btn-sm" style="color: var(--danger);" title="Xóa" onclick="TeacherQuestions.deleteQuestion('${q.id}')">
                       <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
@@ -614,7 +621,18 @@ const TeacherQuestions = {
           </tbody>
         </table>
       </div>
+      </div>
     `;
+  },
+
+  toggleGroup(parentId, btn) {
+    const children = document.querySelectorAll(`.child-of-${parentId}`);
+    let isHidden = true;
+    if (children.length > 0) {
+      isHidden = children[0].style.display === 'none';
+      children.forEach(c => c.style.display = isHidden ? '' : 'none');
+    }
+    btn.textContent = isHidden ? '➖' : '➕';
   },
 
   renderOptionsUI(options) {
@@ -1075,6 +1093,7 @@ const TeacherQuestions = {
   showGroupModal() {
     this._groupChildCount = 0;
     document.getElementById('group-form')?.reset();
+    document.getElementById('group-id').value = '';
     
     this.clearMediaFile('group');
     this.switchMediaTab('link', 'group');
@@ -1088,12 +1107,49 @@ const TeacherQuestions = {
     const epSelect = document.getElementById('group-examPeriodId');
     if (sjSelect) sjSelect.innerHTML = this.subjects.map(s => `<option value="${s.id}">${Utils.escapeHTML(s.name)} (Khối ${s.gradeLevel})</option>`).join('');
     if (epSelect) epSelect.innerHTML = this.examPeriods.map(e => `<option value="${e.id}">${Utils.escapeHTML(e.name)} (Khối ${e.gradeLevel})</option>`).join('');
+    
     // Add 2 default children
     const container = document.getElementById('group-children-container');
     if (container) container.innerHTML = '';
     this.addGroupChild();
     this.addGroupChild();
+    
+    const header = document.querySelector('#group-modal .modal-header h3');
+    if (header) header.textContent = '📋 Tạo nhóm câu hỏi chùm';
+    
     document.getElementById('group-modal').style.display = 'flex';
+  },
+
+  editGroup(id) {
+    const parent = this.questions.find(q => q.id === id);
+    if (!parent) return;
+    
+    const children = this.questions.filter(q => q.parentId === id).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+    
+    this.showGroupModal();
+    document.getElementById('group-id').value = parent.id;
+    document.getElementById('group-subjectId').value = parent.subjectId || '';
+    document.getElementById('group-examPeriodId').value = parent.examPeriodId || '';
+    document.getElementById('group-difficulty').value = parent.difficulty || 'medium';
+    document.getElementById('group-context-text').value = parent.questionText || '';
+    
+    if (parent.mediaUrl) {
+      document.getElementById('group-mediaUrl').value = parent.mediaUrl;
+      const mediaPreview = document.getElementById('group-media-preview');
+      if (mediaPreview) mediaPreview.innerHTML = Utils.renderMediaPlayer(parent.mediaUrl, parent.mediaType);
+      this.switchMediaTab('link', 'group');
+    }
+    
+    const container = document.getElementById('group-children-container');
+    container.innerHTML = '';
+    this._groupChildCount = 0;
+    
+    children.forEach(child => {
+      this.addGroupChild(child);
+    });
+    
+    const header = document.querySelector('#group-modal .modal-header h3');
+    if (header) header.textContent = '✏️ Sửa nhóm câu hỏi chùm';
   },
 
   closeGroupModal() {
@@ -1115,34 +1171,51 @@ const TeacherQuestions = {
     container.appendChild(div);
   },
 
-  addGroupChild() {
+  addGroupChild(existingChild = null) {
     this._groupChildCount++;
     const idx = this._groupChildCount;
     const container = document.getElementById('group-children-container');
     if (!container) return;
     const div = document.createElement('div');
     div.className = 'card bg-surface mb-3 animate-fade-in-up group-child-card';
+    div.dataset.childId = existingChild ? existingChild.id : '';
     div.style.cssText = 'border: 1px solid var(--border-light); padding: var(--space-4); position: relative;';
+    
+    let optionsHtml = '';
+    if (existingChild && existingChild.optionsJson) {
+      optionsHtml = existingChild.optionsJson.map((opt, i) => `
+        <div class="flex items-center gap-2 option-row">
+          <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
+            <input type="radio" name="child_correct_${idx}" value="${i}" ${opt.isCorrect ? 'checked' : ''} style="transform:scale(1.2); cursor:pointer; margin:0;">
+          </label>
+          <input type="text" class="form-input flex-1 child-option-text" value="${Utils.escapeHTML(opt.text || '')}" placeholder="Đáp án mới" style="font-size: 0.9rem;" required>
+          <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.option-row').remove()" title="Xóa đáp án">✕</button>
+        </div>
+      `).join('');
+    } else {
+      optionsHtml = ['A','B','C','D'].map((letter, optIdx) => `
+        <div class="flex items-center gap-2 option-row">
+          <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
+            <input type="radio" name="child_correct_${idx}" value="${optIdx}" ${optIdx === 0 ? 'checked' : ''} style="transform:scale(1.2); cursor:pointer; margin:0;">
+          </label>
+          <input type="text" class="form-input flex-1 child-option-text" placeholder="Đáp án ${letter}" style="font-size: 0.9rem;">
+          <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.option-row').remove()" title="Xóa đáp án">✕</button>
+        </div>
+      `).join('');
+    }
+
     div.innerHTML = `
       <div class="flex justify-between items-center mb-3">
         <span class="badge" style="background: var(--primary-bg); color: var(--primary); font-weight: 800;">Câu ${idx}</span>
         <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.group-child-card').remove()" title="Xóa câu này">✕</button>
       </div>
       <div class="form-group">
-        <textarea class="form-input child-question-text" rows="2" required placeholder="Nội dung câu hỏi ${idx}..."></textarea>
+        <textarea class="form-input child-question-text" rows="2" required placeholder="Nội dung câu hỏi ${idx}...">${existingChild ? Utils.escapeHTML(existingChild.questionText) : ''}</textarea>
       </div>
       <div class="mb-3">
         <label class="form-label" style="font-size: 0.8rem;">Đáp án (đánh dấu ✔ đáp án đúng)</label>
         <div class="child-options-container flex flex-col gap-2" data-child-idx="${idx}">
-          ${['A','B','C','D'].map((letter, optIdx) => `
-            <div class="flex items-center gap-2 option-row">
-              <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
-                <input type="radio" name="child_correct_${idx}" value="${optIdx}" ${optIdx === 0 ? 'checked' : ''} style="transform:scale(1.2); cursor:pointer; margin:0;">
-              </label>
-              <input type="text" class="form-input flex-1 child-option-text" placeholder="Đáp án ${letter}" style="font-size: 0.9rem;">
-              <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.option-row').remove()" title="Xóa đáp án">✕</button>
-            </div>
-          `).join('')}
+          ${optionsHtml}
         </div>
         <button type="button" class="btn btn-ghost btn-sm mt-2 flex items-center gap-1 text-primary" onclick="TeacherQuestions.addChildOption(this)" style="font-weight: 600;">
           <svg style="width:14px;height:14px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
@@ -1150,7 +1223,7 @@ const TeacherQuestions = {
         </button>
       </div>
       <div class="form-group" style="margin-bottom:0;">
-        <input type="text" class="form-input child-explanation" placeholder="Giải thích đáp án (tùy chọn)" style="font-size: 0.85rem;">
+        <input type="text" class="form-input child-explanation" placeholder="Giải thích đáp án (tùy chọn)" style="font-size: 0.85rem;" value="${existingChild ? Utils.escapeHTML(existingChild.explanation || '') : ''}">
       </div>
     `;
     container.appendChild(div);
@@ -1177,14 +1250,16 @@ const TeacherQuestions = {
       });
       const validOptions = options.filter(o => o.text);
       if (validOptions.length < 2) { Toast.error('Mỗi câu hỏi con cần ít nhất 2 đáp án!', 'Lỗi'); return; }
-      children.push({
+      const childData = {
         type: 'multiple_choice',
         questionText: text,
         options: validOptions,
         difficulty: document.getElementById('group-difficulty').value,
         status: 'active',
         explanation: card.querySelector('.child-explanation')?.value?.trim() || '',
-      });
+      };
+      if (card.dataset.childId) childData.id = card.dataset.childId;
+      children.push(childData);
     }
 
     const parent = {
@@ -1205,10 +1280,16 @@ const TeacherQuestions = {
       else if (parsed.type === 'video' || parsed.type === 'iframe') parent.mediaType = 'video';
     }
 
+    const groupId = document.getElementById('group-id')?.value;
     btn.disabled = true;
     btn.textContent = 'Đang lưu...';
     try {
-      const res = await Api.post('createQuestionGroup', { parent, children });
+      let res;
+      if (groupId) {
+        res = await Api.post('updateQuestionGroup', { parentId: groupId, parent, children });
+      } else {
+        res = await Api.post('createQuestionGroup', { parent, children });
+      }
       
       const groupMediaFileInput = document.getElementById('group-media-file');
       if (groupMediaFileInput && groupMediaFileInput.files && groupMediaFileInput.files[0]) {
@@ -1225,7 +1306,7 @@ const TeacherQuestions = {
         });
       }
 
-      Toast.success(`Đã tạo nhóm ${children.length} câu hỏi thành công!`);
+      Toast.success(groupId ? 'Cập nhật nhóm câu hỏi thành công!' : `Đã tạo nhóm ${children.length} câu hỏi thành công!`);
       this.closeGroupModal();
       this.afterRender();
     } catch (e) {

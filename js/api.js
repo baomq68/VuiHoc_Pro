@@ -54,9 +54,9 @@ const ApiCache = {
   _invalidationMap: {
     createQuestion: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
     updateQuestion: ['getQuestions', 'getQuestionCountsByPeriod'],
-    deleteQuestion: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
-    bulkCreateQuestions: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
     createQuestionGroup: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    updateQuestionGroup: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    deleteQuestion: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
     uploadMedia: ['getQuestions'],
     createUser: ['getUsers', 'getAdminStats'],
     updateUser: ['getUsers'],
@@ -243,7 +243,7 @@ const Api = {
           }
 
           const finalSubject = subjectTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
-          const finalBody = bodyTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
+          const finalBody = bodyTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.email || '');
           
           console.log(`[EmailJS] Sending email to: ${payload.email}`);
           
@@ -370,6 +370,65 @@ const Api = {
           const { error } = await sb.from('questions').update(updateData).eq('id', qid);
           if (error) throw new Error(error.message);
           return { success: true };
+        }
+        case 'updateQuestionGroup': {
+          const { parentId, parent, children } = payload;
+          if (!parentId || !parent || !children || children.length === 0) throw new Error('Dữ liệu nhóm câu hỏi không hợp lệ.');
+          
+          // 1. Update parent
+          const { error: parentErr } = await sb.from('questions').update(parent).eq('id', parentId);
+          if (parentErr) throw new Error(parentErr.message);
+          
+          // 2. Handle children
+          const { data: existingChildren } = await sb.from('questions').select('id').eq('parentId', parentId);
+          const existingIds = existingChildren ? existingChildren.map(c => c.id) : [];
+          
+          const childrenToUpdate = [];
+          const childrenToInsert = [];
+          const newChildIds = [];
+          
+          children.forEach((child, idx) => {
+            const childData = { ...child };
+            if(childData.options) { childData.optionsJson = childData.options; delete childData.options; }
+            if(childData.matchingPairs) { childData.matchingPairsJson = childData.matchingPairs; delete childData.matchingPairs; }
+            
+            const record = {
+              ...childData,
+              parentId: parentId,
+              subjectId: parent.subjectId,
+              examPeriodId: parent.examPeriodId,
+              teacherId: parent.teacherId || null,
+              sortOrder: idx + 1
+            };
+            
+            if (record.id) {
+              newChildIds.push(record.id);
+              childrenToUpdate.push(record);
+            } else {
+              childrenToInsert.push(record);
+            }
+          });
+          
+          const idsToDelete = existingIds.filter(id => !newChildIds.includes(id));
+          
+          // Delete removed children
+          if (idsToDelete.length > 0) {
+            await sb.from('questions').delete().in('id', idsToDelete);
+          }
+          
+          // Update existing children
+          for (const c of childrenToUpdate) {
+            const cId = c.id;
+            delete c.id;
+            await sb.from('questions').update(c).eq('id', cId);
+          }
+          
+          // Insert new children
+          if (childrenToInsert.length > 0) {
+            await sb.from('questions').insert(childrenToInsert);
+          }
+          
+          return { success: true, parentId };
         }
         case 'deleteQuestion': {
           const { error } = await sb.from('questions').delete().eq('id', payload.id);
