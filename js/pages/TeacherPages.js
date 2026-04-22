@@ -332,22 +332,22 @@ const TeacherQuestions = {
                   <h4 style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Đa phương tiện (Audio / Video)</h4>
                   <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem;">Tùy chọn</span>
                 </div>
-                <div class="flex gap-2 mb-3" id="media-source-tabs">
-                  <button type="button" class="btn btn-sm btn-outline btn-pill media-tab active" data-tab="link" onclick="TeacherQuestions.switchMediaTab('link')" style="font-size: 0.8rem;">🔗 Dán link</button>
-                  <button type="button" class="btn btn-sm btn-outline btn-pill media-tab" data-tab="upload" onclick="TeacherQuestions.switchMediaTab('upload')" style="font-size: 0.8rem;">📂 Upload</button>
+                <div class="flex gap-2 mb-3" id="question-media-source-tabs">
+                  <button type="button" class="btn btn-sm btn-outline btn-pill media-tab active" data-tab="link" onclick="TeacherQuestions.switchMediaTab('link', 'question')" style="font-size: 0.8rem;">🔗 Dán link</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pill media-tab" data-tab="upload" onclick="TeacherQuestions.switchMediaTab('upload', 'question')" style="font-size: 0.8rem;">📂 Upload</button>
                 </div>
-                <div id="media-link-panel">
+                <div id="question-media-link-panel">
                   <input type="text" class="form-input" id="question-mediaUrl" placeholder="YouTube, Google Drive, OneDrive, hoặc link trực tiếp .mp3/.mp4">
                   <p class="text-muted" style="font-size: 0.7rem; margin-top: var(--space-1);">Hỗ trợ: YouTube • Google Drive • OneDrive • Link trực tiếp (.mp3, .mp4, .wav, .webm)</p>
                 </div>
-                <div id="media-upload-panel" style="display:none;">
-                  <input type="file" id="question-media-file" accept="audio/*,video/*" style="display:none" onchange="TeacherQuestions.onMediaFileSelected(this)">
+                <div id="question-media-upload-panel" style="display:none;">
+                  <input type="file" id="question-media-file" accept="audio/*,video/*" style="display:none" onchange="TeacherQuestions.onMediaFileSelected(this, 'question')">
                   <button type="button" class="btn btn-outline w-full" onclick="document.getElementById('question-media-file').click()" style="border-style: dashed; padding: var(--space-4);">
                     📁 Chọn file Audio (.mp3, .wav) hoặc Video (.mp4, .webm)
                   </button>
-                  <div id="media-file-info" style="display:none; margin-top: var(--space-2); font-size: 0.85rem;" class="flex items-center gap-2">
-                    <span id="media-file-name" class="font-semibold"></span>
-                    <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="TeacherQuestions.clearMediaFile()">✕</button>
+                  <div id="question-media-file-info" style="display:none; margin-top: var(--space-2); font-size: 0.85rem;" class="flex items-center gap-2">
+                    <span id="question-media-file-name" class="font-semibold"></span>
+                    <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="TeacherQuestions.clearMediaFile('question')">✕</button>
                   </div>
                 </div>
                 <div id="media-preview" style="margin-top: var(--space-3);"></div>
@@ -357,15 +357,15 @@ const TeacherQuestions = {
                 <div class="flex justify-between items-center mb-4">
                   <h4 id="options-title" style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Tùy chọn trả lời (Đánh dấu ✔ vào đáp án ĐÚNG)</h4>
                 </div>
-                <div id="options-container" class="grid-2 stagger-children" style="gap: var(--space-3);">
+                <div id="options-container" class="flex flex-col stagger-children" style="gap: var(--space-2);">
                   <!-- Dynamic options injected here -->
                 </div>
                 <button type="button" class="btn w-full mt-4 flex items-center justify-center gap-2 animate-fade-in-up" 
-                        style="background: transparent; border: 2px dashed var(--border); color: var(--text-secondary); transition: all 0.2s;"
-                        onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';"
-                        onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text-secondary)';"
+                        style="background: transparent; border: 1px dashed var(--border); color: var(--primary); transition: all 0.2s; font-weight: 600;"
+                        onmouseover="this.style.borderColor='var(--primary)';"
+                        onmouseout="this.style.borderColor='var(--border)';"
                         onclick="TeacherQuestions.addOption()" id="btn-add-option">
-                  <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                  <svg style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                   Thêm lựa chọn
                 </button>
               </div>
@@ -426,10 +426,31 @@ const TeacherQuestions = {
                   <label class="form-label">Nội dung đề bài chung *</label>
                   <textarea class="form-input" id="group-context-text" rows="4" required placeholder="VD: Biểu đồ cột kép biểu diễn sĩ số các lớp khối 6..."></textarea>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">🎵 Đa phương tiện (Audio/Video/Hình ảnh)</label>
-                  <input type="text" class="form-input" id="group-mediaUrl" placeholder="Link YouTube, Google Drive, OneDrive hoặc URL trực tiếp">
-                  <p class="text-muted" style="font-size: 0.7rem; margin-top: var(--space-1);">Để trống nếu không có media đi kèm</p>
+                <div class="card bg-surface mb-2" style="border: 1px solid var(--border-light); padding: var(--space-4);">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span style="font-size: 1.1rem;">🎵</span>
+                    <h4 style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Đa phương tiện (Audio / Video)</h4>
+                    <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem;">Tùy chọn</span>
+                  </div>
+                  <div class="flex gap-2 mb-3" id="group-media-source-tabs">
+                    <button type="button" class="btn btn-sm btn-outline btn-pill media-tab active" data-tab="link" onclick="TeacherQuestions.switchMediaTab('link', 'group')" style="font-size: 0.8rem;">🔗 Dán link</button>
+                    <button type="button" class="btn btn-sm btn-outline btn-pill media-tab" data-tab="upload" onclick="TeacherQuestions.switchMediaTab('upload', 'group')" style="font-size: 0.8rem;">📂 Upload</button>
+                  </div>
+                  <div id="group-media-link-panel">
+                    <input type="text" class="form-input" id="group-mediaUrl" placeholder="YouTube, Google Drive, OneDrive, hoặc link trực tiếp .mp3/.mp4">
+                    <p class="text-muted" style="font-size: 0.7rem; margin-top: var(--space-1);">Hỗ trợ: YouTube • Google Drive • OneDrive • Link trực tiếp (.mp3, .mp4, .wav, .webm)</p>
+                  </div>
+                  <div id="group-media-upload-panel" style="display:none;">
+                    <input type="file" id="group-media-file" accept="audio/*,video/*" style="display:none" onchange="TeacherQuestions.onMediaFileSelected(this, 'group')">
+                    <button type="button" class="btn btn-outline w-full" onclick="document.getElementById('group-media-file').click()" style="border-style: dashed; padding: var(--space-4);">
+                      📁 Chọn file Audio (.mp3, .wav) hoặc Video (.mp4, .webm)
+                    </button>
+                    <div id="group-media-file-info" style="display:none; margin-top: var(--space-2); font-size: 0.85rem;" class="flex items-center gap-2">
+                      <span id="group-media-file-name" class="font-semibold"></span>
+                      <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="TeacherQuestions.clearMediaFile('group')">✕</button>
+                    </div>
+                  </div>
+                  <div id="group-media-preview" style="margin-top: var(--space-3);"></div>
                 </div>
               </div>
 
@@ -598,17 +619,18 @@ const TeacherQuestions = {
 
   renderOptionsUI(options) {
     const container = document.getElementById('options-container');
-    container.innerHTML = options.map((opt, idx) => `
-      <div class="flex items-center gap-3 p-2 border rounded-xl option-row animate-fade-in-up" style="background: var(--surface); box-shadow: var(--shadow-sm); border-color: var(--border-light); transition: all 0.2s;">
-        <label class="flex items-center justify-center cursor-pointer" style="width: 32px; height: 32px; background: var(--surface-hover); border-radius: 50%;">
-          <input type="radio" name="isCorrect" value="${idx}" ${opt.isCorrect ? 'checked' : ''} style="transform: scale(1.3); cursor: pointer; margin: 0;">
+    container.innerHTML = options.map((opt, idx) => {
+      const letter = String.fromCharCode(65 + idx);
+      return `
+      <div class="flex items-center gap-2 option-row animate-fade-in-up">
+        <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
+          <input type="radio" name="isCorrect" value="${idx}" ${opt.isCorrect ? 'checked' : ''} style="transform: scale(1.2); cursor: pointer; margin: 0;">
         </label>
-        <input type="text" class="form-input flex-1 option-text border-0 bg-transparent px-2" style="box-shadow: none; font-size: var(--font-size-md);" value="${Utils.escapeHTML(opt.text || '')}" placeholder="Nhập đáp án ${idx + 1}" required>
-        <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px;" title="Xóa" onclick="this.parentElement.remove()">
-          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-        </button>
+        <input type="text" class="form-input flex-1 option-text" style="font-size: 0.9rem;" value="${Utils.escapeHTML(opt.text || '')}" placeholder="Đáp án ${letter}" required>
+        <button type="button" class="btn btn-ghost btn-sm text-danger" title="Xóa đáp án" onclick="this.closest('.option-row').remove()">✕</button>
       </div>
-    `).join('');
+      `;
+    }).join('');
   },
 
   renderTrueFalseUI(options) {
@@ -711,20 +733,15 @@ const TeacherQuestions = {
       container.appendChild(div);
     } else {
       const idx = container.querySelectorAll('.option-row').length;
+      const letter = String.fromCharCode(65 + idx);
       const div = document.createElement('div');
-      div.className = "flex items-center gap-3 p-2 border rounded-xl option-row animate-fade-in-up";
-      div.style.background = "var(--surface)";
-      div.style.boxShadow = "var(--shadow-sm)";
-      div.style.borderColor = "var(--border-light)";
-      div.style.transition = "all 0.2s";
+      div.className = "flex items-center gap-2 option-row animate-fade-in-up";
       div.innerHTML = `
-        <label class="flex items-center justify-center cursor-pointer" style="width: 32px; height: 32px; background: var(--surface-hover); border-radius: 50%;">
-          <input type="radio" name="isCorrect" value="${idx}" style="transform: scale(1.3); cursor: pointer; margin: 0;">
+        <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
+          <input type="radio" name="isCorrect" value="${idx}" style="transform: scale(1.2); cursor: pointer; margin: 0;">
         </label>
-        <input type="text" class="form-input flex-1 option-text border-0 bg-transparent px-2" style="box-shadow: none; font-size: var(--font-size-md);" placeholder="Nhập đáp án ${idx + 1}" required>
-        <button type="button" class="btn btn-ghost text-danger flex items-center justify-center rounded-full p-0" style="width: 32px; height: 32px;" title="Xóa" onclick="this.parentElement.remove()">
-          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-        </button>
+        <input type="text" class="form-input flex-1 option-text" style="font-size: 0.9rem;" placeholder="Đáp án ${letter}" required>
+        <button type="button" class="btn btn-ghost btn-sm text-danger" title="Xóa đáp án" onclick="this.closest('.option-row').remove()">✕</button>
       `;
       container.appendChild(div);
     }
@@ -778,7 +795,8 @@ const TeacherQuestions = {
     document.getElementById('question-form').reset();
     document.getElementById('question-image').value = '';
     this.clearImageFile();
-    this.clearMediaFile();
+    this.clearMediaFile('question');
+    this.switchMediaTab('link', 'question');
     const mediaUrlEl = document.getElementById('question-mediaUrl');
     if (mediaUrlEl) mediaUrlEl.value = '';
     const mediaPreview = document.getElementById('media-preview');
@@ -1027,27 +1045,27 @@ const TeacherQuestions = {
   },
 
   // --- Media Tab & Upload Handlers ---
-  switchMediaTab(tab) {
-    document.querySelectorAll('.media-tab').forEach(el => el.classList.remove('active'));
-    document.querySelector(`.media-tab[data-tab="${tab}"]`)?.classList.add('active');
-    document.getElementById('media-link-panel').style.display = tab === 'link' ? 'block' : 'none';
-    document.getElementById('media-upload-panel').style.display = tab === 'upload' ? 'block' : 'none';
+  switchMediaTab(tab, prefix = 'question') {
+    document.querySelectorAll(`#${prefix}-media-source-tabs .media-tab`).forEach(el => el.classList.remove('active'));
+    document.querySelector(`#${prefix}-media-source-tabs .media-tab[data-tab="${tab}"]`)?.classList.add('active');
+    document.getElementById(`${prefix}-media-link-panel`).style.display = tab === 'link' ? 'block' : 'none';
+    document.getElementById(`${prefix}-media-upload-panel`).style.display = tab === 'upload' ? 'block' : 'none';
   },
 
-  onMediaFileSelected(input) {
+  onMediaFileSelected(input, prefix = 'question') {
     if (input.files && input.files[0]) {
       const file = input.files[0];
-      document.getElementById('media-file-name').textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
-      document.getElementById('media-file-info').style.display = 'flex';
+      document.getElementById(`${prefix}-media-file-name`).textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
+      document.getElementById(`${prefix}-media-file-info`).style.display = 'flex';
       // Clear link input since user chose file upload
-      document.getElementById('question-mediaUrl').value = '';
+      document.getElementById(`${prefix}-mediaUrl`).value = '';
     }
   },
 
-  clearMediaFile() {
-    const input = document.getElementById('question-media-file');
+  clearMediaFile(prefix = 'question') {
+    const input = document.getElementById(`${prefix}-media-file`);
     if (input) input.value = '';
-    const info = document.getElementById('media-file-info');
+    const info = document.getElementById(`${prefix}-media-file-info`);
     if (info) info.style.display = 'none';
   },
 
@@ -1057,6 +1075,14 @@ const TeacherQuestions = {
   showGroupModal() {
     this._groupChildCount = 0;
     document.getElementById('group-form')?.reset();
+    
+    this.clearMediaFile('group');
+    this.switchMediaTab('link', 'group');
+    const groupMediaUrlEl = document.getElementById('group-mediaUrl');
+    if (groupMediaUrlEl) groupMediaUrlEl.value = '';
+    const groupMediaPreview = document.getElementById('group-media-preview');
+    if (groupMediaPreview) groupMediaPreview.innerHTML = '';
+
     // Populate dropdowns in group modal
     const sjSelect = document.getElementById('group-subjectId');
     const epSelect = document.getElementById('group-examPeriodId');
@@ -1182,7 +1208,23 @@ const TeacherQuestions = {
     btn.disabled = true;
     btn.textContent = 'Đang lưu...';
     try {
-      await Api.post('createQuestionGroup', { parent, children });
+      const res = await Api.post('createQuestionGroup', { parent, children });
+      
+      const groupMediaFileInput = document.getElementById('group-media-file');
+      if (groupMediaFileInput && groupMediaFileInput.files && groupMediaFileInput.files[0]) {
+        btn.textContent = 'Đang tải media...';
+        const file = groupMediaFileInput.files[0];
+        const base64 = await this.readFileAsBase64(file);
+        
+        await Api.post('uploadMedia', {
+          id: res.parentId,
+          filename: file.name,
+          mimeType: file.type,
+          base64: base64,
+          field: 'mediaUrl'
+        });
+      }
+
       Toast.success(`Đã tạo nhóm ${children.length} câu hỏi thành công!`);
       this.closeGroupModal();
       this.afterRender();

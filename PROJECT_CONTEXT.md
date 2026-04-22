@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh tiểu học & THCS |
-| **Phiên bản** | v1.2.2 |
+| **Phiên bản** | v1.2.3 |
 | **Ngày cập nhật** | 2026-04-22 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
@@ -212,6 +212,11 @@ Vercel CDN (Global)                                   Supabase Cloud
 ---
 
 ## 11. Changelog
+
+### v1.2.3 (2026-04-22)
+- 🎨 **Đồng bộ hóa UI/UX**: 
+  - Tích hợp tính năng Upload File/Dán Link Đa phương tiện từ Form Câu hỏi đơn sang Form Tạo nhóm câu hỏi.
+  - Cập nhật giao diện tuỳ chọn trả lời của Câu hỏi đơn (trắc nghiệm) sang dạng danh sách nhỏ gọn (compact) và linh hoạt thêm/xoá giống như tuỳ chọn của Câu hỏi nhóm.
 
 ### v1.2.2 (2026-04-22)
 - 🐛 **Sửa lỗi API**: Cập nhật logic đổi tên biến `options` sang `optionsJson` khi tạo câu hỏi và nhóm câu hỏi để tương thích với Supabase Schema.
