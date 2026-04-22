@@ -803,8 +803,15 @@ const AdminClasses = {
                 <div class="form-group">
                   <label class="form-label">Khối lớp *</label>
                   <select class="form-select" id="class-gradeLevel" required>
-                    <option value="Tiểu học">Khối Tiểu học</option>
-                    <option value="THCS">Khối THCS</option>
+                    <option value="1">Khối 1</option>
+                    <option value="2">Khối 2</option>
+                    <option value="3">Khối 3</option>
+                    <option value="4">Khối 4</option>
+                    <option value="5">Khối 5</option>
+                    <option value="6">Khối 6</option>
+                    <option value="7">Khối 7</option>
+                    <option value="8">Khối 8</option>
+                    <option value="9">Khối 9</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -890,7 +897,7 @@ const AdminClasses = {
     if (!c) return;
     document.getElementById('class-id').value = c.id;
     document.getElementById('class-name').value = c.name || '';
-    document.getElementById('class-gradeLevel').value = c.gradeLevel || 'Tiểu học';
+    document.getElementById('class-gradeLevel').value = c.gradeLevel || '1';
     document.getElementById('class-teacherId').value = c.teacherId || '';
     document.getElementById('class-status').value = c.status || 'active';
 
@@ -911,8 +918,8 @@ const AdminClasses = {
     const id = document.getElementById('class-id').value;
     const data = {
       name: document.getElementById('class-name').value,
-      gradeLevel: document.getElementById('class-gradeLevel').value,
-      teacherId: document.getElementById('class-teacherId').value,
+      gradeLevel: parseInt(document.getElementById('class-gradeLevel').value, 10),
+      teacherId: document.getElementById('class-teacherId').value || null,
       status: document.getElementById('class-status').value
     };
 
