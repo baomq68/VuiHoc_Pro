@@ -16,6 +16,16 @@ const Utils = {
   },
 
   /**
+   * Hash a string using SHA-256 (for secure password storage)
+   */
+  async hashPassword(password) {
+    const msgBuffer = new TextEncoder().encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  },
+
+  /**
    * Generate a UUID v4
    */
   uuid() {
@@ -275,6 +285,143 @@ const Utils = {
 
     container.appendChild(fragment);
     setTimeout(() => container.innerHTML = '', 4000);
+  },
+
+  /**
+   * Parse a media link from various providers and return structured info.
+   * Supports: Google Drive, YouTube, OneDrive, and direct URLs.
+   * @param {string} url - The URL to parse
+   * @returns {{ type: 'audio'|'video'|'image'|'iframe'|'unknown', src: string, provider: string, embedUrl: string|null }}
+   */
+  parseMediaLink(url) {
+    if (!url) return { type: 'unknown', src: '', provider: 'none', embedUrl: null };
+    const str = String(url).trim();
+
+    // --- YouTube ---
+    // Patterns: youtube.com/watch?v=ID, youtu.be/ID, youtube.com/embed/ID
+    const ytPatterns = [
+      /(?:youtube\.com\/watch\?.*v=)([\w-]{11})/,
+      /(?:youtu\.be\/)([\w-]{11})/,
+      /(?:youtube\.com\/embed\/)([\w-]{11})/,
+    ];
+    for (const pat of ytPatterns) {
+      const m = str.match(pat);
+      if (m) {
+        return {
+          type: 'iframe',
+          src: str,
+          provider: 'youtube',
+          embedUrl: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`,
+        };
+      }
+    }
+
+    // --- Google Drive ---
+    const driveIdMatch = str.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([-\w]{25,})/);
+    if (driveIdMatch) {
+      const fileId = driveIdMatch[1];
+      // Determine type from context clues in URL or default to video
+      const isAudio = /\.(mp3|wav|ogg|m4a)/i.test(str);
+      return {
+        type: isAudio ? 'audio' : 'video',
+        src: `https://drive.google.com/file/d/${fileId}/preview`,
+        provider: 'gdrive',
+        embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+      };
+    }
+
+    // --- OneDrive / SharePoint ---
+    const onedriveMatch = str.match(/onedrive\.live\.com|1drv\.ms|sharepoint\.com/);
+    if (onedriveMatch) {
+      // OneDrive embed: replace "redir" with "embed" or keep as iframe
+      const embedUrl = str.replace(/redir\?/, 'embed?');
+      const isAudio = /\.(mp3|wav|ogg|m4a)/i.test(str);
+      return {
+        type: isAudio ? 'audio' : 'iframe',
+        src: str,
+        provider: 'onedrive',
+        embedUrl: embedUrl,
+      };
+    }
+
+    // --- Direct file URL ---
+    if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(str)) {
+      return { type: 'audio', src: str, provider: 'direct', embedUrl: null };
+    }
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(str)) {
+      return { type: 'video', src: str, provider: 'direct', embedUrl: null };
+    }
+    if (/\.(jpg|jpeg|png|gif|webp|svg|bmp)(\?|$)/i.test(str)) {
+      return { type: 'image', src: str, provider: 'direct', embedUrl: null };
+    }
+
+    // Supabase Storage URLs (treat as direct)
+    if (str.includes('supabase.co/storage')) {
+      const isAudio = /\.(mp3|wav|ogg|m4a)/i.test(str);
+      const isVideo = /\.(mp4|webm|mov)/i.test(str);
+      return {
+        type: isAudio ? 'audio' : isVideo ? 'video' : 'image',
+        src: str,
+        provider: 'supabase',
+        embedUrl: null,
+      };
+    }
+
+    return { type: 'unknown', src: str, provider: 'unknown', embedUrl: null };
+  },
+
+  /**
+   * Render an HTML media player based on parseMediaLink output.
+   * Used in both Teacher preview and Student quiz.
+   * @param {string} url - Media URL
+   * @param {string} [mediaType] - Override type hint from DB ('audio','video','image','none')
+   * @returns {string} HTML string
+   */
+  renderMediaPlayer(url, mediaType) {
+    if (!url) return '';
+    const info = this.parseMediaLink(url);
+    const effectiveType = (mediaType && mediaType !== 'none') ? mediaType : info.type;
+
+    switch (effectiveType) {
+      case 'audio':
+        if (info.provider === 'gdrive' || info.provider === 'onedrive') {
+          return `<div class="media-player media-player--audio">
+            <iframe src="${info.embedUrl}" width="100%" height="80" frameborder="0" allow="autoplay" style="border-radius: var(--radius-lg); border: none;"></iframe>
+          </div>`;
+        }
+        return `<div class="media-player media-player--audio">
+          <audio controls preload="metadata" style="width: 100%; border-radius: var(--radius-lg);">
+            <source src="${Utils.escapeHTML(info.src)}" />
+            Trình duyệt không hỗ trợ phát audio.
+          </audio>
+        </div>`;
+
+      case 'video':
+        if (info.provider === 'gdrive') {
+          return `<div class="media-player media-player--video">
+            <iframe src="${info.embedUrl}" width="100%" height="360" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="border-radius: var(--radius-lg); border: none;"></iframe>
+          </div>`;
+        }
+        return `<div class="media-player media-player--video">
+          <video controls preload="metadata" style="width: 100%; max-height: 400px; border-radius: var(--radius-lg);">
+            <source src="${Utils.escapeHTML(info.src)}" />
+            Trình duyệt không hỗ trợ phát video.
+          </video>
+        </div>`;
+
+      case 'iframe':
+        return `<div class="media-player media-player--iframe">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg);">
+            <iframe src="${info.embedUrl}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>`;
+
+      case 'image':
+        return `<img src="${Utils.getDirectImageUrl(info.src)}" class="quiz-question-image" alt="Hình minh họa" style="border-radius: var(--radius-lg);" />`;
+
+      default:
+        return '';
+    }
   },
 
   /**

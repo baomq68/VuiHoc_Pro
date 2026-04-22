@@ -1,7 +1,7 @@
 # 🗄️ VuiHọc Pro — Database Schema
 
-> Google Sheets `VuiHoc_Pro_DB` — 8 sheets
-> Spreadsheet ID: `1TCWFX5XLzm5f1QIZDRD6XYIMESX1-N-DzBg3Z9xmh2c`
+> Hệ quản trị: **Supabase PostgreSQL**
+> Database gồm 8 bảng (tables) chính, có thiết lập Row Level Security (RLS)
 
 ---
 
@@ -106,7 +106,7 @@ Danh sách kỳ thi.
 
 ## 5. Questions ⭐
 
-Ngân hàng câu hỏi — bảng lớn nhất, hỗ trợ 3 loại câu hỏi.
+Ngân hàng câu hỏi — bảng lớn nhất, hỗ trợ 4 loại câu hỏi (bao gồm nhóm câu hỏi chùm).
 
 | Column | Type | Required | Description |
 |--------|------|----------|-------------|
@@ -114,9 +114,13 @@ Ngân hàng câu hỏi — bảng lớn nhất, hỗ trợ 3 loại câu hỏi.
 | `subjectId` | string (FK) | ✅ | Ref → Subjects.id |
 | `examPeriodId` | string (FK) | ✅ | Ref → ExamPeriods.id |
 | `teacherId` | string (FK) | ✅ | Giáo viên tạo câu hỏi |
-| `type` | enum | ✅ | `multiple_choice` / `fill_blank` / `matching` |
+| `type` | enum | ✅ | `multiple_choice` / `fill_blank` / `matching` / `group_context` |
 | `questionText` | string | ✅ | Nội dung câu hỏi |
 | `questionImage` | string | ❌ | URL hình ảnh (nếu có) |
+| `mediaUrl` | string | ❌ | URL đa phương tiện (audio/video) - Upload hoặc link ngoài (Drive, YouTube, OneDrive) |
+| `mediaType` | enum | ❌ | `none` / `image` / `audio` / `video` (mặc định: `none`) |
+| `parentId` | UUID (FK) | ❌ | Ref → Questions.id (self-referencing cho nhóm câu hỏi chùm) |
+| `sortOrder` | integer | ❌ | Thứ tự hiển thị trong nhóm (0 = cha, 1,2,3... = con) |
 | `optionsJson` | JSON string | ⚡ | Danh sách đáp án (MC + Fill) |
 | `correctAnswer` | string | ⚡ | Đáp án đúng (chỉ Fill Blank) |
 | `matchingPairsJson` | JSON string | ⚡ | Cặp nối (chỉ Matching) |
@@ -129,7 +133,7 @@ Ngân hàng câu hỏi — bảng lớn nhất, hỗ trợ 3 loại câu hỏi.
 | `createdAt` | ISO 8601 | ✅ | Ngày tạo |
 | `updatedAt` | ISO 8601 | ✅ | Ngày cập nhật |
 
-> ⚡ = Required tùy `type`
+> ⚡ = Required tùy `type`. Với `group_context`: chỉ cần `questionText` (đề bài chung), không cần options/answer.
 
 ### JSON Formats theo loại câu hỏi
 
@@ -208,7 +212,7 @@ Kết quả mỗi lần làm bài của học sinh.
 | `percentage` | number | ✅ | Phần trăm đúng |
 | `createdAt` | ISO 8601 | ✅ | Ngày tạo |
 
-> **Denormalization**: `studentName`, `subjectName` được lưu trùng để query nhanh hơn (Google Sheets không có JOIN).
+> **Denormalization**: `studentName`, `subjectName` được lưu trùng để tối ưu tốc độ truy vấn (di sản ưu việt từ thời Google Sheets, hiện vẫn giữ ở Postgres để tăng tốc UI).
 
 ---
 
@@ -230,4 +234,40 @@ Cài đặt hệ thống dạng key-value.
 
 ---
 
-*Tổng cộng: **8 sheets**, **~80 columns** | Cập nhật: 2026-04-18*
+## 9. Row Level Security (RLS) Policies
+
+VuiHọc Pro sử dụng RLS để kiểm soát quyền truy cập dữ liệu ở tầng database.
+
+### Tổng quan trạng thái RLS
+
+| Bảng | RLS | Ghi chú |
+|------|-----|---------|
+| `users` | ✅ **Enabled** | Policies cho `anon` — SELECT/INSERT/UPDATE/DELETE |
+| `app_settings` | ✅ **Enabled** | Policies cho `anon` — SELECT/INSERT/UPDATE |
+| `classes` | ❌ Disabled | Unrestricted |
+| `subjects` | ❌ Disabled | Unrestricted |
+| `questions` | ❌ Disabled | Unrestricted |
+| `exam_periods` | ❌ Disabled | Unrestricted |
+| `quiz_settings` | ❌ Disabled | Unrestricted |
+| `results` | ❌ Disabled | Unrestricted |
+
+### Policies chi tiết
+
+**Bảng `users`:**
+- `Allow public read access on users` — SELECT cho `anon`
+- `Allow public insert on users` — INSERT cho `anon`
+- `Allow public update on users` — UPDATE cho `anon`
+- `Allow public delete on users` — DELETE cho `anon`
+
+**Bảng `app_settings`:**
+- `Allow public read access on app_settings` — SELECT cho `anon`
+- `Allow public insert on app_settings` — INSERT cho `anon`
+- `Allow public update on app_settings` — UPDATE cho `anon`
+
+> **Lưu ý bảo mật**: Hiện tại app dùng `anon` key với policy `USING (true)`. Authentication được xử lý ở tầng application (6-char code login). Khi mở rộng quy mô, nên chuyển sang Supabase Auth + JWT-based policies.
+
+> **Migration file**: [`docs/migrations/002_rls_policies.sql`](migrations/002_rls_policies.sql)
+
+---
+
+*Tổng cộng: **8 bảng (Tables)**, **~80 columns** | Lần cuối cập nhật (Supabase Migration): 2026-04-22*

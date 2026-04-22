@@ -73,4 +73,65 @@
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 21:15 | Format tuân thủ `error-logging.md` rule*
+## [2026-04-22 16:05] — Lỗ hổng bảo mật lưu Mật khẩu Admin dưới dạng Plaintext
+
+- **Type**: Security
+- **Severity**: Critical
+- **File**: `js/api.js:154`, `js/utils.js:17`
+- **Root Cause**: Database và mã nguồn đang lưu trữ/so sánh mật khẩu quản trị nguyên bản (plaintext), tạo rủi ro cực lớn nếu lộ lọt dữ liệu hoặc mã nguồn.
+- **Error Message**: Gần như không có lỗi chức năng, nhưng vi phạm Rule `[security.md]` nghiêm trọng.
+- **Fix Applied**: 
+  - Bổ sung hàm băm mật khẩu `Utils.hashPassword()` sử dụng chuẩn mã hóa SHA-256 từ `crypto.subtle`.
+  - Nâng cấp `adminLogin` và `changeAdminPassword` để so sánh mã băm (hash). 
+  - Xây dựng luồng **Auto-migration (Chuyển đổi tự động)** cực nhạy: Khi Admin đăng nhập bằng mật khẩu cũ chưa mã hóa, hệ thống kiểm tra chuỗi có phải 64 ký tự hex hay không. Nếu không, nó sẽ so sánh dạng plaintext, đăng nhập thành công và **NGAY LẬP TỨC** mã hóa mật khẩu này đẩy thẳng lên Supabase, xóa sạch dấu vết plaintext. Xóa block API lọt lỗ hổng `changePassword` thừa thãi.
+- **Prevention**: Không bao giờ so sánh hoặc lưu plaintext password. Web Client có thể dùng `Web Crypto API` thay thế cho Bcrypt/Argon2 vốn chuyên trị ở phía Nodejs Backend.
+- **Status**: Fixed & Secured 🛡️
+
+---
+
+## [2026-04-22 15:58] — Stale Cache khi Reset Code người dùng
+
+- **Type**: Logic
+- **Severity**: Medium
+- **File**: `js/api.js:64`
+- **Root Cause**: Hàm `resetCode` thực hiện cập nhật CSDL thành công nhưng chưa được khai báo trong `_invalidationMap` của lớp `ApiCache`. Hậu quả là sau khi gọi `afterRender()` để load lại danh sách, ứng dụng vẫn hiển thị `getUsers` cache cũ thay vì nhận mã số mới.
+- **Error Message**: (Không có lỗi console) Nút được bấm, popup xác nhận thành công nhưng UI không cập nhật dữ liệu.
+- **Fix Applied**: Thêm cấu hình `resetCode: ['getUsers']` vào `_invalidationMap` để xóa cache sau khi reset.
+- **Prevention**: Mỗi khi viết API mới có tính chất "Write" (thêm, sửa, xóa), **tuyệt đối không quên** thêm định nghĩa xóa bộ đệm cho các API "Read" tương ứng trong `_invalidationMap`.
+- **Status**: Fixed ✅
+
+---
+
+## [2026-04-22 14:45] — RLS bật nhưng chưa có Policy → Data trống
+
+- **Type**: Integration
+- **Severity**: Critical
+- **File**: Supabase Dashboard → Tables `users`, `app_settings`
+- **Root Cause**: Bật Row Level Security (RLS) trên bảng `users` và `app_settings` nhưng **chưa tạo bất kỳ Policy nào**. Khi RLS enabled mà không có policy → Supabase chặn 100% truy cập từ `anon` key → frontend nhận mảng rỗng `[]` thay vì danh sách thực tế.
+- **Error Message**: Không có lỗi rõ ràng — API trả về `[]` (empty array), code chạy bình thường nhưng dữ liệu rỗng.
+- **Fix Applied**: Tạo migration `002_rls_policies.sql` với 7 policies cho phép `anon` truy cập SELECT/INSERT/UPDATE/DELETE trên 2 bảng.
+- **Prevention**: 
+  1. Khi bật RLS trên bất kỳ bảng nào, **PHẢI tạo policy** ngay lập tức.
+  2. Kiểm tra Supabase Dashboard — bảng nào có icon 🛡️ mà không có "UNRESTRICTED" = đang bị chặn.
+  3. Thêm phần RLS status vào `DATABASE_SCHEMA.md` để theo dõi.
+- **Status**: Fixed ✅
+
+---
+
+## [2026-04-22 14:07] — gradeLevel.includes() crash khi giá trị null
+
+- **Type**: Runtime (TypeError)
+- **Severity**: High
+- **File**: `js/pages/AdminPages.js:519`
+- **Root Cause**: Dòng `s.gradeLevel.includes('Khối')` gọi `.includes()` trực tiếp trên `gradeLevel` mà không kiểm tra null/undefined. Khi Supabase trả về `null` cho cột này → **TypeError** → crash toàn bộ `.map()` render → trang Môn học trắng.
+- **Error Message**:
+  ```
+  TypeError: Cannot read properties of null (reading 'includes')
+  ```
+- **Fix Applied**: Bọc bằng `String(s.gradeLevel || '').includes(...)` để defensive coding.
+- **Prevention**: **Luôn defensive coding** khi truy cập property từ dữ liệu database. Dùng `String(x || '')` hoặc optional chaining `x?.includes()` trước khi gọi method trên string.
+- **Status**: Fixed ✅
+
+---
+
+*Cập nhật lần cuối: 2026-04-22 14:55 | Format tuân thủ `error-logging.md` rule*

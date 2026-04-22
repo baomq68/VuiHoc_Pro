@@ -1,39 +1,21 @@
 # 📡 VuiHọc Pro — API Reference
 
-> Tất cả API calls đều gửi đến Google Apps Script Web App URL.
-> - **GET**: query params `?action=xxx&param=value`
-> - **POST**: body JSON `{ "action": "xxx", "param": "value" }`
+> Tính từ phiên bản trực tuyến hiện tại (v1.1+), toàn bộ logic backend đã chuyển hẳn sang **Supabase PostgreSQL**.
+> File này liệt kê các Interface / Hàm ảo được đóng gói trong SDK của file `js/api.js`. 
+> Cú pháp tương tác dưới đây là dạng Payload gửi cho hàm wrapper `api.<functionName>(...)`.
 
 ---
 
-## Base URL
+## Base Connector
 
-```
-https://script.google.com/macros/s/[DEPLOYMENT_ID]/exec
-```
-
-## Request Format
-
-### GET Request
-```
-GET /exec?action=getSubjects&gradeLevel=6
+Truy cập qua wrapper frontend:
+```javascript
+import api from './api.js';
+// Thực hiện gọi hàm trực tiếp từ SDK thay vì POST/GET URL. Ví dụ:
+// const res = await api.getSubjects(6);
 ```
 
-### POST Request
-```
-POST /exec
-Content-Type: text/plain
-
-{
-  "action": "createUser",
-  "name": "Nguyễn Văn A",
-  "email": "a@school.edu.vn",
-  "role": "student",
-  "classId": "C6A1"
-}
-```
-
-### Response Format
+## Response Type (Quy ước chung cho toàn bộ API SDK)
 ```json
 // Success
 { "data": { ... } }

@@ -13,7 +13,7 @@ const CONFIG = {
 
   // App Info
   APP_NAME: 'VuiHọc Pro',
-  APP_VERSION: '1.1.14',
+  APP_VERSION: '1.2.1',
   APP_ICON: '🎮',
 
   // DeepSeek API (for AI extraction)
@@ -31,6 +31,7 @@ const CONFIG = {
     MULTIPLE_CHOICE: 'multiple_choice',
     FILL_BLANK: 'fill_blank',
     MATCHING: 'matching',
+    GROUP_CONTEXT: 'group_context',
   },
 
   // Question Type Labels (Vietnamese)
@@ -38,6 +39,7 @@ const CONFIG = {
     multiple_choice: 'Trắc nghiệm',
     fill_blank: 'Ghép từ vào chỗ trống',
     matching: 'Nối đáp án',
+    group_context: 'Đề bài chùm (nhóm)',
   },
 
   // Difficulty Labels

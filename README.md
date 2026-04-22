@@ -16,9 +16,10 @@
 | 📱 **Responsive** | Chạy mượt trên PC, iPad, điện thoại |
 | 🔐 **Mã 6 ký tự** | Học sinh/Giáo viên đăng nhập bằng mã 6 ký tự dễ nhớ |
 | 🤖 **AI trích xuất** | Hỗ trợ DeepSeek API trích xuất đề cương PDF tự động |
-| 📧 **Email thông báo** | Gửi mã đăng nhập qua email khi tạo tài khoản thực tế qua SMTP |
+| 📧 **Email thông báo** | Gửi mã đăng nhập qua email khi tạo tài khoản thực tế tự động qua EmailJS API |
 | 🎨 **Candy Pop Design** | Giao diện tươi sáng, hoạt hình mượt mà, thân thiện với trẻ em |
 | 🙈 **Pro Max UX** | Micro-interactions sống động (như 🐒 che mắt khi gõ mật khẩu, hiệu ứng rung) |
+| 🎵 **Multimedia & Group** | Hỗ trợ câu hỏi chùm (Reading/Listening) với Audio/Video đa nguồn (YouTube, Drive) |
 
 ---
 
@@ -55,8 +56,11 @@ cd VuiHoc_Pro
 | Giáo viên | `Gv2025` | Cô Nguyễn Thị Lan |
 | Admin | `admin` / `admin@123` | Click 5 lần vào footer để mở |
 
-### 3. Kết nối Backend thật
+### 3. Kết nối Backend thật (Supabase)
 Xem hướng dẫn chi tiết tại [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md)
+
+### 4. Tài liệu Bổ trợ
+- 📖 [Hướng dẫn dành cho Giáo viên (Cách tạo Ngân hàng Câu hỏi & Đề bài chùm)](docs/GUIDE_TEACHER_QUESTIONS.md)
 
 ---
 
@@ -94,14 +98,7 @@ VuiHoc_Pro/
 │       ├── StudentResult.js  #   Score circle + Confetti + Review
 │       └── StudentStats.js   #   History table + Subject breakdown
 │
-├── gas/                      # Google Apps Script Backend
-│   ├── Code.gs               #   Main router + Utilities (25+ endpoints)
-│   ├── AuthService.gs        #   Login, admin auth, password change
-│   ├── UserService.gs        #   CRUD Users + Classes + Subjects + ExamPeriods
-│   ├── QuestionService.gs    #   CRUD Questions + Random + Bulk import
-│   ├── ResultService.gs      #   Results + Quiz Settings + Stats
-│   ├── EmailService.gs       #   Email notifications (MailApp)
-│   └── SeedData.gs           #   Initial data population script
+├── gas/                      # 🗑️ [DEPRECATED] Google Apps Script Backend (Đã huỷ kích hoạt)
 │
 ├── Data/                     # Tài liệu gốc
 │   └── Class_6/              #   PDF đề cương lớp 6
@@ -121,9 +118,9 @@ VuiHoc_Pro/
 | Tài liệu | Mô tả |
 |-----------|-------|
 | [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) | **SSOT** — Kiến trúc, quyết định thiết kế, trạng thái dự án |
-| [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md) | Hướng dẫn cài đặt Google Sheets + Apps Script + Deploy |
-| [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) | 25+ API endpoints với request/response mẫu |
-| [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) | Cấu trúc 8 sheets + Data dictionary |
+| [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md) | Hướng dẫn cài đặt Supabase Backend + Vercel Deploy |
+| [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) | Tài liệu mapping Supabase Functions (API wrappers) |
+| [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) | Cấu trúc 8 bảng PostgreSQL + RLS Policy |
 | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Design tokens, component catalog, responsive rules |
 
 ---
@@ -146,7 +143,7 @@ VuiHoc_Pro/
 | Phase | Mô tả | Trạng thái |
 |-------|-------|------------|
 | Phase 1 | Core Foundation (CSS + JS modules) | ✅ Hoàn thành |
-| Phase 2 | Google Apps Script Backend (7 files) | ✅ Hoàn thành |
+| Phase 2 | Backend Migration (Chuyển đổi hoàn toàn sang Supabase Postgres) | ✅ Hoàn thành |
 | Phase 3 | Trang chủ & Đăng nhập | ✅ Hoàn thành |
 | Phase 4 | Admin Panel (6 trang) | ✅ Hoàn thành |
 | Phase 5 | Teacher Module (4 trang) | ✅ Hoàn thành |
@@ -164,4 +161,4 @@ Private — Dự án cá nhân phục vụ giáo dục, không phân phối thư
 
 ---
 
-*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.1.2*
+*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.2.0*

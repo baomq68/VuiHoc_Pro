@@ -1,138 +1,56 @@
-# 🔧 VuiHọc Pro — Hướng dẫn Cài đặt
+# 🔧 VuiHọc Pro — Hướng dẫn Cài đặt (Supabase Edition)
 
-> Tài liệu này hướng dẫn chi tiết cách thiết lập toàn bộ hệ thống VuiHọc Pro từ đầu.
+> Việc cài đặt bây giờ hoàn toàn dựa trên quy trình Supabase (PostgreSQL Cloud) và Vercel (Hosting).
 
 ---
 
 ## Yêu cầu tiên quyết
 
-- Tài khoản Google (để dùng Google Sheets + Apps Script)
-- Trình duyệt Chrome/Edge (cho Apps Script Editor)
-- Git (tùy chọn, để deploy lên Vercel)
+- Node.js (phiên bản v18 trở lên)
+- Git bash / Command line tool
+- Tài khoản [Supabase](https://supabase.com/)
+- Tài khoản Vercel hoặc Github
 
 ---
 
-## Bước 1: Tạo Google Sheets Database
+## Bước 1: Khởi tạo Database Supabase
 
-1. Mở [Google Sheets](https://sheets.google.com) → **Bảng tính trống**
-2. Đặt tên: `VuiHoc_Pro_DB`
-3. Tạo **8 sheets** (tab) với tên chính xác sau:
+1. Đăng nhập Supabase và tạo một **Project mới**.
+2. Lấy thông tin Credentials:
+   - Đi tới **Project Settings** -> **API**.
+   - Lấy `Project URL` và khóa `anon` (public key).
 
-| # | Tên Sheet | Mô tả |
-|---|-----------|-------|
-| 1 | `Users` | Danh sách giáo viên & học sinh |
-| 2 | `Classes` | Danh sách lớp học |
-| 3 | `Subjects` | Danh sách môn học |
-| 4 | `ExamPeriods` | Danh sách kỳ thi |
-| 5 | `Questions` | Ngân hàng câu hỏi |
-| 6 | `QuizSettings` | Cài đặt bài ôn luyện |
-| 7 | `Results` | Kết quả làm bài |
-| 8 | `AppSettings` | Cài đặt hệ thống |
+## Bước 2: Thiết lập Schema (Tables & Policies)
 
-4. Copy **Spreadsheet ID** từ URL:
-   ```
-   https://docs.google.com/spreadsheets/d/[SPREADSHEET_ID]/edit
-   ```
+1. Sử dụng SQL Editor trên Supabase Dashboard.
+2. Thiết lập Schema tuân theo cấu trúc đã quy hoạch ở `DATABASE_SCHEMA.md` hoặc dùng Database Dump API (nếu có).
+3. Đảm bảo bạn đã kích hoạt [Row Level Security (RLS)](https://supabase.com/docs/guides/auth/row-level-security) để bảo vệ bảng Users, AppSettings, vì hiện tại Public Key được expose trên Client.
 
-> ⚠️ **Lưu ý**: Không cần tạo headers — script `seedDatabase` sẽ tự động tạo.
+## Bước 3: Tạo Bucket lưu trữ ảnh/audio (Storage)
 
----
+1. Trong menu Supabase Dashboard, mục **Storage**, bấm **Create a new Bucket**.
+2. Đặt tên Bucket là `vuihoc-assets`.
+3. Hãy **Make Public** bucket này để học sinh có thể thấy ảnh đề thi / audio mà không cần JWT Token.
+4. (Tuỳ chọn) Gán MIME type support giới hạn cho Image (`image/*`) & Audio (`audio/*`).
 
-## Bước 2: Tạo Google Apps Script Project
+## Bước 4: Cấu hình môi trường VuiHọc Pro (Frontend)
 
-1. Mở [Google Apps Script](https://script.google.com) → **Dự án mới**
-2. Đặt tên project: `VuiHoc_Pro_API`
-3. Tạo **7 file** trong project (bấm dấu `+` → Script):
-
-| File | Source |
-|------|--------|
-| `Code.gs` | Copy từ `gas/Code.gs` |
-| `AuthService.gs` | Copy từ `gas/AuthService.gs` |
-| `UserService.gs` | Copy từ `gas/UserService.gs` |
-| `QuestionService.gs` | Copy từ `gas/QuestionService.gs` |
-| `ResultService.gs` | Copy từ `gas/ResultService.gs` |
-| `EmailService.gs` | Copy từ `gas/EmailService.gs` |
-| `SeedData.gs` | Copy từ `gas/SeedData.gs` |
-
-4. Trong `Code.gs`, cập nhật **SPREADSHEET_ID**:
+1. Mở file `js/config.js` để cập nhật Constants:
    ```javascript
-   const SPREADSHEET_ID = 'paste_id_tu_buoc_1_vao_day';
+   const CONFIG = {
+     SUPABASE_URL: 'https://[ID].supabase.co',
+     SUPABASE_ANON_KEY: 'eyJ...',
+     // ...
+   };
    ```
 
----
+## Bước 5: Build và Deploy Frontend trên Vercel
 
-## Bước 3: Chạy Seed Data
-
-1. Trong Apps Script Editor, chọn hàm `seedDatabase` từ dropdown
-2. Bấm ▶️ **Chạy**
-3. Lần đầu tiên sẽ yêu cầu **cấp quyền** → cho phép tất cả
-4. Kiểm tra **Nhật ký thực thi** để xác nhận thành công
-5. Mở Google Sheets để xác nhận dữ liệu đã được tạo
-
-> ✅ Seed Data sẽ tạo: 7 môn học, 5 kỳ thi, 2 lớp, 5 users, 10 câu hỏi mẫu.
+1. Đẩy repo nội trang SPA này lên Github cá nhân của bạn.
+2. Đăng nhập Vercel -> Add New Project -> Import Repository.
+3. Root config giữ nguyên (không cần Framework, là HTML tĩnh).
+4. Khai báo **Environment Variables** (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) trên Vercel nếu bạn đã tách chúng khỏi `config.js` (Khuyên dùng để bảo mật cho bản Pro).
+5. Click **Deploy**.
 
 ---
-
-## Bước 4: Deploy Web App
-
-1. Trong Apps Script, bấm **Triển khai** → **Triển khai mới**
-2. Chọn loại: **Ứng dụng web**
-3. Cấu hình:
-   - **Thực thi bằng**: Tôi (your email)
-   - **Ai có quyền truy cập**: Bất kỳ ai
-4. Bấm **Triển khai**
-5. Copy **URL** (dạng `https://script.google.com/macros/s/.../exec`)
-
----
-
-## Bước 5: Cấu hình Frontend
-
-Mở `js/config.js`, cập nhật API_URL:
-```javascript
-const CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
-  // ...
-};
-```
-
----
-
-## Bước 6: Deploy lên Vercel (Tùy chọn)
-
-### 6.1 Qua GitHub
-1. Push code lên GitHub repository
-2. Mở [Vercel](https://vercel.com) → **New Project** → Import từ GitHub
-3. **Framework Preset**: Other
-4. **Root Directory**: `.` (mặc định)
-5. Bấm **Deploy**
-
-### 6.2 Qua Vercel CLI
-```bash
-npm i -g vercel
-cd VuiHoc_Pro
-vercel
-```
-
----
-
-## Lưu ý quan trọng
-
-### Re-deploy khi sửa Apps Script
-Mỗi khi sửa code trong Apps Script:
-1. Bấm **Triển khai** → **Quản lý triển khai**
-2. Bấm icon bút chì (✏️) → **Phiên bản mới**
-3. Bấm **Triển khai**
-
-> ⚠️ **URL không đổi** sau khi re-deploy. Không cần cập nhật `config.js`.
-
-### Giới hạn miễn phí
-| Service | Giới hạn |
-|---------|----------|
-| Google Apps Script | 6 phút/execution, 20K calls/ngày |
-| Google Sheets | ~10 triệu ô, ~10K rows hiệu quả |
-| MailApp | 100 email/ngày |
-| Vercel | 100 deployments/ngày, 100GB bandwidth/tháng |
-
----
-
-*Cập nhật lần cuối: 2026-04-18*
+*Cập nhật theo kiến trúc Supabase Migration - 2026-04-22*

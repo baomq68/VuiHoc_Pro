@@ -224,6 +224,7 @@ const TeacherQuestions = {
               </div>
               <div class="flex gap-3">
                 <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+                <button class="btn btn-outline btn-sm" onclick="TeacherQuestions.showGroupModal()" style="border-color: var(--accent-purple); color: var(--accent-purple);">📋 Tạo nhóm câu hỏi</button>
                 <button class="btn btn-primary btn-sm" onclick="TeacherQuestions.showCreateModal()">+ Tạo câu hỏi</button>
               </div>
             </div>
@@ -324,6 +325,34 @@ const TeacherQuestions = {
                 </div>
               </div>
 
+              <!-- Media (Audio/Video) Section -->
+              <div class="card bg-surface mb-4" style="border: 1px solid var(--border-light); padding: var(--space-4);">
+                <div class="flex items-center gap-2 mb-3">
+                  <span style="font-size: 1.1rem;">🎵</span>
+                  <h4 style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Đa phương tiện (Audio / Video)</h4>
+                  <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem;">Tùy chọn</span>
+                </div>
+                <div class="flex gap-2 mb-3" id="media-source-tabs">
+                  <button type="button" class="btn btn-sm btn-outline btn-pill media-tab active" data-tab="link" onclick="TeacherQuestions.switchMediaTab('link')" style="font-size: 0.8rem;">🔗 Dán link</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pill media-tab" data-tab="upload" onclick="TeacherQuestions.switchMediaTab('upload')" style="font-size: 0.8rem;">📂 Upload</button>
+                </div>
+                <div id="media-link-panel">
+                  <input type="text" class="form-input" id="question-mediaUrl" placeholder="YouTube, Google Drive, OneDrive, hoặc link trực tiếp .mp3/.mp4">
+                  <p class="text-muted" style="font-size: 0.7rem; margin-top: var(--space-1);">Hỗ trợ: YouTube • Google Drive • OneDrive • Link trực tiếp (.mp3, .mp4, .wav, .webm)</p>
+                </div>
+                <div id="media-upload-panel" style="display:none;">
+                  <input type="file" id="question-media-file" accept="audio/*,video/*" style="display:none" onchange="TeacherQuestions.onMediaFileSelected(this)">
+                  <button type="button" class="btn btn-outline w-full" onclick="document.getElementById('question-media-file').click()" style="border-style: dashed; padding: var(--space-4);">
+                    📁 Chọn file Audio (.mp3, .wav) hoặc Video (.mp4, .webm)
+                  </button>
+                  <div id="media-file-info" style="display:none; margin-top: var(--space-2); font-size: 0.85rem;" class="flex items-center gap-2">
+                    <span id="media-file-name" class="font-semibold"></span>
+                    <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="TeacherQuestions.clearMediaFile()">✕</button>
+                  </div>
+                </div>
+                <div id="media-preview" style="margin-top: var(--space-3);"></div>
+              </div>
+
               <div class="card bg-surface mb-4" style="border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); padding: var(--space-4);">
                 <div class="flex justify-between items-center mb-4">
                   <h4 id="options-title" style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Tùy chọn trả lời (Đánh dấu ✔ vào đáp án ĐÚNG)</h4>
@@ -354,6 +383,68 @@ const TeacherQuestions = {
               <div class="modal-footer mt-6">
                 <button type="button" class="btn btn-ghost" onclick="TeacherQuestions.closeModal()">Hủy</button>
                 <button type="submit" class="btn btn-primary" id="question-submit-btn">Lưu câu hỏi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group Question Modal -->
+      <div class="modal-overlay" id="group-modal" style="display: none;" onclick="TeacherQuestions.closeGroupModal()">
+        <div class="modal" style="max-width: 900px; width: 95%; max-height: 90vh; overflow-y: auto;" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3>📋 Tạo nhóm câu hỏi chùm</h3>
+            <button class="modal-close" onclick="TeacherQuestions.closeGroupModal()">✕</button>
+          </div>
+          <div class="modal-body">
+            <form id="group-form" onsubmit="event.preventDefault(); TeacherQuestions.saveQuestionGroup();">
+              <!-- Group Header -->
+              <div class="card bg-surface mb-4" style="border: 2px solid var(--accent-purple); border-radius: var(--radius-lg); padding: var(--space-5);">
+                <div class="flex items-center gap-2 mb-4">
+                  <div style="width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, var(--primary), var(--accent-purple)); display:flex; align-items:center; justify-content:center; color:white; font-size:0.9rem;">📋</div>
+                  <h4 style="margin:0; font-weight:700;">Đề bài chung (Context)</h4>
+                </div>
+                <div class="grid-3 mb-4">
+                  <div class="form-group">
+                    <label class="form-label">Môn học *</label>
+                    <select class="form-select" id="group-subjectId" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Kỳ thi *</label>
+                    <select class="form-select" id="group-examPeriodId" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Độ khó *</label>
+                    <select class="form-select" id="group-difficulty" required>
+                      <option value="easy">Dễ</option>
+                      <option value="medium">Trung bình</option>
+                      <option value="hard">Khó</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nội dung đề bài chung *</label>
+                  <textarea class="form-input" id="group-context-text" rows="4" required placeholder="VD: Biểu đồ cột kép biểu diễn sĩ số các lớp khối 6..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">🎵 Đa phương tiện (Audio/Video/Hình ảnh)</label>
+                  <input type="text" class="form-input" id="group-mediaUrl" placeholder="Link YouTube, Google Drive, OneDrive hoặc URL trực tiếp">
+                  <p class="text-muted" style="font-size: 0.7rem; margin-top: var(--space-1);">Để trống nếu không có media đi kèm</p>
+                </div>
+              </div>
+
+              <!-- Child Questions -->
+              <div class="flex justify-between items-center mb-3">
+                <h4 style="margin:0; font-weight:700;">📝 Các câu hỏi con</h4>
+                <button type="button" class="btn btn-sm btn-outline" onclick="TeacherQuestions.addGroupChild()" style="border-color: var(--accent-purple); color: var(--accent-purple);">+ Thêm câu</button>
+              </div>
+              <div id="group-children-container">
+                <!-- Dynamic children injected here -->
+              </div>
+
+              <div class="modal-footer mt-6">
+                <button type="button" class="btn btn-ghost" onclick="TeacherQuestions.closeGroupModal()">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="group-submit-btn" style="background: linear-gradient(135deg, var(--primary), var(--accent-purple));">💾 Lưu nhóm câu hỏi</button>
               </div>
             </form>
           </div>
@@ -455,20 +546,29 @@ const TeacherQuestions = {
             ${this.filteredQuestions.map((q, i) => {
               const subjectName = this.subjects.find(s => s.id === q.subjectId)?.name || q.subjectId;
               const periodName = this.examPeriods.find(ep => ep.id === q.examPeriodId)?.name || '';
+              // Determine media/group indicators
+              const mediaIcon = q.mediaType === 'audio' ? '🎵' : q.mediaType === 'video' ? '🎬' : (q.mediaUrl ? '🎵' : '');
+              const isGroupParent = q.type === 'group_context';
+              const isChild = !!q.parentId;
+              const childCount = isGroupParent ? this.filteredQuestions.filter(c => c.parentId === q.id).length : 0;
               return `
-              <tr>
-                <td class="text-muted text-center" style="padding: var(--space-4);">${i + 1}</td>
+              <tr style="${isChild ? 'background: var(--primary-bg);' : ''} ${isGroupParent ? 'background: linear-gradient(135deg, hsla(260,60%,60%,0.06), hsla(260,60%,60%,0.02));' : ''}">
+                <td class="text-muted text-center" style="padding: var(--space-4);">${isChild ? '↳' : (i + 1)}</td>
                 <td style="padding: var(--space-4);">
                   <div class="font-semibold" style="color: var(--primary); font-size: var(--font-size-sm);">${Utils.escapeHTML(subjectName)}</div>
                   <div class="text-muted" style="font-size: 0.70rem;">${Utils.escapeHTML(periodName)}</div>
                 </td>
                 <td style="padding: var(--space-4);">
                   <div style="font-weight: 600; color: var(--text-primary); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;" title="${Utils.escapeHTML(q.questionText)}">
-                    ${q.questionImage ? '<span title="Có hình ảnh minh hoạ" style="margin-right: 4px;">🖼️</span>' : ''}${Utils.escapeHTML(q.questionText)}
+                    ${isGroupParent ? '<span style="display:inline-flex; align-items:center; gap:3px; padding:1px 8px; background:linear-gradient(135deg, var(--primary), var(--accent-purple)); color:#fff; border-radius:10px; font-size:0.65rem; font-weight:700; margin-right:6px; vertical-align:middle;">📋 Nhóm (' + childCount + ' câu)</span>' : ''}
+                    ${isChild ? '<span style="color:var(--accent-purple); font-size:0.75rem; margin-right:4px;">↳</span>' : ''}
+                    ${q.questionImage ? '<span title="Có hình ảnh" style="margin-right: 4px;">🖼️</span>' : ''}
+                    ${mediaIcon ? '<span title="Có media" style="margin-right: 4px;">' + mediaIcon + '</span>' : ''}
+                    ${Utils.escapeHTML(q.questionText)}
                   </div>
                 </td>
                 <td style="padding: var(--space-4);">
-                  <span class="badge" style="background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border-light);">
+                  <span class="badge" style="background: ${isGroupParent ? 'linear-gradient(135deg, var(--primary), var(--accent-purple))' : 'var(--bg-main)'}; color: ${isGroupParent ? '#fff' : 'var(--text-secondary)'}; border: ${isGroupParent ? 'none' : '1px solid var(--border-light)'};">
                     ${CONFIG.QUESTION_TYPE_LABELS[q.type] || q.type}
                   </span>
                 </td>
@@ -479,7 +579,7 @@ const TeacherQuestions = {
                 </td>
                 <td style="padding: var(--space-4);">
                   <div class="flex gap-2 justify-center">
-                    <button class="btn btn-ghost btn-sm" style="color: var(--info);" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>
+                    ${!isGroupParent ? `<button class="btn btn-ghost btn-sm" style="color: var(--info);" onclick="TeacherQuestions.editQuestion('${q.id}')">✏️ Sửa</button>` : ''}
                     <button class="btn btn-ghost btn-sm" style="color: var(--danger);" title="Xóa" onclick="TeacherQuestions.deleteQuestion('${q.id}')">
                       <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
@@ -675,6 +775,11 @@ const TeacherQuestions = {
     document.getElementById('question-form').reset();
     document.getElementById('question-image').value = '';
     this.clearImageFile();
+    this.clearMediaFile();
+    const mediaUrlEl = document.getElementById('question-mediaUrl');
+    if (mediaUrlEl) mediaUrlEl.value = '';
+    const mediaPreview = document.getElementById('media-preview');
+    if (mediaPreview) mediaPreview.innerHTML = '';
     document.getElementById('question-modal-title').textContent = 'Tạo câu hỏi mới';
     this.onTypeChange(); // Initialize defaults for multiple choice
     document.getElementById('question-modal').style.display = 'flex';
@@ -692,11 +797,21 @@ const TeacherQuestions = {
     document.getElementById('question-text').value = q.questionText || '';
     document.getElementById('question-image').value = q.questionImage || '';
     this.clearImageFile();
+    this.clearMediaFile();
     
     // Show preview if image URL exists
     if (q.questionImage) {
       document.getElementById('image-preview').src = Utils.getDirectImageUrl(q.questionImage);
       document.getElementById('image-preview-container').style.display = 'block';
+    }
+
+    // Populate media URL
+    const mediaUrlEl = document.getElementById('question-mediaUrl');
+    if (mediaUrlEl) mediaUrlEl.value = q.mediaUrl || '';
+    // Show media preview if exists
+    const mediaPreview = document.getElementById('media-preview');
+    if (mediaPreview && q.mediaUrl) {
+      mediaPreview.innerHTML = Utils.renderMediaPlayer(q.mediaUrl, q.mediaType);
     }
 
     document.getElementById('question-explanation').value = q.explanation || '';
@@ -786,6 +901,9 @@ const TeacherQuestions = {
       if (matchingPairs.length < 2) return Toast.error('Vui lòng tạo ít nhất 2 cặp ghép nối!', 'Lỗi');
     }
 
+    // Media URL from link field
+    const mediaUrl = document.getElementById('question-mediaUrl')?.value?.trim() || '';
+
     const data = {
       subjectId: document.getElementById('question-subjectId').value,
       examPeriodId: document.getElementById('question-examPeriodId').value,
@@ -795,12 +913,20 @@ const TeacherQuestions = {
       status: document.getElementById('question-status').value,
       questionText: document.getElementById('question-text').value.trim(),
       questionImage: document.getElementById('question-image').value.trim(),
+      mediaUrl: mediaUrl,
       explanation: document.getElementById('question-explanation').value.trim(),
       hint: document.getElementById('question-hint').value.trim(),
       options: opts,
       matchingPairs: matchingPairs,
       correctAnswer: correctAnswer
     };
+
+    // Auto-detect mediaType from URL
+    if (mediaUrl) {
+      const parsed = Utils.parseMediaLink(mediaUrl);
+      if (parsed.type === 'audio') data.mediaType = 'audio';
+      else if (parsed.type === 'video' || parsed.type === 'iframe') data.mediaType = 'video';
+    }
 
     const btn = document.getElementById('question-submit-btn');
     btn.disabled = true;
@@ -822,11 +948,28 @@ const TeacherQuestions = {
         const file = imageFileInput.files[0];
         const base64 = await this.readFileAsBase64(file);
         
-        await Api.post('uploadQuestionImage', {
+        await Api.post('uploadMedia', {
           id: data.id,
           filename: file.name,
           mimeType: file.type,
-          base64: base64
+          base64: base64,
+          field: 'questionImage'
+        });
+      }
+
+      // Handle media file upload if selected
+      const mediaFileInput = document.getElementById('question-media-file');
+      if (mediaFileInput && mediaFileInput.files && mediaFileInput.files[0]) {
+        btn.textContent = 'Đang tải media...';
+        const file = mediaFileInput.files[0];
+        const base64 = await this.readFileAsBase64(file);
+        
+        await Api.post('uploadMedia', {
+          id: data.id,
+          filename: file.name,
+          mimeType: file.type,
+          base64: base64,
+          field: 'mediaUrl'
         });
       }
 
@@ -878,6 +1021,154 @@ const TeacherQuestions = {
     if (input) input.value = '';
     const container = document.getElementById('image-preview-container');
     if (container) container.style.display = 'none';
+  },
+
+  // --- Media Tab & Upload Handlers ---
+  switchMediaTab(tab) {
+    document.querySelectorAll('.media-tab').forEach(el => el.classList.remove('active'));
+    document.querySelector(`.media-tab[data-tab="${tab}"]`)?.classList.add('active');
+    document.getElementById('media-link-panel').style.display = tab === 'link' ? 'block' : 'none';
+    document.getElementById('media-upload-panel').style.display = tab === 'upload' ? 'block' : 'none';
+  },
+
+  onMediaFileSelected(input) {
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      document.getElementById('media-file-name').textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
+      document.getElementById('media-file-info').style.display = 'flex';
+      // Clear link input since user chose file upload
+      document.getElementById('question-mediaUrl').value = '';
+    }
+  },
+
+  clearMediaFile() {
+    const input = document.getElementById('question-media-file');
+    if (input) input.value = '';
+    const info = document.getElementById('media-file-info');
+    if (info) info.style.display = 'none';
+  },
+
+  // --- Group Question Modal ---
+  _groupChildCount: 0,
+
+  showGroupModal() {
+    this._groupChildCount = 0;
+    document.getElementById('group-form')?.reset();
+    // Populate dropdowns in group modal
+    const sjSelect = document.getElementById('group-subjectId');
+    const epSelect = document.getElementById('group-examPeriodId');
+    if (sjSelect) sjSelect.innerHTML = this.subjects.map(s => `<option value="${s.id}">${Utils.escapeHTML(s.name)} (Khối ${s.gradeLevel})</option>`).join('');
+    if (epSelect) epSelect.innerHTML = this.examPeriods.map(e => `<option value="${e.id}">${Utils.escapeHTML(e.name)} (Khối ${e.gradeLevel})</option>`).join('');
+    // Add 2 default children
+    const container = document.getElementById('group-children-container');
+    if (container) container.innerHTML = '';
+    this.addGroupChild();
+    this.addGroupChild();
+    document.getElementById('group-modal').style.display = 'flex';
+  },
+
+  closeGroupModal() {
+    document.getElementById('group-modal').style.display = 'none';
+  },
+
+  addGroupChild() {
+    this._groupChildCount++;
+    const idx = this._groupChildCount;
+    const container = document.getElementById('group-children-container');
+    if (!container) return;
+    const div = document.createElement('div');
+    div.className = 'card bg-surface mb-3 animate-fade-in-up group-child-card';
+    div.style.cssText = 'border: 1px solid var(--border-light); padding: var(--space-4); position: relative;';
+    div.innerHTML = `
+      <div class="flex justify-between items-center mb-3">
+        <span class="badge" style="background: var(--primary-bg); color: var(--primary); font-weight: 800;">Câu ${idx}</span>
+        <button type="button" class="btn btn-ghost btn-sm text-danger" onclick="this.closest('.group-child-card').remove()" title="Xóa câu này">✕</button>
+      </div>
+      <div class="form-group">
+        <textarea class="form-input child-question-text" rows="2" required placeholder="Nội dung câu hỏi ${idx}..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" style="font-size: 0.8rem;">Đáp án (đánh dấu ✔ đáp án đúng)</label>
+        <div class="child-options-container flex flex-col gap-2">
+          ${['A','B','C','D'].map((letter, optIdx) => `
+            <div class="flex items-center gap-2">
+              <label style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:var(--surface-hover); border-radius:50%; cursor:pointer;">
+                <input type="radio" name="child_correct_${idx}" value="${optIdx}" ${optIdx === 0 ? 'checked' : ''} style="transform:scale(1.2); cursor:pointer; margin:0;">
+              </label>
+              <input type="text" class="form-input flex-1 child-option-text" placeholder="Đáp án ${letter}" style="font-size: 0.9rem;">
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <input type="text" class="form-input child-explanation" placeholder="Giải thích đáp án (tùy chọn)" style="font-size: 0.85rem;">
+      </div>
+    `;
+    container.appendChild(div);
+  },
+
+  async saveQuestionGroup() {
+    const btn = document.getElementById('group-submit-btn');
+    const contextText = document.getElementById('group-context-text')?.value?.trim();
+    if (!contextText) return Toast.error('Vui lòng nhập nội dung đề bài chung!', 'Lỗi');
+
+    const childCards = document.querySelectorAll('#group-children-container .group-child-card');
+    if (childCards.length === 0) return Toast.error('Vui lòng thêm ít nhất 1 câu hỏi con!', 'Lỗi');
+
+    // Build children array
+    const children = [];
+    for (const card of childCards) {
+      const text = card.querySelector('.child-question-text')?.value?.trim();
+      if (!text) { Toast.error('Mỗi câu hỏi con phải có nội dung!', 'Lỗi'); return; }
+      const optionInputs = card.querySelectorAll('.child-option-text');
+      const correctRadios = card.querySelectorAll('input[type="radio"]');
+      const options = [];
+      optionInputs.forEach((inp, idx) => {
+        options.push({ text: inp.value.trim(), isCorrect: correctRadios[idx]?.checked || false });
+      });
+      const validOptions = options.filter(o => o.text);
+      if (validOptions.length < 2) { Toast.error('Mỗi câu hỏi con cần ít nhất 2 đáp án!', 'Lỗi'); return; }
+      children.push({
+        type: 'multiple_choice',
+        questionText: text,
+        options: validOptions,
+        difficulty: document.getElementById('group-difficulty').value,
+        status: 'active',
+        explanation: card.querySelector('.child-explanation')?.value?.trim() || '',
+      });
+    }
+
+    const parent = {
+      subjectId: document.getElementById('group-subjectId').value,
+      examPeriodId: document.getElementById('group-examPeriodId').value,
+      teacherId: Auth.getCurrentUser()?.id || '',
+      type: 'group_context',
+      questionText: contextText,
+      mediaUrl: document.getElementById('group-mediaUrl')?.value?.trim() || '',
+      difficulty: document.getElementById('group-difficulty').value,
+      status: 'active',
+    };
+
+    // Auto-detect mediaType
+    if (parent.mediaUrl) {
+      const parsed = Utils.parseMediaLink(parent.mediaUrl);
+      if (parsed.type === 'audio') parent.mediaType = 'audio';
+      else if (parsed.type === 'video' || parsed.type === 'iframe') parent.mediaType = 'video';
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+    try {
+      await Api.post('createQuestionGroup', { parent, children });
+      Toast.success(`Đã tạo nhóm ${children.length} câu hỏi thành công!`);
+      this.closeGroupModal();
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi tạo nhóm');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '💾 Lưu nhóm câu hỏi';
+    }
   },
 
   readFileAsBase64(file) {

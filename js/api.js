@@ -56,9 +56,12 @@ const ApiCache = {
     updateQuestion: ['getQuestions', 'getQuestionCountsByPeriod'],
     deleteQuestion: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
     bulkCreateQuestions: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    createQuestionGroup: ['getQuestions', 'getQuestionCountsByPeriod', 'getTeacherStats', 'getAdminStats'],
+    uploadMedia: ['getQuestions'],
     createUser: ['getUsers', 'getAdminStats'],
     updateUser: ['getUsers'],
     deleteUser: ['getUsers', 'getAdminStats'],
+    resetCode: ['getUsers'],
     createSubject: ['getSubjects', 'getAdminStats'],
     updateSubject: ['getSubjects'],
     createClass: ['getClasses'],
@@ -155,7 +158,25 @@ const Api = {
              const setting = data.find(d => d.key === 'admin_password');
              if (setting) adminPass = setting.value;
           }
-          if (payload.username === CONFIG.DEFAULT_ADMIN.username && payload.password === adminPass) {
+          
+          let isValid = false;
+          // Check if adminPass is already hashed (SHA256 is 64 hex characters)
+          const isHashed = /^[0-9a-f]{64}$/i.test(adminPass);
+          
+          if (isHashed) {
+            const inputHash = await Utils.hashPassword(payload.password);
+            isValid = (inputHash === adminPass);
+          } else {
+            // Support legacy plain text migration
+            isValid = (payload.password === adminPass);
+            // Auto-migrate to secure hash seamlessly
+            if (isValid) {
+               const newHash = await Utils.hashPassword(payload.password);
+               await sb.from('app_settings').upsert({ key: 'admin_password', value: newHash }, { onConflict: 'key' });
+            }
+          }
+
+          if (payload.username === CONFIG.DEFAULT_ADMIN.username && isValid) {
              return { id: 'admin-001', name: 'Quản trị viên', role: 'admin', email: 'admin' };
           }
           throw new Error('Tài khoản hoặc mật khẩu không đúng!');
@@ -166,9 +187,20 @@ const Api = {
           let currentRealPass = 'admin@123';
           if (data && data.length > 0) currentRealPass = data[0].value;
           
-          if (payload.currentPassword !== currentRealPass) throw new Error('Mật khẩu hiện tại không đúng!');
+          const isHashed = /^[0-9a-f]{64}$/i.test(currentRealPass);
+          let isCurrentValid = false;
           
-          const { error: updateErr } = await sb.from('app_settings').upsert({ key: 'admin_password', value: payload.newPassword }, { onConflict: 'key' });
+          if (isHashed) {
+            const inputHash = await Utils.hashPassword(payload.currentPassword);
+            isCurrentValid = (inputHash === currentRealPass);
+          } else {
+            isCurrentValid = (payload.currentPassword === currentRealPass);
+          }
+          
+          if (!isCurrentValid) throw new Error('Mật khẩu hiện tại không đúng!');
+          
+          const newHash = await Utils.hashPassword(payload.newPassword);
+          const { error: updateErr } = await sb.from('app_settings').upsert({ key: 'admin_password', value: newHash }, { onConflict: 'key' });
           if(updateErr) throw new Error(updateErr.message);
           return { success: true };
         }
@@ -205,40 +237,45 @@ const Api = {
           }
           if (!subjectTemplate || !bodyTemplate) return { success: false, reason: 'Chưa cấu hình mẫu email' };
           
-          if (!settings.smtp_email || !settings.smtp_password) {
-            console.error('Chưa cấu hình tài khoản Email SMTP');
-            return { success: false, reason: 'Chưa cấu hình cài đặt SMTP Gmail' };
+          if (!settings.emailjs_service_id || !settings.emailjs_template_id || !settings.emailjs_public_key) {
+            console.warn('Chưa cấu hình tài khoản EmailJS');
+            return { success: false, reason: 'Chưa cấu hình cài đặt EmailJS' };
           }
 
           const finalSubject = subjectTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
           const finalBody = bodyTemplate.replace(/\{name\}/g, payload.name || '').replace(/\{code\}/g, payload.code || '').replace(/\{email\}/g, payload.email || '');
           
-          console.log(`[SMTP] Sending email to: ${payload.email}`);
+          console.log(`[EmailJS] Sending email to: ${payload.email}`);
           
-          if (window.Email) {
-            try {
-              const res = await window.Email.send({
-                Host: "smtp.gmail.com",
-                Username: settings.smtp_email,
-                Password: settings.smtp_password,
-                To: payload.email,
-                From: `${settings.smtp_from_name || 'VuiHọc Pro'} <${settings.smtp_email}>`,
-                Subject: finalSubject,
-                Body: finalBody.replace(/\n/g, '<br>') // Convert to HTML line breaks
-              });
-              
-              if (res === "OK") {
-                 return { success: true, message: 'Đã gửi email thành công' };
-              } else {
-                 console.error("[SMTP Error]", res);
-                 return { success: false, reason: res };
+          try {
+            const dataToPost = {
+              service_id: settings.emailjs_service_id,
+              template_id: settings.emailjs_template_id,
+              user_id: settings.emailjs_public_key,
+              template_params: {
+                to_email: payload.email,
+                to_name: payload.name || 'Thành viên',
+                subject: finalSubject,
+                html_body: finalBody.replace(/\n/g, '<br>')
               }
-            } catch(e) {
-               console.error("[SMTP Exception]", e);
-               return { success: false, reason: e.message };
+            };
+            
+            const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(dataToPost)
+            });
+            
+            if (response.ok) {
+               return { success: true, message: 'Đã gửi email qua EmailJS thành công' };
+            } else {
+               const errText = await response.text();
+               console.error("[EmailJS Error]", errText);
+               return { success: false, reason: errText };
             }
-          } else {
-             return { success: false, reason: 'Thư viện SmtpJS không khả dụng' };
+          } catch(e) {
+             console.error("[EmailJS Exception]", e);
+             return { success: false, reason: e.message };
           }
         }
         case 'getUsers': {
@@ -289,6 +326,7 @@ const Api = {
           let q = sb.from('questions').select('*').eq('status', 'active');
           if (payload.subjectId) q = q.eq('subjectId', payload.subjectId);
           if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
+          q = q.order('sortOrder', { ascending: true }).order('createdAt', { ascending: true });
           const { data, error } = await q;
           if (error) throw new Error(error.message);
           return (data || []).map(r => this._mapQuestion(r));
@@ -336,9 +374,14 @@ const Api = {
           if (error) throw new Error(error.message);
           return { success: true };
         }
-        case 'uploadQuestionImage': {
-          const { id, filename, mimeType, base64 } = payload;
+        case 'uploadQuestionImage':
+        case 'uploadMedia': {
+          const { id, filename, mimeType, base64, field } = payload;
           if(!base64) throw new Error("File rỗng");
+          
+          // Validate file type
+          const allowedMimes = ['image/jpeg','image/png','image/gif','image/webp','audio/mpeg','audio/wav','audio/ogg','video/mp4','video/webm'];
+          if (!allowedMimes.includes(mimeType)) throw new Error(`Định dạng file không được hỗ trợ: ${mimeType}`);
           
           // Chuyển Data URI base64 string sang Blob để Upload Supabase Storage
           const base64Data = base64.includes(',') ? base64.split(',')[1] : base64;
@@ -350,10 +393,13 @@ const Api = {
           const byteArray = new Uint8Array(byteNumbers);
           const blob = new Blob([byteArray], {type: mimeType});
 
-          const fileExt = filename.split('.').pop() || 'jpg';
-          const pathName = `questions/${Date.now()}_${id}.${fileExt}`;
+          // Determine subfolder by media type
+          const isAudio = mimeType.startsWith('audio/');
+          const isVideo = mimeType.startsWith('video/');
+          const subfolder = isAudio ? 'audio' : isVideo ? 'video' : 'questions';
+          const fileExt = filename.split('.').pop() || 'bin';
+          const pathName = `${subfolder}/${Date.now()}_${id}.${fileExt}`;
           
-          // Note: Require Supabase Bucket "vuihoc-assets" created.
           const { data, error } = await sb.storage.from('vuihoc-assets').upload(pathName, blob, {
             cacheControl: '3600',
             upsert: false
@@ -363,10 +409,47 @@ const Api = {
           const { data: publicData } = sb.storage.from('vuihoc-assets').getPublicUrl(pathName);
           const publicUrl = publicData.publicUrl;
           
-          const { error: updateError } = await sb.from('questions').update({ questionImage: publicUrl }).eq('id', id);
+          // Determine which DB column to update
+          const targetField = field || (isAudio || isVideo ? 'mediaUrl' : 'questionImage');
+          const updatePayload = { [targetField]: publicUrl };
+          if (isAudio) updatePayload.mediaType = 'audio';
+          else if (isVideo) updatePayload.mediaType = 'video';
+          else updatePayload.mediaType = 'image';
+
+          const { error: updateError } = await sb.from('questions').update(updatePayload).eq('id', id);
           if (updateError) throw new Error(updateError.message);
           
-          return { success: true, url: publicUrl, questionImage: publicUrl };
+          return { success: true, url: publicUrl, mediaUrl: publicUrl, questionImage: publicUrl };
+        }
+        case 'createQuestionGroup': {
+          // payload: { parent: {...parentData}, children: [{...childData}, ...] }
+          const { parent, children } = payload;
+          if (!parent || !children || children.length === 0) throw new Error('Nhóm câu hỏi phải có ít nhất 1 đề bài và 1 câu con.');
+          
+          // Insert parent (group_context)
+          delete parent.id;
+          parent.type = 'group_context';
+          parent.sortOrder = 0;
+          const { data: parentRows, error: parentErr } = await sb.from('questions').insert([parent]).select();
+          if (parentErr) throw new Error(parentErr.message);
+          const parentId = parentRows[0].id;
+          
+          // Insert children with parentId reference
+          const childInserts = children.map((child, idx) => {
+            delete child.id;
+            return {
+              ...child,
+              parentId: parentId,
+              subjectId: parent.subjectId,
+              examPeriodId: parent.examPeriodId,
+              teacherId: parent.teacherId,
+              sortOrder: idx + 1,
+            };
+          });
+          const { error: childErr } = await sb.from('questions').insert(childInserts);
+          if (childErr) throw new Error(childErr.message);
+          
+          return { success: true, parentId, childCount: children.length };
         }
         case 'getAdminStats': {
           const [{count: totalTeachers}, {count: totalStudents}, {count: totalQuestions}, {count: totalSubjects}] = await Promise.all([
@@ -433,11 +516,56 @@ const Api = {
           if (payload.examPeriodId) q = q.eq('examPeriodId', payload.examPeriodId);
           const { data, error } = await q;
           if (error) throw new Error(error.message);
-          // Map columns and shuffle
-          const mapped = (data || []).map(r => this._mapQuestion(r));
-          const shuffled = mapped.sort(() => Math.random() - 0.5);
+          const allMapped = (data || []).map(r => this._mapQuestion(r));
+          
+          // Separate: standalone questions, group parents, and children
+          const standalones = allMapped.filter(item => !item.parentId && item.type !== 'group_context');
+          const groupParents = allMapped.filter(item => item.type === 'group_context' && !item.parentId);
+          const childItems = allMapped.filter(item => item.parentId);
+          
+          // Build groups map: parentId -> [children sorted by sortOrder]
+          const groupMap = {};
+          childItems.forEach(c => {
+            if (!groupMap[c.parentId]) groupMap[c.parentId] = [];
+            groupMap[c.parentId].push(c);
+          });
+          Object.values(groupMap).forEach(arr => arr.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0)));
+          
+          // Create pickable pool
+          const pool = [
+            ...standalones.map(item => ({ kind: 'single', question: item, weight: 1 })),
+            ...groupParents.map(gp => {
+              const kids = groupMap[gp.id] || [];
+              return { kind: 'group', parent: gp, children: kids, weight: kids.length };
+            }),
+          ];
+          
+          // Shuffle pool
+          const shuffledPool = pool.sort(() => Math.random() - 0.5);
+          
           const limit = payload.count || payload.limit || 10;
-          return shuffled.slice(0, limit);
+          const result = [];
+          let remaining = limit;
+          
+          for (const item of shuffledPool) {
+            if (remaining <= 0) break;
+            if (item.kind === 'single') {
+              result.push(item.question);
+              remaining--;
+            } else {
+              // Group: include parent context + all children
+              result.push({ ...item.parent, _isGroupParent: true });
+              item.children.forEach(c => result.push({ ...c, _groupParentId: item.parent.id }));
+              remaining -= item.weight;
+            }
+          }
+          
+          // Shuffle options within individual questions (not group parents)
+          return result.map(item => ({
+            ...item,
+            options: item.options ? Utils.shuffleArray(item.options) : item.options,
+            matchingPairs: item.matchingPairs ? Utils.shuffleArray(item.matchingPairs) : item.matchingPairs,
+          }));
         }
         case 'saveQuizSetting': {
           const settingData = { ...payload };
@@ -494,11 +622,7 @@ const Api = {
           if (error) throw new Error(error.message);
           return { success: true };
         }
-        case 'changePassword': {
-          const { error } = await sb.from('app_settings').update({ value: payload.newPassword }).eq('key', 'admin_password');
-          if (error) throw new Error(error.message);
-          return { success: true };
-        }
+
         default:
           return this._mockRequest(action, payload);
       }

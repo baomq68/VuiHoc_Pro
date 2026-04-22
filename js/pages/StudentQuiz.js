@@ -128,13 +128,15 @@ const StudentQuiz = {
     this.matchingSelected = { left: null, right: null };
     this.matchedPairs = [];
 
-    // Update progress
-    const total = this.questions.length;
-    const progress = ((this.currentIndex) / total * 100);
+    // Count only answerable questions (exclude group_context parents) for progress
+    const answerableQuestions = this.questions.filter(item => item.type !== 'group_context');
+    const answeredSoFar = this.questions.slice(0, this.currentIndex).filter(item => item.type !== 'group_context').length;
+    const total = answerableQuestions.length;
+    const progress = (answeredSoFar / total * 100);
     const progressEl = document.getElementById('quiz-progress');
     const labelEl = document.getElementById('quiz-progress-label');
     if (progressEl) progressEl.style.width = progress + '%';
-    if (labelEl) labelEl.textContent = `Câu ${this.currentIndex + 1}/${total}`;
+    if (labelEl) labelEl.textContent = `Câu ${answeredSoFar + (q.type !== 'group_context' ? 1 : 0)}/${total}`;
 
     // Update scores
     this._updateScores();
@@ -142,6 +144,48 @@ const StudentQuiz = {
     // Render question based on type
     const body = document.getElementById('quiz-body');
     if (!body) return;
+
+    // --- Handle Group Context (Parent passage) ---
+    if (q.type === 'group_context' || q._isGroupParent) {
+      const mediaHTML = Utils.renderMediaPlayer(q.mediaUrl || q.questionImage, q.mediaType);
+      body.innerHTML = `
+        <div class="quiz-question animate-fade-in-up">
+          <div class="group-context-badge" style="display:inline-flex; align-items:center; gap:6px; padding:6px 16px; background:linear-gradient(135deg, var(--primary), var(--accent-purple)); color:#fff; border-radius:20px; font-size:var(--font-size-sm); font-weight:700; margin-bottom:var(--space-3);">
+            📋 Đề bài chung
+          </div>
+          <p class="quiz-question-text" style="font-size: 1.1rem; line-height: 1.8;">${Utils.escapeHTML(q.questionText)}</p>
+          ${q.questionImage ? `<img src="${Utils.getDirectImageUrl(q.questionImage)}" class="quiz-question-image" alt="Hình minh họa" />` : ''}
+          ${mediaHTML}
+          <div class="quiz-actions mt-6">
+            <button class="btn btn-gradient btn-lg btn-pill animate-fade-in-up" onclick="StudentQuiz.nextQuestion()">
+              Bắt đầu trả lời →
+            </button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // --- Determine if this question belongs to a group ---
+    let groupContextHTML = '';
+    if (q._groupParentId || q.parentId) {
+      const parentId = q._groupParentId || q.parentId;
+      const parentQ = this.questions.find(item => item.id === parentId);
+      if (parentQ) {
+        const parentMedia = Utils.renderMediaPlayer(parentQ.mediaUrl || parentQ.questionImage, parentQ.mediaType);
+        groupContextHTML = `
+          <div class="group-context-sticky" style="background: var(--surface-hover); border-left: 4px solid var(--primary); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; padding: var(--space-4); margin-bottom: var(--space-4); position: sticky; top: 70px; z-index: 10; max-height: 300px; overflow-y: auto;">
+            <div style="font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: 1px; color: var(--primary); font-weight: 700; margin-bottom: var(--space-2);">📋 Đề bài chung</div>
+            <p style="font-size: var(--font-size-sm); line-height: 1.6; color: var(--text-secondary); margin: 0;">${Utils.escapeHTML(parentQ.questionText)}</p>
+            ${parentQ.questionImage ? `<img src="${Utils.getDirectImageUrl(parentQ.questionImage)}" style="max-height:150px; border-radius:var(--radius-md); margin-top:var(--space-2);" alt="" />` : ''}
+            ${parentMedia}
+          </div>
+        `;
+      }
+    }
+
+    // --- Render the media for THIS question (if any) ---
+    const questionMediaHTML = Utils.renderMediaPlayer(q.mediaUrl, q.mediaType);
 
     let optionsHTML = '';
     switch (q.type) {
@@ -162,10 +206,12 @@ const StudentQuiz = {
     }
 
     body.innerHTML = `
+      ${groupContextHTML}
       <div class="quiz-question animate-fade-in-up">
-        <span class="quiz-question-number">Câu ${this.currentIndex + 1}</span>
+        <span class="quiz-question-number">Câu ${answeredSoFar + 1}</span>
         <p class="quiz-question-text">${Utils.escapeHTML(q.questionText)}</p>
         ${q.questionImage ? `<img src="${Utils.getDirectImageUrl(q.questionImage)}" class="quiz-question-image" alt="Hình minh họa" />` : ''}
+        ${questionMediaHTML}
 
         <!-- Hint Button -->
         <div class="mb-4">
@@ -561,7 +607,8 @@ const StudentQuiz = {
   async _finishQuiz() {
     const endTime = new Date();
     const durationSeconds = Math.floor((endTime - this.startTime) / 1000);
-    const total = this.questions.length;
+    // Only count answerable questions (exclude group_context parents)
+    const total = this.questions.filter(q => q.type !== 'group_context').length;
     const percentage = Math.round((this.correctCount / total) * 100);
     const score = Utils.calculateScore(this.correctCount, total);
 

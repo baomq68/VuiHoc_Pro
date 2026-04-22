@@ -295,33 +295,42 @@ const AdminUsers = {
     }
 
     container.innerHTML = `
-      <div class="table-container">
-        <table class="table">
-          <thead>
+      <div class="table-container card pb-0 mb-0" style="border: 1px solid var(--border-light); overflow: visible; position: relative;">
+        <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0;">
+          <thead style="position: sticky; top: -1px; z-index: 15; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
             <tr>
-              <th>Mã</th>
-              <th>Họ tên</th>
-              <th>Vai trò</th>
-              <th>Lớp</th>
-              <th>Email</th>
-              <th>Trạng thái</th>
-              <th>Thao tác</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Mã Đăng Nhập</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Họ Tên</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 140px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Vai trò</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 140px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Lớp</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); font-weight: 800; font-size: 0.85rem; padding: var(--space-4);">Email</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 120px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4); text-align: center;">Trạng thái</th>
+              <th style="background: var(--bg-surface, #ffffff); border-bottom: 2px solid var(--border-light); width: 130px; font-weight: 800; font-size: 0.85rem; padding: var(--space-4); text-align: center;">Thao tác</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody style="background: var(--bg-surface, #ffffff);">
             ${filtered.map(u => {
               const uClass = this.classes.find(c => c.id === u.classId);
               return `
               <tr>
-                <td><code style="background: var(--primary-bg); padding: 2px 8px; border-radius: 4px; font-weight: bold; color: var(--primary);">${u.code}</code></td>
-                <td class="font-semibold">${Utils.escapeHTML(u.name)}</td>
-                <td><span class="badge ${u.role === 'teacher' ? 'badge-primary' : 'badge-info'}">${u.role === 'teacher' ? '👩‍🏫 Giáo viên' : '🎒 Học sinh'}</span></td>
-                <td>${uClass ? Utils.escapeHTML(uClass.name) : '—'}</td>
-                <td class="text-muted">${u.email || '—'}</td>
-                <td><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-danger'}">${u.status === 'active' ? 'Hoạt động' : 'Khóa'}</span></td>
-                <td>
-                  <button class="btn btn-ghost btn-sm" onclick="AdminUsers.editUser('${u.id}')" title="Sửa thông tin">✏️</button>
-                  <button class="btn btn-ghost btn-sm" onclick="AdminUsers.resetCode('${u.id}')" title="Reset mã">🔄</button>
+                <td style="padding: var(--space-4);"><code style="background: var(--primary-bg); padding: 4px 8px; border-radius: 4px; font-weight: 700; color: var(--primary); font-size: 1.1em; letter-spacing: 2px;">${u.code}</code></td>
+                <td class="font-bold" style="padding: var(--space-4); color: var(--text-primary);">${Utils.escapeHTML(u.name)}</td>
+                <td style="padding: var(--space-4);"><span class="badge ${u.role === 'teacher' ? 'badge-primary' : 'badge-info'}" style="font-weight: 700; font-size: 0.75rem;">${u.role === 'teacher' ? '👩‍🏫 Giáo viên' : '🎒 Học sinh'}</span></td>
+                <td style="padding: var(--space-4);">${uClass ? Utils.escapeHTML(uClass.name) : '—'}</td>
+                <td class="text-muted" style="padding: var(--space-4); font-size: var(--font-size-sm);"><a href="mailto:${u.email || ''}">${u.email || '—'}</a></td>
+                <td style="padding: var(--space-4); text-align: center;"><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-danger'}" style="font-weight: 800; font-size: 0.75rem;">${u.status === 'active' ? 'Hoạt động' : 'Khóa'}</span></td>
+                <td style="padding: var(--space-4); text-align: center;">
+                  <div class="flex gap-2 justify-center">
+                    <button class="btn btn-ghost btn-sm" style="color: var(--info); padding: 4px 8px;" onclick="AdminUsers.editUser('${u.id}')" title="Sửa thông tin">
+                      ✏️
+                    </button>
+                    <button class="btn btn-ghost btn-sm" style="color: var(--warning); padding: 4px 8px;" onclick="AdminUsers.resetCode('${u.id}')" title="Cấp lại mã đăng nhập tự động">
+                      🔄
+                    </button>
+                    <button class="btn btn-ghost btn-sm" style="color: var(--danger); padding: 4px 8px;" onclick="AdminUsers.deleteUser('${u.id}', '${Utils.escapeHTML(u.name)}')" title="Xóa người dùng">
+                      <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                  </div>
                 </td>
               </tr>
             `}).join('')}
@@ -402,11 +411,13 @@ const AdminUsers = {
   },
 
   async resetCode(userId) {
-    if (!confirm('Xác nhận reset mã đăng nhập? Mã mới sẽ được gửi qua email.')) return;
+    const isConfirmed = await Utils.confirm('Đặt lại mã?', 'Xác nhận reset mã đăng nhập? Mã mới sẽ được gửi qua email (nếu có).', 'warning');
+    if (!isConfirmed) return;
     try {
       const user = this.users.find(u => u.id === userId);
       const result = await Api.post('resetCode', { userId });
-      Toast.success(`Mã mới: ${result.newCode}`, 'Đã reset thành công');
+      
+      await Utils.confirm('Reset thành công!', 'Mã đăng nhập MỚI của tài khoản này là:\n\n' + result.newCode, 'success');
       
       if (user && user.email) {
          Api.post('sendEmail', {
@@ -420,6 +431,18 @@ const AdminUsers = {
       this.afterRender(); // reload
     } catch (e) {
       Toast.error(e.message, 'Lỗi');
+    }
+  },
+
+  async deleteUser(userId, userName) {
+    const isConfirmed = await Utils.confirm('Xóa tài khoản?', `Bạn có chắc chắn muốn xóa hệ thống người dùng "${userName}" không?\nHành động này không thể hoàn tác.`, 'danger');
+    if (!isConfirmed) return;
+    try {
+      await Api.post('deleteUser', { id: userId });
+      Toast.success(`Đã xóa người dùng ${userName}`);
+      this.afterRender();
+    } catch (e) {
+      Toast.error(e.message, 'Lỗi xóa người dùng');
     }
   },
 };
@@ -516,7 +539,7 @@ const AdminSubjects = {
             <button class="btn btn-ghost btn-sm" style="position: absolute; top: 10px; right: 10px;" onclick="AdminSubjects.editSubject('${s.id}')">✏️</button>
             <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">${s.icon || style.icon}</div>
             <h4>${Utils.escapeHTML(s.name)}</h4>
-            <p class="text-muted" style="font-size: var(--font-size-sm);">${s.gradeLevel.includes('Khối') ? s.gradeLevel : 'Khối ' + s.gradeLevel}</p>
+            <p class="text-muted" style="font-size: var(--font-size-sm);">${String(s.gradeLevel || '').includes('Khối') ? s.gradeLevel : 'Khối ' + (s.gradeLevel || 'N/A')}</p>
             <span class="badge ${s.status === 'active' ? 'badge-success' : 'badge-danger'} mt-2">
               ${s.status === 'active' ? 'Hoạt động' : 'Tắt'}
             </span>
@@ -952,24 +975,24 @@ const AdminSettings = {
           </div>
 
           <div class="card mb-6">
-            <h3 class="mb-4">📧 Cấu hình Email SMTP (Gmail)</h3>
-            <p class="text-secondary mb-4">Sử dụng tài khoản Gmail và Mật khẩu ứng dụng (App Password) để gửi email tự động.</p>
+            <h3 class="mb-4">📧 Cấu hình EmailJS (Thay thế SmtpJS)</h3>
+            <p class="text-secondary mb-4">Đăng ký tài khoản miễn phí tại <a href="https://www.emailjs.com/" target="_blank" style="color: var(--primary);">EmailJS.com</a>. Cấu hình Email Template chứa biến <code>{{subject}}</code> ở tiêu đề và <code>{{{html_body}}}</code> ở nội dung.</p>
             <form id="form-email-config" onsubmit="AdminSettings.saveEmailConfig(event)">
               <div class="grid-2">
                 <div class="form-group">
-                  <label class="form-label">Tài khoản Email (Gmail)</label>
-                  <input type="email" class="form-input" id="smtp-email" placeholder="example@gmail.com" />
+                  <label class="form-label">Service ID *</label>
+                  <input type="text" class="form-input" id="emailjs-service-id" placeholder="service_xxxxxxxx" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Mật khẩu ứng dụng (App Password)</label>
-                  <input type="password" class="form-input" id="smtp-password" placeholder="abcd efgh ijkl mnop" />
+                  <label class="form-label">Template ID *</label>
+                  <input type="text" class="form-input" id="emailjs-template-id" placeholder="template_xxxxxxxx" required />
                 </div>
               </div>
               <div class="form-group">
-                <label class="form-label">Tên hiển thị người gửi</label>
-                <input type="text" class="form-input" id="smtp-from-name" placeholder="VuiHoc Pro Admin" />
+                <label class="form-label">Public Key (User ID) *</label>
+                <input type="text" class="form-input" id="emailjs-public-key" placeholder="xxxx_xxxxxxxxxxxx" required />
               </div>
-              <button type="submit" class="btn btn-primary" id="btn-save-email">Lưu cấu hình Email</button>
+              <button type="submit" class="btn btn-primary" id="btn-save-email">Lưu cấu hình EmailJS</button>
             </form>
           </div>
 
@@ -1011,9 +1034,9 @@ const AdminSettings = {
       this.settings = await Api.get('getSettings');
       
       // Load Email Config
-      if (this.settings['smtp_email']) document.getElementById('smtp-email').value = this.settings['smtp_email'];
-      if (this.settings['smtp_password']) document.getElementById('smtp-password').value = this.settings['smtp_password'];
-      if (this.settings['smtp_from_name']) document.getElementById('smtp-from-name').value = this.settings['smtp_from_name'];
+      if (this.settings['emailjs_service_id']) document.getElementById('emailjs-service-id').value = this.settings['emailjs_service_id'];
+      if (this.settings['emailjs_template_id']) document.getElementById('emailjs-template-id').value = this.settings['emailjs_template_id'];
+      if (this.settings['emailjs_public_key']) document.getElementById('emailjs-public-key').value = this.settings['emailjs_public_key'];
 
       // Load Templates
       if (this.settings['tpl_teacher_subject']) document.getElementById('tpl-teacher-subject').value = this.settings['tpl_teacher_subject'];
@@ -1069,9 +1092,9 @@ const AdminSettings = {
 
     try {
       const payload = {
-        smtp_email: document.getElementById('smtp-email').value,
-        smtp_password: document.getElementById('smtp-password').value,
-        smtp_from_name: document.getElementById('smtp-from-name').value
+        emailjs_service_id: document.getElementById('emailjs-service-id').value,
+        emailjs_template_id: document.getElementById('emailjs-template-id').value,
+        emailjs_public_key: document.getElementById('emailjs-public-key').value
       };
       await Api.post('saveSettings', payload);
       Toast.success('Cấu hình Email đã được lưu!');
@@ -1108,3 +1131,11 @@ const AdminSettings = {
     }
   }
 };
+
+// Expose admin components to the global window object for inline HTML event handlers
+window.AdminDashboard = AdminDashboard;
+window.AdminUsers = AdminUsers;
+window.AdminSubjects = AdminSubjects;
+window.AdminClasses = AdminClasses;
+window.AdminExamPeriods = AdminExamPeriods;
+window.AdminSettings = AdminSettings;

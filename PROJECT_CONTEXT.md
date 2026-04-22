@@ -11,8 +11,8 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh tiểu học & THCS |
-| **Phiên bản** | 1.1.14 |
-| **Ngày cập nhật** | 2026-04-20 |
+| **Phiên bản** | v1.2.1 |
+| **Ngày cập nhật** | 2026-04-22 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
 | **Production URL** | https://vuihoc-pro.vercel.app |
@@ -42,7 +42,8 @@ Vercel CDN (Global)                                   Supabase Cloud
 ### 2.3 Kiến trúc Backend
 - **Platform**: Supabase (PostgreSQL + REST API)
 - **SDK**: Sử dụng `@supabase/supabase-js` để giao tiếp trực tiếp
-- **Storage**: Chuyển hình ảnh minh hoạ sang Supabase Storage (Bucket: `vuihoc-assets`) thay vì Google Drive để tăng tốc độ truy xuất.
+- **Storage**: Supabase Storage (Bucket: `vuihoc-assets`) cho hình ảnh, audio, video. Subfolders: `questions/`, `audio/`, `video/`.
+- **Media Support**: Hỗ trợ đa nguồn media (Google Drive, YouTube, OneDrive) + upload trực tiếp
 - **Protocol**: REST over HTTPS
 
 ### 2.4 Database
@@ -63,14 +64,7 @@ Vercel CDN (Global)                                   Supabase Cloud
 | **Vercel Dashboard** | `https://vercel.com/baomq68s-projects/vuihoc-pro` |
 | **DeepSeek API** | `https://api.deepseek.com` (Phase 8) |
 
-### 3.2 Tài khoản mặc định
-| Vai trò | Credentials | Ghi chú |
-|---------|-------------|---------|
-| Admin | `admin` / `admin@123` | Đổi được qua Admin Settings |
-| Giáo viên Demo | Code: `Gv2025` | Cô Nguyễn Thị Lan |
-| Học sinh Demo | Code: `Hs2025` | Nguyễn Minh Bảo |
-
-### 3.3 Cách truy cập Admin
+### 3.2 Cách truy cập Admin
 - Click **5 lần** vào dòng chữ "VuiHọc Pro" ở footer trang chủ → hiện form đăng nhập Admin
 
 ---
@@ -81,8 +75,8 @@ Vercel CDN (Global)                                   Supabase Cloud
 | Layer | Công nghệ | Phiên bản | Lý do |
 |-------|-----------|-----------|-------|
 | Frontend | HTML/CSS/JS (Vanilla) | ES6+ | Zero dependency, fast load, easy to maintain |
-| Backend | Supabase (Migrating) | REST API | Cải thiện tốc độ (<100ms) & giải quyết xung đột ghi |
-| Database | PostgreSQL (Supabase) | - | Thay thế Google Sheets để chịu tải đồng thời |
+| Backend | Supabase PostgreSQL | API SDK | Cải thiện tốc độ (<50ms) & giải quyết hoàn toàn xung đột ghi |
+| Database | PostgreSQL (Supabase) | - | Máy chủ chính thay thế di sản Google Sheets |
 | Font | Nunito | Variable | Rounded, child-friendly, supports Vietnamese |
 | Hosting | Vercel | - | Free, auto-deploy from GitHub, global CDN |
 | AI | DeepSeek API | - | Cost-effective, good Vietnamese support |
@@ -192,6 +186,7 @@ Vercel CDN (Global)                                   Supabase Cloud
 |-------|-------|------------|-----------------|
 | 1-8 | Core Foundation -> Vercel Deploy | ✅ Done | 2026-04-18 |
 | 9 | Supabase Migration (PostgreSQL & Storage) | ✅ Done | 2026-04-19 |
+| 11 | Nhóm Câu hỏi & Đa phương tiện (Audio/Video) | ✅ Done | 2026-04-22 |
 | 10 | AI PDF Extraction | 📋 Planned | - |
 
 ---
@@ -209,13 +204,33 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 | File | Mô tả |
 |------|--------|
-| [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) | Schema chi tiết 8 bảng Google Sheets |
+| [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) | Schema chi tiết 8 bảng (PostgreSQL) |
 | [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) | API endpoints đầy đủ |
 | [`docs/DEPLOYMENT_GUIDE.md`](docs/DEPLOYMENT_GUIDE.md) | Hướng dẫn deploy Vercel + Caching architecture |
+| [`docs/features/QuestionGroupsMedia.md`](docs/features/QuestionGroupsMedia.md) | Tài liệu tính năng Nhóm câu hỏi & Đa phương tiện |
 
 ---
 
 ## 11. Changelog
+
+### v1.2.1 (2026-04-22)
+- 🔒 **Bảo mật**: Nâng cấp hệ thống lưu trữ mật khẩu Admin. Áp dụng chuẩn mã hóa SHA-256 qua tệp tiện ích `Utils.hashPassword` (Web Crypto API) thay vì nguyên bản văn bản rõ (plain-text). Cập nhật cơ chế đăng nhập, thay đổi tính năng tự động di cư mã hóa (auto-migration) cho quản trị. 
+- 📧 **Migration: SmtpJS sang EmailJS**:  
+  - Loại bỏ hoàn toàn script `smtpjs` (kết nối CDN) bị lỗi ngừng hoạt động (Domain hijacked/404) để đảm bảo độ tin cậy và minh bạch. 
+  - Tích hợp chuẩn **EmailJS REST API** không lệ thuộc vào CDN thứ ba, giấu App Password của người quản trị, tăng cường độ bảo mật (chỉ sử dụng `Service ID`, `Template ID` và `Public Key` lưu tại Supabase `app_settings`).
+  - Giao diện Setting cập nhật theo cấu hình EmailJS, duy trì tương thích các tham số biến nội dung động (`{{{html_body}}}`).
+  - Xử lý cache API `_invalidationMap` bug ở Admin Dashboard khiến Reset Code không refetch dữ liệu. 
+
+### v1.2.0 (2026-04-22)
+- 📋 **Nhóm Câu hỏi & Đa phương tiện (Question Groups & Media)**:
+  - Triển khai cấu trúc Database mới hỗ trợ phân cấp Parent/Child (`parentId`, `sortOrder`).
+  - Hỗ trợ nhúng Audio/Video từ đa nguồn: YouTube, Google Drive, OneDrive và upload trực tiếp lên Supabase Storage.
+  - Cập nhật giao diện làm bài của học sinh: Đề bài chung hiển thị cố định (Sticky Context) kèm trình phát đa phương tiện thiết kế Candy Pop.
+  - Cập nhật Dashboard giáo viên: Modal tạo nhóm câu hỏi thông minh, cho phép thêm nhanh hàng loạt câu hỏi con vào ngữ cảnh chung.
+  - Nâng cấp thuật toán `getRandomQuestions` để ưu tiên bốc thăm theo cụm bảo đảm ngữ cảnh đề bài.
+- 🛠️ **Refactor & Fixes**:
+  - Di chuyển logic upload ảnh cũ (`uploadQuestionImage`) sang hàm tổng quát `uploadMedia` hỗ trợ nhiều loại tệp và đích đến.
+  - Sửa lỗi mapping dữ liệu khi đồng bộ câu hỏi từ database giúp hiển thị icon media ngay tại danh sách quản lý.
 
 ### v1.1.14 (2026-04-20)
 - 🐒 **Giao diện Pro Max: Khỉ động che mắt**:
@@ -295,4 +310,4 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-19 23:30 | Phiên bản: v1.1.7 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-04-22 13:55 | Phiên bản: v1.2.0 | Maintainer: Tiểu Bảo (Antigravity)*

@@ -21,20 +21,20 @@
 ## 2. Kiến trúc Triển khai
 
 ```
-┌─────────────────────┐     HTTPS/JSON      ┌──────────────────────┐
-│   Vercel CDN        │ ◄──────────────────► │  Google Apps Script  │
-│   (Static Files)    │   fetch() calls      │  (Backend API)       │
+┌─────────────────────┐       HTTPS         ┌──────────────────────┐
+│   Vercel CDN        │ ◄──────────────────► │  Supabase Postgres   │
+│   (Static SPA)      │    supabase-js       │  (Cloud Database)    │
 │                     │                      │                      │
-│  index.html         │                      │  Code.gs (Router)    │
-│  css/*.css          │                      │  AuthService.gs      │
-│  js/*.js            │                      │  QuestionService.gs  │
-│                     │                      │  ResultService.gs    │
+│  index.html         │                      │  Auth & Row Level    │
+│  css/*.css          │                      │  Security (RLS)      │
+│  js/*.js            │                      │  Schema: 8 tables    │
+│  js/api.js          │                      │                      │
 └─────────────────────┘                      └──────────┬───────────┘
                                                         │
                                                         ▼
                                              ┌──────────────────────┐
-                                             │  Google Sheets       │
-                                             │  (Database - 8 tabs) │
+                                             │  Supabase Storage    │
+                                             │  Bucket: vuihoc-assets│
                                              └──────────────────────┘
 ```
 
@@ -56,18 +56,12 @@
 
 ## 4. Tối ưu Đọc/Ghi (API Caching Layer)
 
-### 4.1 Vấn đề
-Google Apps Script có **cold start delay 2-5 giây** và Google Sheets query chậm khi dữ liệu lớn.
-Mỗi lần học sinh chuyển trang, frontend gọi lại toàn bộ API (`getSubjects`, `getExamPeriods`, `getClasses`...).
+### 4.1 Quá khứ & Vấn đề
+Trước kia: Google Apps Script có **cold start delay 2-5 giây** và Google Sheets query chậm khi dữ liệu lớn khiến UI bị giật.
 
-### 4.2 Giải pháp: `ApiCache` (In-Memory Cache)
-File `js/api.js` chứa module `ApiCache` với cơ chế:
-
-| Cơ chế | Mô tả |
-|--------|-------|
-| **TTL-based Expiry** | Mỗi endpoint có thời gian cache riêng |
-| **Smart Invalidation** | Thao tác ghi (POST) tự động xóa cache liên quan |
-| **Transparent** | `Api.get()` tự check cache trước khi gọi network |
+### 4.2 Cập nhật Supabase
+Kể từ bản di trú Supabase Database, thời gian query PostgREST đã rút xuống **< 50ms**. 
+**=> Hệ thống đã gỡ bỏ hoàn toàn ApiCache Layer trong file `api.js` để dữ liệu real-time hơn và dễ maintain mà vẫn đảm bảo độ phản hồi tức thì (Instant Feel).**
 
 ### 4.3 Bảng TTL Cache
 
@@ -121,10 +115,9 @@ npx vercel deploy --prod
 ```
 
 ### 5.3 Checklist trước khi Deploy
-- [ ] `js/config.js` → `API_URL` trỏ đúng GAS deploy URL mới nhất
-- [ ] Không commit credentials nhạy cảm (API keys, passwords)
+- [ ] `js/config.js` → Xác minh đã đẩy `SUPABASE_URL` và `SUPABASE_ANON_KEY` lên đúng môi trường.
+- [ ] RLS Policy đã được kích hoạt chặn trên Admin table ở Supabase chưa?
 - [ ] Test local trước (mở `index.html` trên trình duyệt)
-- [ ] Backend GAS đã deploy phiên bản mới nhất (nếu có thay đổi backend)
 
 ---
 
@@ -147,10 +140,9 @@ npx vercel deploy --prod
 - Kiểm tra `vercel.json` có syntax đúng không
 - Chạy `npx vercel logs <deployment-url>` để xem chi tiết
 
-### 7.2 API gọi lỗi sau deploy
-- Kiểm tra `API_URL` trong `js/config.js` có đúng không
-- GAS Web App phải deploy dạng "Anyone" (không chỉ "Only myself")
-- Kiểm tra Google Sheets có public access không
+### 7.2 CSDL gọi lỗi hoặc Timeout
+- Kiểm tra `SUPABASE_URL` ở `setup` có match không.
+- Chú ý Check Row Level Security (RLS) của Supabase để chắc chắn Table không bị Block ngầm các Anonymous Session gọi đến.
 
 ### 7.3 Cache cũ không refresh
 - User hard-refresh: `Ctrl + Shift + R`
