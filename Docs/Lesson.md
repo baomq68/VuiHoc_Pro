@@ -134,4 +134,24 @@
 
 ---
 
-*Cập nhật lần cuối: 2026-04-22 14:55 | Format tuân thủ `error-logging.md` rule*
+## [2026-04-24 15:15] — Lỗi Cú pháp & Caching khiến Module không Load
+
+- **Type**: Agent Error (Misinterpretation & Execution)
+- **Severity**: High
+- **File**: `js/pages/TeacherPages.js`, `index.html`
+- **Root Cause**: 
+  1. Ban đầu, có một lỗi cú pháp (SyntaxError: Invalid regex flags do thiếu escape) ở file `TeacherPages.js`. Do JS Parser dừng lại, object `TeacherDashboard` không bao giờ được khởi tạo.
+  2. Dù đã sửa mã nguồn `TeacherPages.js` trên đĩa, nhưng Agent quên không cập nhật tham số version (`?v=1.2.5` -> `?v=1.2.6`) trong `index.html`. Trình duyệt đã cache phiên bản lỗi nên kết quả chạy thực tế vẫn là báo lỗi `TeacherDashboard is not defined`.
+- **Error Message**: 
+  ```javascript
+  Router error: ReferenceError: TeacherDashboard is not defined
+  ```
+- **Fix Applied**: 
+  1. Sửa dấu escape Regex (`\\/` thành `\/`) trong `TeacherPages.js`.
+  2. Tăng số version (Cache-Busting) cho tất cả các script trong `index.html` lên `?v=1.2.6`.
+- **Prevention**: Khi fix bất kỳ lỗi Javascript tĩnh nào được load qua thẻ `<script>`, PHẢI luôn thay đổi/cập nhật query version `?v=xxx` trong file HTML để trình duyệt chịu tải lại mã mới.
+- **Status**: Fixed ✅
+
+---
+
+*Cập nhật lần cuối: 2026-04-24 15:15 | Format tuân thủ `error-logging.md` rule*

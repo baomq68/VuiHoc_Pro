@@ -30,3 +30,24 @@
   - Giữ lại hệ thống Dynamic Templates cũ ở DB: Cấu hình bảng Admin tự map biến `{{{html_body}}}` đẩy thẳng vào EmailJS.
 - **Prevention**: Luôn sử dụng nền tảng SMTP tích hợp chuyên dụng với chính sách bảo mật tốt (Public Key) và API chính quy. Không phó thác các hàm bảo mật cao ở Frontend cho wrapper library của cá nhân.
 - **Status**: Fixed & Deployed ✉️
+
+---
+
+## [2026-04-24 15:15] - Lỗi Cú pháp & Caching khiến Module không Load
+
+- **Type**: Agent Error (Misinterpretation & Execution)
+- **Severity**: High
+- **File**: `js/pages/TeacherPages.js`, `index.html`
+- **Agent**: Tiểu Bảo
+- **Root Cause**: 
+  1. Ban đầu có một lỗi cú pháp (SyntaxError: Invalid regex flags do thiếu escape) ở file `TeacherPages.js`. Do JS Parser dừng lại, object `TeacherDashboard` không bao giờ được khởi tạo.
+  2. Mặc dù đã sửa mã nguồn `TeacherPages.js` trên đĩa, nhưng Agent quên không cập nhật tham số version (`?v=1.2.5` -> `?v=1.2.6`) trong thẻ `<script>` ở `index.html`. Kết quả là trình duyệt vẫn cache phiên bản lỗi nên hiển thị `TeacherDashboard is not defined`.
+- **Error Message**: 
+  ```javascript
+  Router error: ReferenceError: TeacherDashboard is not defined
+  ```
+- **Fix Applied**: 
+  1. Sửa dấu escape Regex (`\\/` thành `\/`) trong `TeacherPages.js`.
+  2. Tăng số version (Cache-Busting) cho tất cả các script trong `index.html` lên `?v=1.2.6`.
+- **Prevention**: Khi fix bất kỳ lỗi Javascript tĩnh nào được load qua thẻ `<script>`, PHẢI luôn thay đổi/cập nhật query version `?v=xxx` trong file HTML để trình duyệt chịu tải lại mã nguồn mới nhất thay vì dùng bản trong bộ nhớ đệm (Cache).
+- **Status**: Fixed

@@ -205,7 +205,7 @@ const TeacherDashboard = {
       modal.className = 'modal-overlay';
       modal.id = 'guide-modal';
       modal.onclick = TeacherDashboard.closeGuideModal;
-      modal.innerHTML = \`
+      modal.innerHTML = `
         <div class="modal animate-scale-up" style="max-width: 900px; width: 95%; max-height: 90vh; overflow-y: hidden; display: flex; flex-direction: column; padding: 0;" onclick="event.stopPropagation()">
           <div class="modal-header" style="position: sticky; top: 0; background: var(--bg-surface); z-index: 10; border-bottom: 1px solid var(--border-light); padding: var(--space-4) var(--space-5);">
             <h3 style="margin: 0; display: flex; items-center; gap: 8px;">📖 Cẩm nang Hướng dẫn</h3>
@@ -215,19 +215,22 @@ const TeacherDashboard = {
             <div class="flex justify-center items-center p-8"><div class="spinner"></div></div>
           </div>
         </div>
-      \`;
+      `;
       document.body.appendChild(modal);
       
       try {
-        const response = await fetch('Docs/HUONG_DAN_GIAO_VIEN.md');
-        if (!response.ok) throw new Error('Network response was not ok');
-        const text = await response.text();
+        let text = window.TEACHER_GUIDE_CONTENT || '';
+        if (!text) {
+          const response = await fetch('Docs/HUONG_DAN_GIAO_VIEN.md');
+          if (!response.ok) throw new Error('Network response was not ok');
+          text = await response.text();
+        }
         
         // Parse markdown to HTML using marked.js
         let html = marked.parse(text);
         
         // Fix relative image paths to work from root index.html
-        html = html.replace(/src="\.\\/images\\//g, 'src="Docs/images/');
+        html = html.replace(/src="\.\/images\//g, 'src="Docs/images/');
         
         const contentContainer = document.getElementById('guide-content');
         contentContainer.innerHTML = html;
