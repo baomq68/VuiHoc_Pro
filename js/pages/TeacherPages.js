@@ -158,6 +158,7 @@ const TeacherDashboard = {
       { id: 'students', icon: '👤', label: 'Học sinh', path: '/teacher/students' },
       { id: 'settings', icon: '⚙️', label: 'Thiết lập bài thi', path: '/teacher/quiz-settings' },
       { id: 'stats', icon: '📈', label: 'Thống kê học sinh', path: '/teacher/stats' },
+      { id: 'guide', icon: '📖', label: 'Hướng dẫn sử dụng', onclick: 'TeacherDashboard.showGuideModal()' },
     ];
 
     return `
@@ -173,7 +174,7 @@ const TeacherDashboard = {
           <div class="sidebar-section">
             <div class="sidebar-section-title">Quản lý</div>
             ${links.map(l => `
-              <button class="sidebar-link ${activePage === l.id ? 'active' : ''}" onclick="Router.navigate('${l.path}')">
+              <button class="sidebar-link ${activePage === l.id ? 'active' : ''}" onclick="${l.onclick || `Router.navigate('${l.path}')`}">
                 <span class="sidebar-link-icon">${l.icon}</span>
                 <span>${l.label}</span>
               </button>
@@ -195,6 +196,114 @@ const TeacherDashboard = {
     const backdrop = document.getElementById('sidebar-backdrop');
     sidebar?.classList.toggle('open');
     backdrop?.classList.toggle('show');
+  },
+
+  async showGuideModal() {
+    let modal = document.getElementById('guide-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      modal.id = 'guide-modal';
+      modal.onclick = TeacherDashboard.closeGuideModal;
+      modal.innerHTML = \`
+        <div class="modal animate-scale-up" style="max-width: 900px; width: 95%; max-height: 90vh; overflow-y: hidden; display: flex; flex-direction: column; padding: 0;" onclick="event.stopPropagation()">
+          <div class="modal-header" style="position: sticky; top: 0; background: var(--bg-surface); z-index: 10; border-bottom: 1px solid var(--border-light); padding: var(--space-4) var(--space-5);">
+            <h3 style="margin: 0; display: flex; items-center; gap: 8px;">📖 Cẩm nang Hướng dẫn</h3>
+            <button class="modal-close" onclick="TeacherDashboard.closeGuideModal()" style="position: static;">✕</button>
+          </div>
+          <div class="modal-body markdown-body" id="guide-content" style="padding: var(--space-5); overflow-y: auto; flex: 1; background: var(--bg-body);">
+            <div class="flex justify-center items-center p-8"><div class="spinner"></div></div>
+          </div>
+        </div>
+      \`;
+      document.body.appendChild(modal);
+      
+      try {
+        const response = await fetch('Docs/HUONG_DAN_GIAO_VIEN.md');
+        if (!response.ok) throw new Error('Network response was not ok');
+        const text = await response.text();
+        
+        // Parse markdown to HTML using marked.js
+        let html = marked.parse(text);
+        
+        // Fix relative image paths to work from root index.html
+        html = html.replace(/src="\.\\/images\\//g, 'src="Docs/images/');
+        
+        const contentContainer = document.getElementById('guide-content');
+        contentContainer.innerHTML = html;
+        
+        // Apply Pro Max UI styling to markdown elements
+        contentContainer.style.lineHeight = '1.7';
+        contentContainer.style.fontSize = '1.05rem';
+        contentContainer.style.color = 'var(--text-primary)';
+        
+        contentContainer.querySelectorAll('img').forEach(img => {
+          img.style.maxWidth = '100%';
+          img.style.height = 'auto';
+          img.style.borderRadius = 'var(--radius-lg)';
+          img.style.boxShadow = 'var(--shadow-md)';
+          img.style.border = '1px solid var(--border-light)';
+          img.style.marginTop = 'var(--space-4)';
+          img.style.marginBottom = 'var(--space-4)';
+          img.style.display = 'block';
+        });
+        contentContainer.querySelectorAll('h1, h2').forEach(h => {
+          h.style.marginTop = 'var(--space-6)';
+          h.style.marginBottom = 'var(--space-3)';
+          h.style.paddingBottom = 'var(--space-2)';
+          if (h.tagName === 'H2') h.style.borderBottom = '2px dashed var(--border-light)';
+          h.style.color = 'var(--primary)';
+        });
+        contentContainer.querySelectorAll('h3, h4').forEach(h => {
+          h.style.marginTop = 'var(--space-4)';
+          h.style.marginBottom = 'var(--space-2)';
+          h.style.color = 'var(--text-main)';
+        });
+        contentContainer.querySelectorAll('ul, ol').forEach(list => {
+          list.style.paddingLeft = 'var(--space-6)';
+          list.style.marginBottom = 'var(--space-4)';
+        });
+        contentContainer.querySelectorAll('li').forEach(li => {
+          li.style.marginBottom = 'var(--space-2)';
+        });
+        contentContainer.querySelectorAll('blockquote').forEach(bq => {
+          bq.style.borderLeft = '4px solid var(--accent-purple)';
+          bq.style.paddingLeft = 'var(--space-4)';
+          bq.style.marginLeft = '0';
+          bq.style.color = 'var(--text-secondary)';
+          bq.style.background = 'linear-gradient(90deg, var(--primary-light), transparent)';
+          bq.style.padding = 'var(--space-4)';
+          bq.style.borderRadius = '0 var(--radius-md) var(--radius-md) 0';
+        });
+        contentContainer.querySelectorAll('a').forEach(a => {
+          a.style.color = 'var(--primary)';
+          a.style.textDecoration = 'none';
+          a.style.fontWeight = '600';
+          a.addEventListener('mouseenter', () => a.style.textDecoration = 'underline');
+          a.addEventListener('mouseleave', () => a.style.textDecoration = 'none');
+        });
+      } catch (error) {
+        document.getElementById('guide-content').innerHTML = '<div class="text-danger text-center p-8 font-bold">Không thể tải hướng dẫn sử dụng. Vui lòng thử lại sau.</div>';
+        console.error('Error loading guide:', error);
+      }
+    }
+    
+    // Close sidebar if open on mobile
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (sidebar && sidebar.classList.contains('open')) {
+      sidebar.classList.remove('open');
+      backdrop?.classList.remove('show');
+    }
+    
+    modal.style.display = 'flex';
+  },
+
+  closeGuideModal() {
+    const modal = document.getElementById('guide-modal');
+    if (modal) {
+      modal.style.display = 'none';
+    }
   },
 };
 

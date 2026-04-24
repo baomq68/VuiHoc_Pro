@@ -11,8 +11,8 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh tiểu học & THCS |
-| **Phiên bản** | v1.2.4 |
-| **Ngày cập nhật** | 2026-04-22 |
+| **Phiên bản** | v1.2.5 |
+| **Ngày cập nhật** | 2026-04-24 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
 | **Production URL** | https://vuihoc-pro.vercel.app |
@@ -212,6 +212,10 @@ Vercel CDN (Global)                                   Supabase Cloud
 ---
 
 ## 11. Changelog
+
+### v1.2.5 (2026-04-24)
+- 📖 **In-App Guide**: Bổ sung tính năng Xem Hướng dẫn sử dụng trực tiếp trên Dashboard Giáo viên. Sử dụng `marked.js` để render markdown thành giao diện thân thiện (Candy Pop/Pro Max UI), giúp giáo viên dễ dàng tra cứu cách dùng hệ thống.
+- ⚙️ **System**: Cập nhật phiên bản Cache Busting hệ thống lên 1.2.5.
 
 ### v1.2.3 (2026-04-22)
 - 🎨 **Đồng bộ hóa UI/UX**: 
