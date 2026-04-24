@@ -11,7 +11,7 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh tiểu học & THCS |
-| **Phiên bản** | v1.2.3 |
+| **Phiên bản** | v1.2.4 |
 | **Ngày cập nhật** | 2026-04-22 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
