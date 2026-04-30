@@ -97,6 +97,13 @@ const App = {
       roles: ['teacher'],
     });
 
+    Router.on('/teacher/guide', {
+      handler: () => TeacherGuide.render(),
+      afterRender: () => TeacherGuide.afterRender(),
+      requiresAuth: true,
+      roles: ['teacher'],
+    });
+
     // ── Student Routes ──
     Router.on('/student', {
       handler: () => StudentHome.render(),

@@ -57,11 +57,11 @@ const LoginPage = {
       <form id="code-form" onsubmit="LoginPage.handleCodeSubmit(event)">
         <div class="code-input-group mb-6" id="code-inputs">
           ${Array.from({ length: 6 }, (_, i) => `
-            <input type="text" class="code-input" id="code-${i}" maxlength="1"
+            <input type="text" class="code-input" id="code-${i}"
               oninput="LoginPage.handleCodeInput(event, ${i})"
               onkeydown="LoginPage.handleCodeKeydown(event, ${i})"
               onpaste="LoginPage.handleCodePaste(event)"
-              autocomplete="off" autocapitalize="off" spellcheck="false"
+              autocomplete="one-time-code" autocapitalize="off" spellcheck="false"
             />
           `).join('')}
         </div>
@@ -127,14 +127,40 @@ const LoginPage = {
 
   handleCodeInput(event, index) {
     const input = event.target;
-    let value = input.value;
+    let value = input.value.replace(/[^A-Za-z0-9]/g, '');
 
-    // Only allow alphanumeric
-    value = value.replace(/[^A-Za-z0-9]/g, '');
+    if (!value) {
+      input.value = '';
+      this._updateCode();
+      return;
+    }
+
+    // Handle OTP Autofill (Safari) or Safari Word Repetition Bug
+    if (value.length > 1) {
+      if (value.length === 6) {
+        // 1. OTP Autofill normally fills 6 characters at once
+        for (let i = 0; i < 6; i++) {
+          const targetInput = document.getElementById(`code-${i}`);
+          if (targetInput) targetInput.value = value[i];
+        }
+        const nextInput = document.getElementById(`code-5`);
+        if (nextInput) nextInput.focus();
+        this._updateCode();
+        return;
+      } else {
+        // 2. Safari Bug (composition/predictive text repeats previous characters)
+        // Or fast typing multiple chars: Just take the last inserted character
+        value = value.slice(-1);
+      }
+    }
+
+    // Assign the sanitized 1-character value
     input.value = value;
 
+    // Move to next input automatically
     if (value && index < 5) {
-      document.getElementById(`code-${index + 1}`).focus();
+      const nextInput = document.getElementById(`code-${index + 1}`);
+      if (nextInput) nextInput.focus();
     }
 
     this._updateCode();
@@ -153,13 +179,13 @@ const LoginPage = {
 
     for (let i = 0; i < 6; i++) {
       const input = document.getElementById(`code-${i}`);
-      input.value = clean[i] || '';
+      if (input) input.value = clean[i] || '';
     }
 
     this._updateCode();
-    if (clean.length === 6) {
-      document.getElementById(`code-5`).focus();
-    }
+    const nextIndex = Math.min(5, clean.length);
+    const nextInput = document.getElementById(`code-${nextIndex}`);
+    if (nextInput) nextInput.focus();
   },
 
   _updateCode() {

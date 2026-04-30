@@ -546,8 +546,8 @@ const Api = {
 
           const topStudents = (users || []).map(u => {
              const userResults = (results || []).filter(r => r.studentId === u.id);
-             const totalScore = userResults.reduce((sum, r) => sum + r.score, 0);
-             const totalTime = userResults.reduce((sum, r) => sum + r.timeSpent, 0);
+             const totalScore = userResults.reduce((sum, r) => sum + (r.score || 0), 0);
+             const totalTime = userResults.reduce((sum, r) => sum + (r.durationSeconds || 0), 0);
              const avgScore = userResults.length > 0 ? (totalScore / userResults.length).toFixed(1) : 0;
              return {
                 ...u,

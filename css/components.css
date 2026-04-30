@@ -58,6 +58,19 @@
   transform: translateY(-2px);
 }
 
+.btn-soft-primary {
+  background: hsla(250, 84%, 54%, 0.1);
+  color: var(--primary);
+  border: 1px solid hsla(250, 84%, 54%, 0.2);
+}
+
+.btn-soft-primary:hover:not(:disabled) {
+  background: hsla(250, 84%, 54%, 0.15);
+  color: var(--primary-dark);
+  border-color: hsla(250, 84%, 54%, 0.3);
+  transform: translateY(-1px);
+}
+
 .btn-success {
   background: var(--success);
   color: var(--text-white);

@@ -50,6 +50,7 @@ const TeacherDashboard = {
   },
 
   async afterRender() {
+    TeacherDashboard.restoreCollapseState();
     try {
       const stats = await Api.get('getTeacherStats', {});
       this._renderSubjects(stats.subjectStats || []);
@@ -103,13 +104,29 @@ const TeacherDashboard = {
 
     const topStudents = stats.topStudents || [];
     container.innerHTML = `
-      <div class="card p-8 span-2 flex flex-col justify-center animate-fade-in-up" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4); position: relative; overflow: hidden;">
-        <div style="position: absolute; right: -20px; top: -20px; font-size: 10rem; opacity: 0.1; transform: rotate(15deg); user-select: none; pointer-events: none;">🏆</div>
+      <div class="card p-8 span-2 flex flex-col justify-center animate-fade-in-up" style="background: linear-gradient(135deg, #4F46E5, #7C3AED); color: white; border: none; box-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.4); position: relative; overflow: hidden; border-radius: 20px; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px -10px rgba(99, 102, 241, 0.5)'; this.querySelector('.trophy-icon').style.transform='rotate(15deg) scale(1.1) translateY(-10px)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 30px -5px rgba(99, 102, 241, 0.4)'; this.querySelector('.trophy-icon').style.transform='rotate(15deg)';">
+        <!-- Modern Animated Background Elements -->
+        <div style="position: absolute; top: -20%; left: -10%; width: 50%; height: 60%; background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%); border-radius: 50%; filter: blur(20px);"></div>
+        <div style="position: absolute; bottom: -30%; right: -10%; width: 60%; height: 70%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); border-radius: 50%; filter: blur(30px);"></div>
+        
+        <!-- Floating Emojis/Icons -->
+        <div class="trophy-icon" style="position: absolute; right: 20px; top: -10px; font-size: 8rem; opacity: 0.15; transform: rotate(15deg); user-select: none; pointer-events: none; transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">🏆</div>
+        <div style="position: absolute; right: 140px; top: 40px; font-size: 3rem; opacity: 0.1; transform: rotate(-20deg); user-select: none; pointer-events: none;">🚀</div>
+        <div style="position: absolute; right: 80px; bottom: 20px; font-size: 4rem; opacity: 0.1; transform: rotate(10deg); user-select: none; pointer-events: none;">✨</div>
+
         <div style="position: relative; z-index: 1;">
-          <h4 class="mb-2" style="font-weight: 600; font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8;">Môn học sôi nổi nhất</h4>
-          <p class="font-extrabold" style="font-size: 3rem; line-height: 1.1; letter-spacing: -0.03em; text-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+          <div class="flex items-center gap-3 mb-3">
+            <div style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);">
+              <span style="font-size: 1.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">🔥</span>
+            </div>
+            <h4 style="margin: 0; font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.95);">Môn học sôi nổi nhất</h4>
+          </div>
+          <p style="font-weight: 900; font-size: 3.2rem; line-height: 1.1; letter-spacing: -0.03em; margin: 0; padding-bottom: 0.1em; background: linear-gradient(to bottom right, #ffffff, #e2e8f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 4px 20px rgba(0,0,0,0.15);">
             ${Utils.escapeHTML(stats.mostPracticed || '-')}
           </p>
+          <div style="margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 100px; font-size: 0.85rem; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);">
+            <span>Học sinh đang rất hứng thú với môn này! 🎉</span>
+          </div>
         </div>
       </div>
       
@@ -158,15 +175,18 @@ const TeacherDashboard = {
       { id: 'students', icon: '👤', label: 'Học sinh', path: '/teacher/students' },
       { id: 'settings', icon: '⚙️', label: 'Thiết lập bài thi', path: '/teacher/quiz-settings' },
       { id: 'stats', icon: '📈', label: 'Thống kê học sinh', path: '/teacher/stats' },
-      { id: 'guide', icon: '📖', label: 'Hướng dẫn sử dụng', onclick: 'TeacherDashboard.showGuideModal()' },
+      { id: 'guide', icon: '📖', label: 'Hướng dẫn sử dụng', path: '/teacher/guide' },
     ];
 
     return `
       <aside class="sidebar" id="admin-sidebar">
+        <div class="sidebar-collapse-toggle" onclick="TeacherDashboard.toggleCollapse()" title="Thu gọn / Mở rộng menu">
+          <svg id="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;transition:transform 0.3s ease;"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </div>
         <div class="sidebar-header">
           <div class="sidebar-brand">
             <span class="sidebar-brand-icon">${CONFIG.APP_ICON}</span>
-            <span>${CONFIG.APP_NAME}</span>
+            <span class="sidebar-brand-text">${CONFIG.APP_NAME}</span>
           </div>
           <div class="sidebar-role">Giáo viên</div>
         </div>
@@ -174,17 +194,19 @@ const TeacherDashboard = {
           <div class="sidebar-section">
             <div class="sidebar-section-title">Quản lý</div>
             ${links.map(l => `
-              <button class="sidebar-link ${activePage === l.id ? 'active' : ''}" onclick="${l.onclick || `Router.navigate('${l.path}')`}">
+              <button class="sidebar-link ${activePage === l.id ? 'active' : ''}" onclick="${l.onclick || `Router.navigate('${l.path}')`}" title="${l.label}">
                 <span class="sidebar-link-icon">${l.icon}</span>
-                <span>${l.label}</span>
+                <span class="sidebar-link-label">${l.label}</span>
               </button>
             `).join('')}
           </div>
         </nav>
-        <div class="sidebar-footer">
-          <button class="sidebar-link" onclick="Auth.logout()">
-            <span class="sidebar-link-icon">🚪</span>
-            <span>Đăng xuất</span>
+        <div class="sidebar-footer" style="padding-top: var(--space-4); border-top: 1px solid hsla(0, 0%, 100%, 0.06);">
+          <button class="sidebar-logout-btn" onclick="Auth.logout()" title="Đăng xuất">
+            <span class="sidebar-link-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </span>
+            <span class="sidebar-link-label">Đăng xuất</span>
           </button>
         </div>
       </aside>
@@ -198,115 +220,28 @@ const TeacherDashboard = {
     backdrop?.classList.toggle('show');
   },
 
-  async showGuideModal() {
-    let modal = document.getElementById('guide-modal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.className = 'modal-overlay';
-      modal.id = 'guide-modal';
-      modal.onclick = TeacherDashboard.closeGuideModal;
-      modal.innerHTML = `
-        <div class="modal animate-scale-up" style="max-width: 900px; width: 95%; max-height: 90vh; overflow-y: hidden; display: flex; flex-direction: column; padding: 0;" onclick="event.stopPropagation()">
-          <div class="modal-header" style="position: sticky; top: 0; background: var(--bg-surface); z-index: 10; border-bottom: 1px solid var(--border-light); padding: var(--space-4) var(--space-5);">
-            <h3 style="margin: 0; display: flex; items-center; gap: 8px;">📖 Cẩm nang Hướng dẫn</h3>
-            <button class="modal-close" onclick="TeacherDashboard.closeGuideModal()" style="position: static;">✕</button>
-          </div>
-          <div class="modal-body markdown-body" id="guide-content" style="padding: var(--space-5); overflow-y: auto; flex: 1; background: var(--bg-body);">
-            <div class="flex justify-center items-center p-8"><div class="spinner"></div></div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      
-      try {
-        let text = window.TEACHER_GUIDE_CONTENT || '';
-        if (!text) {
-          const response = await fetch('Docs/HUONG_DAN_GIAO_VIEN.md');
-          if (!response.ok) throw new Error('Network response was not ok');
-          text = await response.text();
-        }
-        
-        // Parse markdown to HTML using marked.js
-        let html = marked.parse(text);
-        
-        // Fix relative image paths to work from root index.html
-        html = html.replace(/src="\.\/images\//g, 'src="Docs/images/');
-        
-        const contentContainer = document.getElementById('guide-content');
-        contentContainer.innerHTML = html;
-        
-        // Apply Pro Max UI styling to markdown elements
-        contentContainer.style.lineHeight = '1.7';
-        contentContainer.style.fontSize = '1.05rem';
-        contentContainer.style.color = 'var(--text-primary)';
-        
-        contentContainer.querySelectorAll('img').forEach(img => {
-          img.style.maxWidth = '100%';
-          img.style.height = 'auto';
-          img.style.borderRadius = 'var(--radius-lg)';
-          img.style.boxShadow = 'var(--shadow-md)';
-          img.style.border = '1px solid var(--border-light)';
-          img.style.marginTop = 'var(--space-4)';
-          img.style.marginBottom = 'var(--space-4)';
-          img.style.display = 'block';
-        });
-        contentContainer.querySelectorAll('h1, h2').forEach(h => {
-          h.style.marginTop = 'var(--space-6)';
-          h.style.marginBottom = 'var(--space-3)';
-          h.style.paddingBottom = 'var(--space-2)';
-          if (h.tagName === 'H2') h.style.borderBottom = '2px dashed var(--border-light)';
-          h.style.color = 'var(--primary)';
-        });
-        contentContainer.querySelectorAll('h3, h4').forEach(h => {
-          h.style.marginTop = 'var(--space-4)';
-          h.style.marginBottom = 'var(--space-2)';
-          h.style.color = 'var(--text-main)';
-        });
-        contentContainer.querySelectorAll('ul, ol').forEach(list => {
-          list.style.paddingLeft = 'var(--space-6)';
-          list.style.marginBottom = 'var(--space-4)';
-        });
-        contentContainer.querySelectorAll('li').forEach(li => {
-          li.style.marginBottom = 'var(--space-2)';
-        });
-        contentContainer.querySelectorAll('blockquote').forEach(bq => {
-          bq.style.borderLeft = '4px solid var(--accent-purple)';
-          bq.style.paddingLeft = 'var(--space-4)';
-          bq.style.marginLeft = '0';
-          bq.style.color = 'var(--text-secondary)';
-          bq.style.background = 'linear-gradient(90deg, var(--primary-light), transparent)';
-          bq.style.padding = 'var(--space-4)';
-          bq.style.borderRadius = '0 var(--radius-md) var(--radius-md) 0';
-        });
-        contentContainer.querySelectorAll('a').forEach(a => {
-          a.style.color = 'var(--primary)';
-          a.style.textDecoration = 'none';
-          a.style.fontWeight = '600';
-          a.addEventListener('mouseenter', () => a.style.textDecoration = 'underline');
-          a.addEventListener('mouseleave', () => a.style.textDecoration = 'none');
-        });
-      } catch (error) {
-        document.getElementById('guide-content').innerHTML = '<div class="text-danger text-center p-8 font-bold">Không thể tải hướng dẫn sử dụng. Vui lòng thử lại sau.</div>';
-        console.error('Error loading guide:', error);
-      }
+  toggleCollapse() {
+    const layout = document.querySelector('.layout-admin');
+    if (!layout) return;
+    layout.classList.toggle('sidebar-collapsed');
+    const icon = document.getElementById('collapse-icon');
+    if (icon) {
+      icon.style.transform = layout.classList.contains('sidebar-collapsed') ? 'rotate(180deg)' : 'rotate(0deg)';
     }
-    
-    // Close sidebar if open on mobile
-    const sidebar = document.getElementById('admin-sidebar');
-    const backdrop = document.getElementById('sidebar-backdrop');
-    if (sidebar && sidebar.classList.contains('open')) {
-      sidebar.classList.remove('open');
-      backdrop?.classList.remove('show');
-    }
-    
-    modal.style.display = 'flex';
+    try { localStorage.setItem('vuihoc_sidebar_collapsed', layout.classList.contains('sidebar-collapsed') ? '1' : '0'); } catch(e) {}
   },
 
-  closeGuideModal() {
-    const modal = document.getElementById('guide-modal');
-    if (modal) {
-      modal.style.display = 'none';
-    }
+  restoreCollapseState() {
+    try {
+      if (localStorage.getItem('vuihoc_sidebar_collapsed') === '1') {
+        const layout = document.querySelector('.layout-admin');
+        if (layout) {
+          layout.classList.add('sidebar-collapsed');
+          const icon = document.getElementById('collapse-icon');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      }
+    } catch(e) {}
   },
 };
 
@@ -438,11 +373,11 @@ const TeacherQuestions = {
               </div>
 
               <!-- Media (Audio/Video) Section -->
-              <div class="card bg-surface mb-4" style="border: 1px solid var(--border-light); padding: var(--space-4);">
-                <div class="flex items-center gap-2 mb-3">
-                  <span style="font-size: 1.1rem;">🎵</span>
+              <div class="mb-4" style="background: var(--bg-main); border-radius: var(--radius-lg); padding: var(--space-4); border: 1px solid var(--border-light);">
+                <div class="flex items-center gap-2 mb-4">
+                  <div style="width:28px; height:28px; border-radius:6px; background: hsla(250, 84%, 54%, 0.1); display:flex; align-items:center; justify-content:center; color: var(--primary); font-size:1rem;">🎵</div>
                   <h4 style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Đa phương tiện (Audio / Video)</h4>
-                  <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem;">Tùy chọn</span>
+                  <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem; margin-left: auto;">Tùy chọn</span>
                 </div>
                 <div class="flex gap-2 mb-3" id="question-media-source-tabs">
                   <button type="button" class="btn btn-sm btn-outline btn-pill media-tab active" data-tab="link" onclick="TeacherQuestions.switchMediaTab('link', 'question')" style="font-size: 0.8rem;">🔗 Dán link</button>
@@ -472,12 +407,8 @@ const TeacherQuestions = {
                 <div id="options-container" class="flex flex-col stagger-children" style="gap: var(--space-2);">
                   <!-- Dynamic options injected here -->
                 </div>
-                <button type="button" class="btn w-full mt-4 flex items-center justify-center gap-2 animate-fade-in-up" 
-                        style="background: transparent; border: 1px dashed var(--border); color: var(--primary); transition: all 0.2s; font-weight: 600;"
-                        onmouseover="this.style.borderColor='var(--primary)';"
-                        onmouseout="this.style.borderColor='var(--border)';"
-                        onclick="TeacherQuestions.addOption()" id="btn-add-option">
-                  <svg style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                <button type="button" class="btn btn-soft-primary w-full mt-4 flex items-center justify-center gap-2 animate-fade-in-up" onclick="TeacherQuestions.addOption()" id="btn-add-option">
+                  <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                   Thêm lựa chọn
                 </button>
               </div>
@@ -494,7 +425,10 @@ const TeacherQuestions = {
 
               <div class="modal-footer mt-6">
                 <button type="button" class="btn btn-ghost" onclick="TeacherQuestions.closeModal()">Hủy</button>
-                <button type="submit" class="btn btn-primary" id="question-submit-btn">Lưu câu hỏi</button>
+                <button type="submit" class="btn btn-primary" id="question-submit-btn">
+                  <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Lưu câu hỏi
+                </button>
               </div>
             </form>
           </div>
@@ -512,12 +446,12 @@ const TeacherQuestions = {
             <form id="group-form" onsubmit="event.preventDefault(); TeacherQuestions.saveQuestionGroup();">
               <input type="hidden" id="group-id" value="">
               <!-- Group Header -->
-              <div class="card bg-surface mb-4" style="border: 2px solid var(--accent-purple); border-radius: var(--radius-lg); padding: var(--space-5);">
-                <div class="flex items-center gap-2 mb-4">
-                  <div style="width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, var(--primary), var(--accent-purple)); display:flex; align-items:center; justify-content:center; color:white; font-size:0.9rem;">📋</div>
-                  <h4 style="margin:0; font-weight:700;">Đề bài chung (Context)</h4>
+              <div class="mb-5" style="background: var(--surface); border: 1px solid var(--border-light); border-left: 4px solid var(--primary); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-3 mb-5">
+                  <div style="width:36px; height:36px; border-radius:8px; background: hsla(250, 84%, 54%, 0.1); display:flex; align-items:center; justify-content:center; color: var(--primary); font-size:1.1rem;">📋</div>
+                  <h4 style="margin:0; font-weight:700; font-size: 1.1rem; color: var(--text-primary);">Đề bài chung (Context)</h4>
                 </div>
-                <div class="grid-3 mb-4">
+                <div class="grid-3 mb-5" style="gap: var(--space-6);">
                   <div class="form-group">
                     <label class="form-label">Môn học *</label>
                     <select class="form-select" id="group-subjectId" required></select>
@@ -539,11 +473,11 @@ const TeacherQuestions = {
                   <label class="form-label">Nội dung đề bài chung *</label>
                   <textarea class="form-input" id="group-context-text" rows="4" required placeholder="VD: Biểu đồ cột kép biểu diễn sĩ số các lớp khối 6..."></textarea>
                 </div>
-                <div class="card bg-surface mb-2" style="border: 1px solid var(--border-light); padding: var(--space-4);">
-                  <div class="flex items-center gap-2 mb-3">
-                    <span style="font-size: 1.1rem;">🎵</span>
+                <div class="mb-2" style="background: var(--bg-main); border-radius: var(--radius-lg); padding: var(--space-4); border: 1px solid var(--border-light);">
+                  <div class="flex items-center gap-2 mb-4">
+                    <div style="width:28px; height:28px; border-radius:6px; background: hsla(250, 84%, 54%, 0.1); display:flex; align-items:center; justify-content:center; color: var(--primary); font-size:1rem;">🎵</div>
                     <h4 style="margin: 0; font-size: var(--font-size-md); font-weight: 600;">Đa phương tiện (Audio / Video)</h4>
-                    <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem;">Tùy chọn</span>
+                    <span class="badge" style="background: var(--info-bg); color: var(--info); font-size: 0.7rem; margin-left: auto;">Tùy chọn</span>
                   </div>
                   <div class="flex gap-2 mb-3" id="group-media-source-tabs">
                     <button type="button" class="btn btn-sm btn-outline btn-pill media-tab active" data-tab="link" onclick="TeacherQuestions.switchMediaTab('link', 'group')" style="font-size: 0.8rem;">🔗 Dán link</button>
@@ -568,20 +502,25 @@ const TeacherQuestions = {
               </div>
 
               <!-- Child Questions -->
-              <div class="flex justify-between items-center mb-3">
-                <h4 style="margin:0; font-weight:700;">📝 Các câu hỏi con</h4>
+              <div class="flex justify-between items-center mb-4 mt-2">
+                <h4 style="margin:0; font-weight:700; font-size: 1.1rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 1.2rem;">📝</span> Các câu hỏi con
+                </h4>
               </div>
               <div id="group-children-container">
                 <!-- Dynamic children injected here -->
               </div>
-              <button type="button" class="btn btn-outline w-full mt-3 flex items-center justify-center gap-2" onclick="TeacherQuestions.addGroupChild()" style="border-style: dashed; border-color: var(--accent-purple); color: var(--accent-purple);">
-                <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              <button type="button" class="btn btn-soft-primary w-full mt-3 flex items-center justify-center gap-2" onclick="TeacherQuestions.addGroupChild()">
+                <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                 Thêm câu hỏi con
               </button>
 
               <div class="modal-footer mt-6">
                 <button type="button" class="btn btn-ghost" onclick="TeacherQuestions.closeGroupModal()">Hủy</button>
-                <button type="submit" class="btn btn-primary" id="group-submit-btn" style="background: linear-gradient(135deg, var(--primary), var(--accent-purple));">💾 Lưu nhóm câu hỏi</button>
+                <button type="submit" class="btn btn-primary" id="group-submit-btn">
+                  <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Lưu nhóm câu hỏi
+                </button>
               </div>
             </form>
           </div>
@@ -592,6 +531,7 @@ const TeacherQuestions = {
   },
 
   async afterRender(params = {}) {
+    TeacherDashboard.restoreCollapseState();
     if (params.subjectId) this.currentFilters.subjectId = params.subjectId;
     
     try {
@@ -1507,6 +1447,7 @@ const TeacherQuizSettings = {
   examPeriods: [],
 
   async afterRender() {
+    TeacherDashboard.restoreCollapseState();
     try {
       const [settings, subjects, examPeriods] = await Promise.all([
         Api.get('getQuizSettings'),
@@ -1643,6 +1584,10 @@ const TeacherQuizSettings = {
 // Teacher Stats
 // ============================================================
 const TeacherStats = {
+  results: [],
+  examPeriods: [],
+  filters: { subject: '', examPeriodId: '', dateFrom: '', dateTo: '', studentName: '', sortBy: 'date', sortOrder: 'desc' },
+
   async render() {
     return `
       <div class="layout-admin">
@@ -1651,12 +1596,12 @@ const TeacherStats = {
           <div class="page-header flex justify-between items-center">
             <div>
               <h1 class="page-title">📈 Thống kê học sinh</h1>
-              <p class="page-subtitle">Theo dõi tiến bộ ôn tập của lớp</p>
+              <p class="page-subtitle">Theo dõi tiến bộ ôn tập của toàn bộ học sinh trong lớp</p>
             </div>
             <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
           </div>
 
-          <div class="card mb-6" id="class-results">
+          <div class="card mb-6" id="class-results" style="padding: var(--space-6);">
             <div class="skeleton" style="height: 300px;"></div>
           </div>
         </div>
@@ -1666,47 +1611,246 @@ const TeacherStats = {
   },
 
   async afterRender() {
+    TeacherDashboard.restoreCollapseState();
     try {
-      const results = await Api.get('getClassResults', {});
-      this._renderResults(results);
+      const [results, examPeriods] = await Promise.all([
+        Api.get('getClassResults', {}),
+        Api.get('getExamPeriods', {})
+      ]);
+      this.results = results || [];
+      this.examPeriods = examPeriods || [];
+      this._renderHistory();
     } catch (e) {
       Toast.error('Không thể tải thống kê', 'Lỗi');
     }
   },
 
-  _renderResults(results) {
+  onFilterChange() {
+    this.filters.subject = document.getElementById('stats-filter-subject')?.value || '';
+    this.filters.examPeriodId = document.getElementById('stats-filter-exam')?.value || '';
+    this.filters.studentName = document.getElementById('stats-filter-student')?.value.toLowerCase().trim() || '';
+    this.filters.dateFrom = document.getElementById('stats-filter-from')?.value || '';
+    this.filters.dateTo = document.getElementById('stats-filter-to')?.value || '';
+    this._renderHistoryTable();
+  },
+
+  onSort(column) {
+    if (this.filters.sortBy === column) {
+      this.filters.sortOrder = this.filters.sortOrder === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.filters.sortBy = column;
+      this.filters.sortOrder = 'desc';
+    }
+    this._renderHistoryTable();
+  },
+
+  _renderHistory() {
     const container = document.getElementById('class-results');
     if (!container) return;
 
-    if (results.length === 0) {
-      container.innerHTML = '<div class="empty-state p-8"><div class="empty-state-text">Chưa có dữ liệu ôn tập.</div></div>';
+    // Extract unique subjects
+    const uniqueSubjects = [...new Set(this.results.map(r => r.subjectName))].filter(Boolean).sort();
+
+    container.innerHTML = `
+      <div class="flex justify-between items-center mb-4">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 1.5rem;">📋</span> 
+          <span>Lịch sử ôn tập lớp</span>
+        </h3>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('stats-filters').classList.toggle('hidden')" style="color: var(--primary); font-weight: 600;">
+          <svg style="width:16px;height:16px;margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+          Bộ lọc nâng cao
+        </button>
+      </div>
+
+      <div id="stats-filters" class="card bg-surface mb-6 animate-fade-in-down" style="padding: var(--space-4); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: ${this.results.length === 0 ? 'none' : 'block'};">
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4);">
+          <div class="form-group mb-0">
+            <label class="form-label text-muted" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Học sinh</label>
+            <input type="text" class="form-input" id="stats-filter-student" oninput="TeacherStats.onFilterChange()" placeholder="Nhập tên học sinh..." style="border-color: var(--border); box-shadow: none;">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label text-muted" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Môn học</label>
+            <select class="form-select" id="stats-filter-subject" onchange="TeacherStats.onFilterChange()" style="border-color: var(--border); box-shadow: none;">
+              <option value="">Tất cả môn học</option>
+              ${uniqueSubjects.map(s => `<option value="${s}">${Utils.escapeHTML(s)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label text-muted" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Kỳ thi</label>
+            <select class="form-select" id="stats-filter-exam" onchange="TeacherStats.onFilterChange()" style="border-color: var(--border); box-shadow: none;">
+              <option value="">Tất cả kỳ thi</option>
+              ${this.examPeriods.map(e => `<option value="${e.id}">${Utils.escapeHTML(e.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label text-muted" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Từ ngày</label>
+            <input type="date" class="form-input" id="stats-filter-from" onchange="TeacherStats.onFilterChange()" style="border-color: var(--border); box-shadow: none;">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label text-muted" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Đến ngày</label>
+            <input type="date" class="form-input" id="stats-filter-to" onchange="TeacherStats.onFilterChange()" style="border-color: var(--border); box-shadow: none;">
+          </div>
+        </div>
+      </div>
+
+      <div id="stats-history-table-container"></div>
+    `;
+    this._renderHistoryTable();
+  },
+
+  _renderHistoryTable() {
+    const container = document.getElementById('stats-history-table-container');
+    if (!container) return;
+
+    if (this.results.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state p-8" style="background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border);">
+          <div class="empty-state-icon" style="font-size: 2.5rem; opacity: 0.8;">📭</div>
+          <div class="empty-state-title" style="margin-top: 16px;">Chưa có lịch sử làm bài</div>
+          <div class="empty-state-text" style="max-width: 300px; margin: 0 auto;">Các bài tập của học sinh sẽ hiển thị tại đây sau khi hoàn thành.</div>
+        </div>
+      `;
       return;
     }
 
-    const sorted = [...results].sort((a, b) => new Date(b.date) - new Date(a.date));
+    // Apply Filters
+    let filtered = this.results.filter(r => {
+      if (this.filters.subject && r.subjectName !== this.filters.subject) return false;
+      if (this.filters.examPeriodId && r.examPeriodId !== this.filters.examPeriodId) return false;
+      if (this.filters.studentName && !(r.studentName || '').toLowerCase().includes(this.filters.studentName)) return false;
+      
+      const rDate = new Date(r.endTime || r.createdAt || r.date);
+      rDate.setHours(0,0,0,0);
+      if (this.filters.dateFrom) {
+        const from = new Date(this.filters.dateFrom);
+        from.setHours(0,0,0,0);
+        if (rDate < from) return false;
+      }
+      if (this.filters.dateTo) {
+        const to = new Date(this.filters.dateTo);
+        to.setHours(23,59,59,999);
+        if (rDate > to) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state p-8" style="background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border);">
+          <div class="empty-state-icon" style="font-size: 2.5rem; opacity: 0.5;">🔍</div>
+          <div class="empty-state-text">Không tìm thấy kết quả nào phù hợp với bộ lọc.</div>
+          <button class="btn btn-outline btn-sm mt-4" onclick="document.getElementById('stats-filter-student').value=''; document.getElementById('stats-filter-subject').value=''; document.getElementById('stats-filter-exam').value=''; document.getElementById('stats-filter-from').value=''; document.getElementById('stats-filter-to').value=''; TeacherStats.onFilterChange();">Xóa bộ lọc</button>
+        </div>
+      `;
+      return;
+    }
+
+    // Apply Sorting
+    filtered.sort((a, b) => {
+      let valA, valB;
+      if (this.filters.sortBy === 'date') {
+        valA = new Date(a.endTime || a.createdAt || a.date).getTime();
+        valB = new Date(b.endTime || b.createdAt || b.date).getTime();
+      } else if (this.filters.sortBy === 'student') {
+        valA = a.studentName || '';
+        valB = b.studentName || '';
+      } else if (this.filters.sortBy === 'score') {
+        valA = parseFloat(a.score);
+        valB = parseFloat(b.score);
+      } else if (this.filters.sortBy === 'duration') {
+        valA = a.durationSeconds || 0;
+        valB = b.durationSeconds || 0;
+      } else if (this.filters.sortBy === 'subject') {
+        valA = a.subjectName || '';
+        valB = b.subjectName || '';
+      }
+
+      if (valA < valB) return this.filters.sortOrder === 'asc' ? -1 : 1;
+      if (valA > valB) return this.filters.sortOrder === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    const sortIcon = (col) => {
+      if (this.filters.sortBy !== col) return '<span style="opacity:0.2; font-size: 0.8em; margin-left: 4px;">↕</span>';
+      return this.filters.sortOrder === 'asc' ? '<span style="color: var(--primary); font-size: 0.8em; margin-left: 4px;">↑</span>' : '<span style="color: var(--primary); font-size: 0.8em; margin-left: 4px;">↓</span>';
+    };
+
     container.innerHTML = `
-      <h3 class="mb-4">📋 Lịch sử ôn tập lớp</h3>
-      <div class="table-container">
-        <table class="table">
-          <thead>
-            <tr><th>Ngày</th><th>Học sinh</th><th>Môn</th><th>Đúng/Tổng</th><th>Điểm</th><th>Thời gian</th></tr>
+      <div class="table-container animate-fade-in" style="border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);">
+        <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0;">
+          <thead style="background: var(--bg-surface); position: sticky; top: 0; z-index: 10;">
+            <tr>
+              <th style="cursor: pointer; padding: var(--space-4) var(--space-5); user-select: none; border-bottom: 1px solid var(--border-light);" onclick="TeacherStats.onSort('date')">
+                <div class="flex items-center hover:text-primary transition-colors font-bold uppercase tracking-wider text-xs">Ngày nộp ${sortIcon('date')}</div>
+              </th>
+              <th style="cursor: pointer; padding: var(--space-4) var(--space-5); user-select: none; border-bottom: 1px solid var(--border-light);" onclick="TeacherStats.onSort('student')">
+                <div class="flex items-center hover:text-primary transition-colors font-bold uppercase tracking-wider text-xs">Học sinh ${sortIcon('student')}</div>
+              </th>
+              <th style="cursor: pointer; padding: var(--space-4) var(--space-5); user-select: none; border-bottom: 1px solid var(--border-light);" onclick="TeacherStats.onSort('subject')">
+                <div class="flex items-center hover:text-primary transition-colors font-bold uppercase tracking-wider text-xs">Môn học ${sortIcon('subject')}</div>
+              </th>
+              <th style="padding: var(--space-4) var(--space-5); text-align: center; border-bottom: 1px solid var(--border-light); font-bold uppercase tracking-wider text-xs">Kết quả</th>
+              <th style="cursor: pointer; padding: var(--space-4) var(--space-5); text-align: center; user-select: none; border-bottom: 1px solid var(--border-light);" onclick="TeacherStats.onSort('score')">
+                <div class="flex justify-center items-center hover:text-primary transition-colors font-bold uppercase tracking-wider text-xs">Điểm ${sortIcon('score')}</div>
+              </th>
+              <th style="cursor: pointer; padding: var(--space-4) var(--space-5); text-align: right; user-select: none; border-bottom: 1px solid var(--border-light);" onclick="TeacherStats.onSort('duration')">
+                <div class="flex justify-end items-center hover:text-primary transition-colors font-bold uppercase tracking-wider text-xs">Thời gian ${sortIcon('duration')}</div>
+              </th>
+            </tr>
           </thead>
-          <tbody>
-            ${sorted.map(r => `
-              <tr>
-                <td>${Utils.formatDate(r.date)}</td>
-                <td class="font-semibold">${Utils.escapeHTML(r.studentName)}</td>
-                <td>${Utils.escapeHTML(r.subjectName)}</td>
-                <td><span class="text-success">${r.correctCount}</span>/${r.totalQuestions}</td>
-                <td><span class="badge ${r.score >= 7 ? 'badge-success' : r.score >= 5 ? 'badge-warning' : 'badge-danger'}">${r.score}</span></td>
-                <td class="text-muted">${Utils.formatDuration(r.durationSeconds)}</td>
+          <tbody style="background: white;">
+            ${filtered.map((r, index) => {
+              const rawDuration = Utils.formatDuration(r.durationSeconds || 0);
+              const durationParts = rawDuration.split(':');
+              const displayDuration = durationParts.length === 3 
+                ? durationParts[0] + 'h ' + durationParts[1] + 'p ' + durationParts[2] + 's' 
+                : durationParts[0] + 'p ' + durationParts[1] + 's';
+              
+              const subjectStyle = Utils.getSubjectStyle(r.subjectName);
+              
+              return `
+              <tr style="transition: background-color 0.2s; border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};" onmouseover="this.style.backgroundColor='var(--surface-hover)'" onmouseout="this.style.backgroundColor='transparent'">
+                <td style="padding: var(--space-4) var(--space-5); border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};">
+                  <div class="font-medium" style="color: var(--text-primary); font-size: 0.95rem;">${Utils.formatDateTime(r.endTime || r.createdAt || r.date)}</div>
+                </td>
+                <td style="padding: var(--space-4) var(--space-5); border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};">
+                  <div class="flex items-center gap-2">
+                    <div style="width:28px;height:28px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;">
+                       ${(r.studentName || 'U').charAt(0).toUpperCase()}
+                    </div>
+                    <span class="font-semibold text-main">${Utils.escapeHTML(r.studentName)}</span>
+                  </div>
+                </td>
+                <td style="padding: var(--space-4) var(--space-5); border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};">
+                  <span class="badge" style="background: ${subjectStyle.color}15; color: ${subjectStyle.color}; font-weight: 700; border: 1px solid ${subjectStyle.color}30; padding: 4px 10px; border-radius: 6px;">
+                    <span style="margin-right: 4px;">${subjectStyle.icon}</span> ${Utils.escapeHTML(r.subjectName)}
+                  </span>
+                </td>
+                <td style="padding: var(--space-4) var(--space-5); text-align: center; border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};">
+                  <div class="flex items-center justify-center gap-1" style="background: var(--bg-surface); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border-light); display: inline-flex;">
+                    <span class="text-success font-bold" style="font-size: 0.95rem;">${r.correctCount}</span>
+                    <span class="text-muted" style="font-size: 0.8rem; margin: 0 2px;">/</span>
+                    <span class="text-secondary font-medium" style="font-size: 0.9rem;">${r.totalQuestions}</span>
+                  </div>
+                </td>
+                <td style="padding: var(--space-4) var(--space-5); text-align: center; border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};">
+                  <span class="badge ${r.score >= 8 ? 'badge-success' : r.score >= 5 ? 'badge-warning' : 'badge-danger'}" style="font-weight: 900; font-size: 1.1rem; padding: 6px 14px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    ${parseFloat(r.score).toFixed(1)}
+                  </span>
+                </td>
+                <td style="padding: var(--space-4) var(--space-5); text-align: right; border-bottom: ${index === filtered.length - 1 ? 'none' : '1px solid var(--border-light)'};">
+                  <span class="font-medium" style="color: var(--text-secondary); font-size: 0.9rem; background: var(--bg-main); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-light); display: inline-flex; align-items: center; gap: 6px;">
+                    <span style="opacity: 0.6; font-size: 1rem;">⏱️</span> ${displayDuration}
+                  </span>
+                </td>
               </tr>
-            `).join('')}
+            `}).join('')}
           </tbody>
         </table>
       </div>
     `;
-  },
+  }
 };
 
 // ============================================================
@@ -1784,6 +1928,7 @@ const TeacherStudents = {
   students: [],
 
   async afterRender() {
+    TeacherDashboard.restoreCollapseState();
     try {
       const users = await Api.get('getUsers');
       const currentUser = Auth.getCurrentUser();
@@ -1981,5 +2126,106 @@ const TeacherStudents = {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  }
+};
+
+// ============================================================
+// Teacher Guide — Full Page (replaces popup modal)
+// ============================================================
+const TeacherGuide = {
+  async render() {
+    return `
+      <div class="layout-admin">
+        ${TeacherDashboard.renderSidebar('guide')}
+        <div class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">📖 Hướng dẫn sử dụng</h1>
+              <p class="page-subtitle">Cẩm nang vận hành ${CONFIG.APP_NAME} dành cho giáo viên</p>
+            </div>
+            <button class="sidebar-toggle" onclick="TeacherDashboard.toggleSidebar()">☰</button>
+          </div>
+
+          <div class="card" id="guide-page-content" style="padding: var(--space-6) var(--space-8); overflow-x: hidden;">
+            <div class="flex justify-center items-center p-8"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="TeacherDashboard.toggleSidebar()"></div>
+    `;
+  },
+
+  async afterRender() {
+    TeacherDashboard.restoreCollapseState();
+    const container = document.getElementById('guide-page-content');
+    if (!container) return;
+
+    try {
+      let text = window.TEACHER_GUIDE_CONTENT || '';
+      if (!text) {
+        const response = await fetch('Docs/HUONG_DAN_GIAO_VIEN.md');
+        if (!response.ok) throw new Error('Network response was not ok');
+        text = await response.text();
+      }
+
+      let html = marked.parse(text);
+      html = html.replace(/src="\.\/images\//g, 'src="Docs/images/');
+
+      container.innerHTML = html;
+
+      // Apply Pro Max UI styling
+      container.style.lineHeight = '1.8';
+      container.style.fontSize = '1.05rem';
+      container.style.color = 'var(--text-primary)';
+
+      container.querySelectorAll('img').forEach(img => {
+        img.style.maxWidth = '100%';
+        img.style.height = 'auto';
+        img.style.borderRadius = 'var(--radius-lg)';
+        img.style.boxShadow = 'var(--shadow-md)';
+        img.style.border = '1px solid var(--border-light)';
+        img.style.marginTop = 'var(--space-4)';
+        img.style.marginBottom = 'var(--space-4)';
+        img.style.display = 'block';
+      });
+      container.querySelectorAll('h1, h2').forEach(h => {
+        h.style.marginTop = 'var(--space-8)';
+        h.style.marginBottom = 'var(--space-3)';
+        h.style.paddingBottom = 'var(--space-2)';
+        if (h.tagName === 'H2') h.style.borderBottom = '2px dashed var(--border-light)';
+        h.style.color = 'var(--primary)';
+      });
+      container.querySelectorAll('h3, h4').forEach(h => {
+        h.style.marginTop = 'var(--space-5)';
+        h.style.marginBottom = 'var(--space-2)';
+        h.style.color = 'var(--text-main)';
+      });
+      container.querySelectorAll('ul, ol').forEach(list => {
+        list.style.paddingLeft = 'var(--space-6)';
+        list.style.marginBottom = 'var(--space-4)';
+      });
+      container.querySelectorAll('li').forEach(li => {
+        li.style.marginBottom = 'var(--space-2)';
+      });
+      container.querySelectorAll('blockquote').forEach(bq => {
+        bq.style.borderLeft = '4px solid var(--accent-purple)';
+        bq.style.paddingLeft = 'var(--space-4)';
+        bq.style.marginLeft = '0';
+        bq.style.color = 'var(--text-secondary)';
+        bq.style.background = 'linear-gradient(90deg, var(--primary-light), transparent)';
+        bq.style.padding = 'var(--space-4)';
+        bq.style.borderRadius = '0 var(--radius-md) var(--radius-md) 0';
+      });
+      container.querySelectorAll('a').forEach(a => {
+        a.style.color = 'var(--primary)';
+        a.style.textDecoration = 'none';
+        a.style.fontWeight = '600';
+        a.addEventListener('mouseenter', () => a.style.textDecoration = 'underline');
+        a.addEventListener('mouseleave', () => a.style.textDecoration = 'none');
+      });
+    } catch (error) {
+      container.innerHTML = '<div class="text-danger text-center p-8 font-bold">Không thể tải hướng dẫn sử dụng. Vui lòng thử lại sau.</div>';
+      console.error('Error loading guide:', error);
+    }
   }
 };

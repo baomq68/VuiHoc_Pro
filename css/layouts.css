@@ -201,7 +201,131 @@
   margin-left: 260px;
   padding: var(--space-8);
   min-height: 100vh;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* ── Sidebar Collapsed State ── */
+.sidebar-collapsed .sidebar {
+  width: 68px;
+  overflow: hidden;
+}
+
+.sidebar-collapsed .sidebar-brand-text,
+.sidebar-collapsed .sidebar-role,
+.sidebar-collapsed .sidebar-section-title,
+.sidebar-collapsed .sidebar-link-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+.sidebar-collapsed .sidebar-link {
+  justify-content: center;
+  padding: var(--space-3);
+  margin: 0 var(--space-2) var(--space-1) var(--space-2);
+}
+
+.sidebar-collapsed .sidebar-link-icon {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.sidebar-collapsed .sidebar-header {
+  padding: 0 var(--space-2);
+  text-align: center;
+}
+
+.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+}
+
+.sidebar-collapsed .sidebar-footer {
+  padding: var(--space-4) var(--space-2);
+}
+
+.sidebar-collapsed .main-content {
+  margin-left: 68px;
+}
+
+.sidebar .sidebar-brand-text,
+.sidebar .sidebar-role,
+.sidebar .sidebar-section-title,
+.sidebar .sidebar-link-label {
+  transition: opacity 0.25s ease 0.05s, width 0.25s ease;
+}
+
+.sidebar {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform var(--transition-base);
+}
+
+/* ── Sidebar Collapse Toggle (Modern Chevron) ── */
+.sidebar-collapse-toggle {
+  position: absolute;
+  top: 32px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-collapse-toggle:hover {
+  background: var(--primary-bg);
+  color: var(--primary);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.sidebar-collapsed .sidebar-collapse-toggle {
+  right: -12px;
+}
+
+/* ── Logout Button Refined ── */
+.sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin: 0 var(--space-4) var(--space-4) var(--space-4);
+  border-radius: var(--radius-md);
+  color: hsla(0, 0%, 100%, 0.7);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.2s ease;
+  width: calc(100% - var(--space-8));
+}
+
+.sidebar-logout-btn:hover {
+  background: hsla(0, 100%, 60%, 0.1);
+  color: #ff6b6b;
+  border-color: hsla(0, 100%, 60%, 0.2);
+}
+
+.sidebar-collapsed .sidebar-logout-btn {
+  width: calc(100% - var(--space-4));
+  margin: 0 var(--space-2) var(--space-4) var(--space-2);
+  justify-content: center;
+  padding: var(--space-3);
+}
+
+.sidebar-collapsed .sidebar-logout-btn .sidebar-link-label {
+  display: none;
+}
+
 
 .page-header {
   margin-bottom: var(--space-8);
@@ -924,5 +1048,107 @@
 
   .result-percentage {
     font-size: var(--font-size-3xl);
+  }
+}
+
+/* ── Mobile Landscape Optimization ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .sidebar {
+    width: 68px;
+    overflow: hidden;
+  }
+
+  .sidebar .sidebar-brand-text,
+  .sidebar .sidebar-role,
+  .sidebar .sidebar-section-title,
+  .sidebar .sidebar-link-label {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+  }
+
+  .sidebar .sidebar-link {
+    justify-content: center;
+    padding: var(--space-2);
+    margin: 0 var(--space-1) var(--space-1) var(--space-1);
+  }
+
+  .sidebar .sidebar-header {
+    padding: 0 var(--space-2);
+    margin-bottom: var(--space-3);
+    text-align: center;
+  }
+
+  .sidebar .sidebar-brand {
+    justify-content: center;
+  }
+
+  .sidebar .sidebar-footer {
+    padding: var(--space-2);
+  }
+
+  .sidebar .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 68px;
+    padding: var(--space-4);
+  }
+
+  .page-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .page-subtitle {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ── Tablet landscape sidebar auto-collapse ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar-collapsed .sidebar,
+  .layout-admin .sidebar {
+    width: 68px;
+  }
+
+  .layout-admin .sidebar-brand-text,
+  .layout-admin .sidebar-role,
+  .layout-admin .sidebar-section-title,
+  .layout-admin .sidebar-link-label {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+  }
+
+  .layout-admin .sidebar-link {
+    justify-content: center;
+    padding: var(--space-3);
+    margin: 0 var(--space-2) var(--space-1) var(--space-2);
+  }
+
+  .layout-admin .sidebar-header {
+    padding: 0 var(--space-2);
+    text-align: center;
+  }
+
+  .layout-admin .sidebar-brand {
+    justify-content: center;
+  }
+
+  .layout-admin .sidebar-footer {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .layout-admin .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 68px;
   }
 }

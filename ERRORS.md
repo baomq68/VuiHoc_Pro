@@ -51,3 +51,39 @@
   2. Tăng số version (Cache-Busting) cho tất cả các script trong `index.html` lên `?v=1.2.6`.
 - **Prevention**: Khi fix bất kỳ lỗi Javascript tĩnh nào được load qua thẻ `<script>`, PHẢI luôn thay đổi/cập nhật query version `?v=xxx` trong file HTML để trình duyệt chịu tải lại mã nguồn mới nhất thay vì dùng bản trong bộ nhớ đệm (Cache).
 - **Status**: Fixed
+
+---
+
+## [2026-04-30 16:26] - Lỗi lặp ký tự khi nhập mã đăng nhập trên Safari
+
+- **Type**: Logic Error / Browser Compatibility
+- **Severity**: Medium
+- **File**: `js/pages/LoginPage.js`
+- **Agent**: Tiểu Bảo
+- **Root Cause**: Tính năng tự động điền và gợi ý từ (predictive text) của Safari/iOS không xóa bộ đệm (composition buffer) khi Javascript dùng `.focus()` chuyển ô nhập liệu nhanh. Kết quả là Safari nối ký tự cũ vào ký tự mới (ví dụ nhập "J", ô tiếp theo gõ "T" thành "JT").
+- **Error Message**: (Không có log lỗi, nhưng UI hiển thị sai giá trị ở các ô nhập mã, bị dồn chữ).
+- **Fix Applied**: 
+  1. Thêm thuộc tính `autocomplete="one-time-code"` cho các ô `input` để ra hiệu cho Safari tắt gợi ý từ chuẩn xác.
+  2. Bỏ thuộc tính `maxlength="1"` để không làm cụt mã khi Apple OTP Autofill tự động điền (Autofill thường chèn cả 6 số vào ô đầu tiên, nếu có `maxlength` sẽ bị cắt còn 1 số).
+  3. Viết lại hàm `handleCodeInput` tối giản và mạnh mẽ hơn: Nếu giá trị thay đổi có độ dài > 1, hệ thống chỉ kiểm tra nếu bằng 6 thì phân bổ (OTP Autofill). Nếu khác 6 (lỗi Safari tự lặp ký tự hoặc gõ bộ gõ tiếng Việt Telex/VNI), hệ thống mặc định cắt lấy ký tự cuối cùng (`slice(-1)`).
+  4. Sửa lại hàm `handleCodePaste` để focus đúng ô tiếp theo khi người dùng chỉ paste một phần mã (ví dụ paste 3 số).
+- **Prevention**: Khi làm giao diện nhập OTP 6 ô độc lập, không dùng `maxlength="1"` nếu muốn hỗ trợ tốt iOS Autofill. Tránh phụ thuộc vào `event.inputType` và `event.data` vì bộ gõ (IME) Tiếng Việt hoặc Safari có thể ghi đè chúng không chuẩn xác. Thay vào đó hãy xử lý chuỗi thực tế trong `input.value`.
+- **Status**: Fixed (Iterative robust update)
+
+## [2026-04-30 16:55] - Can't find variable: TeacherDashboard (SyntaxError)
+
+- **Type**: Syntax/Agent
+- **Severity**: High
+- **File**: `js/pages/StudentStats.js` và `js/pages/TeacherPages.js`
+- **Agent**: Tiểu bảo
+- **Root Cause**: Quá trình Agent (Tiểu bảo) ghi đè mã nguồn bằng các tool đã vô tình sử dụng ký tự escape cho backtick (`\``) bên trong một khối Template Literal (`${...}`). Điều này dẫn đến lỗi Cú pháp (SyntaxError: Invalid or unexpected token) làm cho trình duyệt từ chối load toàn bộ file JS.
+- **Error Message**: 
+  ```
+  SyntaxError: Invalid or unexpected token
+  Can't find variable: TeacherDashboard
+  ```
+- **Fix Applied**: Thay thế các đoạn code dùng Template Literal lồng ghép phức tạp thành việc nối chuỗi (String Concatenation) thông thường `durationParts[0] + 'h ' + ...` để tránh mọi rủi ro về escape ký tự.
+- **Prevention**: Khi dùng lệnh thay thế code, không sử dụng `\`\`` trong nội dung template literal lồng ghép vì bộ phân tích cú pháp JSON và JS có thể gây xung đột. Ưu tiên các phương thức an toàn hơn như nối chuỗi nếu nằm trong vùng innerHTML.
+- **Status**: Fixed
+
+---
