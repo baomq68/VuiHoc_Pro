@@ -2237,7 +2237,7 @@ const TeacherGuide = {
       }
 
       let html = marked.parse(text);
-      html = html.replace(/src="\.\/images\//g, 'src="Docs/images/');
+      html = html.replace(/src="\.\/images\//g, 'src="/Docs/images/');
 
       container.innerHTML = html;
 
