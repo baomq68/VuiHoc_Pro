@@ -1,7 +1,7 @@
 <div style="text-align: center; margin-top: 50px; margin-bottom: 50px;">
   <h1 style="font-size: 36px; color: #4F46E5;">📘 CẨM NANG HƯỚNG DẪN SỬ DỤNG VUIHỌC PRO</h1>
   <h2 style="font-size: 24px; color: #6B7280;">DÀNH CHO GIÁO VIÊN</h2>
-  <p><em>Phiên bản 1.2.4 — Cập nhật tháng 04/2026</em></p>
+  <p><em>Phiên bản 1.2.6 — Cập nhật tháng 05/2026</em></p>
 </div>
 
 <div style="page-break-after: always;"></div>
@@ -58,7 +58,7 @@ Dành cho các bài đọc hiểu đoạn văn dài hoặc các bài Nghe (Audio
 
 - **Bước 1:** Nhấn nút **"📋 Tạo nhóm câu hỏi"**.
 - **Bước 2:** Nhập **Nội dung đề bài chung** và cấu hình **Đa phương tiện** (Dán link YouTube/Drive hoặc Upload Audio/Video).
-- **Bước 3:** Nhấn **"+ Thêm câu hỏi con"** để biên soạn chuỗi các câu hỏi thuộc đoạn văn/đoạn audio này.
+- **Bước 3:** Nhấn **"+ Thêm câu hỏi con"** để biên soạn chuỗi các câu hỏi thuộc đoạn văn/đoạn audio này. Thầy/Cô có thể lựa chọn loại câu hỏi con là **Trắc nghiệm nhiều lựa chọn** hoặc **Trắc nghiệm Đúng/Sai**.
 - **Bước 4:** Nhấn **Lưu nhóm câu hỏi**.
 
 ![Thiết lập đề bài chung](./images/thiet_lap_de_bai_chung.png)

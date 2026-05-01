@@ -49,17 +49,10 @@ cd VuiHoc_Pro
 # Mở index.html bằng trình duyệt (hoặc dùng Live Server)
 ```
 
-### 2. Tài khoản Demo (chế độ Offline)
-| Vai trò | Code / Tài khoản | Ghi chú |
-|---------|-------------------|---------|
-| Học sinh | `Hs2025` | Nguyễn Minh Bảo — Lớp 6A1 |
-| Giáo viên | `Gv2025` | Cô Nguyễn Thị Lan |
-| Admin | `admin` / `admin@123` | Click 5 lần vào footer để mở |
-
-### 3. Kết nối Backend thật (Supabase)
+### 2. Kết nối Backend thật (Supabase)
 Xem hướng dẫn chi tiết tại [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md)
 
-### 4. Tài liệu Bổ trợ
+### 3. Tài liệu Bổ trợ
 - 📖 [Hướng dẫn dành cho Giáo viên (Cách tạo Ngân hàng Câu hỏi & Đề bài chùm)](docs/GUIDE_TEACHER_QUESTIONS.md)
 
 ---
@@ -161,4 +154,4 @@ Private — Dự án cá nhân phục vụ giáo dục, không phân phối thư
 
 ---
 
-*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.2.0*
+*Được tạo với ❤️ cho con yêu — VuiHọc Pro v1.2.6*
