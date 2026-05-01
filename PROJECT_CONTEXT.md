@@ -11,8 +11,8 @@
 |------------|---------|
 | **Tên** | VuiHọc Pro |
 | **Mục đích** | Ứng dụng ôn tập thi học kỳ cho học sinh tiểu học & THCS |
-| **Phiên bản** | v1.2.5 |
-| **Ngày cập nhật** | 2026-04-24 |
+| **Phiên bản** | v1.2.6 |
+| **Ngày cập nhật** | 2026-05-01 |
 | **Trạng thái** | 🟢 Active — Deployed to Vercel |
 | **Thư mục gốc** | `c:\Projects\VuiHoc_Pro` |
 | **Production URL** | https://vuihoc-pro.vercel.app |
@@ -213,6 +213,10 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ## 11. Changelog
 
+### v1.2.6 (2026-05-01)
+- 📋 **Nâng cấp Nhóm Câu hỏi (Group Questions)**: Bổ sung khả năng thêm câu hỏi con dạng "Đúng/Sai" (True/False) vào Nhóm câu hỏi chùm bên cạnh dạng "Trắc nghiệm nhiều lựa chọn". Giao diện tạo câu hỏi con được nâng cấp với Dropdown chọn loại câu hỏi và form điền mệnh đề Đúng/Sai trực quan bằng Toggle Switches chuẩn Pro Max UI. Cập nhật cơ chế trích xuất dữ liệu `saveQuestionGroup` để phân tích chuẩn xác loại câu hỏi.
+- 📖 **Live Documentation**: Bổ sung tài liệu đặc tả `TrueFalseGroupQuestion.md` vào hệ thống.
+
 ### v1.2.5 (2026-04-24)
 - 📖 **In-App Guide**: Bổ sung tính năng Xem Hướng dẫn sử dụng trực tiếp trên Dashboard Giáo viên. Sử dụng `marked.js` để render markdown thành giao diện thân thiện (Candy Pop/Pro Max UI), giúp giáo viên dễ dàng tra cứu cách dùng hệ thống.
 - ⚙️ **System**: Cập nhật phiên bản Cache Busting hệ thống lên 1.2.5.
@@ -323,4 +327,4 @@ Vercel CDN (Global)                                   Supabase Cloud
 
 ---
 
-*Cập nhật lần cuối: 2026-04-22 13:55 | Phiên bản: v1.2.0 | Maintainer: Tiểu Bảo (Antigravity)*
+*Cập nhật lần cuối: 2026-05-01 16:20 | Phiên bản: v1.2.6 | Maintainer: Tiểu Bảo (Antigravity)*
