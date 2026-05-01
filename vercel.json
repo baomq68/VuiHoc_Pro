@@ -25,6 +25,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!css|js|assets|favicon).*)", "destination": "/index.html" }
+    { "source": "/((?!css|js|assets|favicon|Docs).*)", "destination": "/index.html" }
   ]
 }
